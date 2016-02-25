@@ -5,5 +5,5 @@ This wiki is the main source of documentation for both developers and users of t
 ## Quick Navigation
 |  Design & Syntax  |  Short Course  |  Command Interface  |  Setup Guide  |
 |:-----------------:|:--------------:|:-------------------:|:-------------:  |
-|  [[[/images/design.png]]](.)  |  [[/images/course.png]]  |  [[/images/cmd.png]]  |  [[/images/setup.png]]  |
+|  [[/images/design.png]](http://https://github.com/stephenslab/dsc2/wiki)  |  [[/images/course.png]]  |  [[/images/cmd.png]]  |  [[/images/setup.png]]  |
 |  Features, syntax, implementation and problems  |  A series of 5 minutes tutorials from basic to advanced usage  |  User interface and command line tools of the DSC2 program  |  A guide to install and run DSC2  |
