@@ -52,8 +52,8 @@ where `n` and `mean` are shared by all `exe` but parameter `t` is only used by t
 
 #### return [required]
 ### Auxiliary parameters
-#### __logic__
-#### __alias__
+#### \__logic__
+#### \__alias__
 ## DSC Operators
 ### Executable functions
 #### R(), Python(), Shell()
