@@ -1,4 +1,4 @@
-DSC file settings.yaml:
+DSC file `settings.yaml`:
 
 ```
   scenario:

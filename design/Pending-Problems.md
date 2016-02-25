@@ -9,7 +9,7 @@
  *  Separate Scenario, Method and Replicate (seed) and keep md5 for each of them
 *  Release binary program (with Nan)
 *  Start writing formal documentations
-*  Implement dsc view for extracting data from results
+*  Implement `dsc view` for extracting data from results
 *  Formalize the md5 lookup procedure
  *  for source codes, parameters, input and output
 *  Go parallel

@@ -37,7 +37,7 @@ Contents of R scripts are:
   
 ```
 
-And the dsc configuration file  settings.yaml:
+And the dsc configuration file  `settings.yaml`:
 
 ```
   scenario:
@@ -86,4 +86,4 @@ dsc execute -c settings.yaml
   simple_method.h5  simple_scenario.h5  simple_score.h5
 ```
 
-Contents of these files can be examined via dsc show or visualized via dsc viz ... (TBA) ...
+Contents of these files can be examined via `dsc show` or visualized via `dsc viz` ... (TBA) ...
