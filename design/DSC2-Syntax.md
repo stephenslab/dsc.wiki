@@ -91,7 +91,7 @@ then the DSC pipeline will run two methods in parallel, one involves only `ttest
 Boolean operators are supported, for example:
 
 ```
-  exe: normal.R, t.R, uniform.R, mean.R median.R RMSE.R MAE.R
+  exe: normal.R, t.R, uniform.R, mean.R, median.R, RMSE.R, MAE.R
   __logic__: (exe[1] | exe[2] | exe[3]) + (exe[4] | exe[5]) + (exe[6] | exe[7])
 ```
 
