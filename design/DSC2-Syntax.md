@@ -1,7 +1,9 @@
 ## Overview
-DSC2 is configured by a text file in [YAML format](http://yaml.org) (referred to as DSC file hereafter). A DSC file consists of 4 sections: 3 DSC building blocks((Features-of-DSC2#Overview)), plus a **runtime** section which specifies various other parameters in a DSC run (for example required R libraries, path to executable folders, DSC global variables and output database names).
+DSC2 is configured by a text file in [YAML format](http://yaml.org) (referred to as *DSC file* hereafter). A DSC file consists of 4 sections: [3 DSC building blocks](Features-of-DSC2#Overview), plus a **runtime** section which specifies various other parameters in a DSC run (for example required R libraries, path to executable folders, DSC global variables and output database names).
 
-You may take a peep at these DSC files to have an idea of DSC2 syntax. More details can be found in the rest of this document.
+Lines in a DSC file are *DSC entries*, separated by comma (","), to allow for a range of parameters be assigned to the same computer program so that DSC can be performed under various scenarios for many methods.
+
+You may glance over these DSC files to have an idea of DSC2 syntax. More details can be found in the rest of this document.
 
 *  [Location parameter estimate](https://github.com/stephenslab/dsc2/tree/master/vignettes/one_sample_location/settings.yaml)
 *  [Location parameter copmarison](https://github.com/stephenslab/dsc2/tree/master/vignettes/two_sample_mean/settings.yaml)
@@ -12,12 +14,14 @@ You may take a peep at these DSC files to have an idea of DSC2 syntax. More deta
 ## DSC Parameters
 ### Primary parameters
 #### exe
+`exe` specifies the name of executable computer programs as well as their parameters
+
 #### seed
 #### return
 #### params
 ### Auxiliary parameters
-#### __map__
 #### __logic__
+#### __alias__
 ## DSC Operators
 ### Executable functions
 #### R(), Python(), Shell()
@@ -30,3 +34,7 @@ You may take a peep at these DSC files to have an idea of DSC2 syntax. More deta
 ### Section variables
 #### $scenario, $method
 ### Runtime variables
+*  `exe_path`
+*  `R_libs`
+*  `output`
+*  `variables`
