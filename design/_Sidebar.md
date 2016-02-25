@@ -27,7 +27,11 @@
     - [Runtime variables](DSC2-Syntax#runtime-variables)
 
 **Pending Problems**
-    - [Feature requests](Pending-Problems#feature-requests)
-    - [Sanity check reminders](Pending-Problems#sanity-check-reminders)
-    - [Examples](Pending-Problems#examples)
+- [DSC Interface Design Thoughts](Pending-Problems#dsc-interface-design-thoughts)
+    - [Two design problems](Pending-Problems#two-design-problems)
+    - [Other design thoughts](Pending-Problems#other-design-thoughts)
+- [DSC Program Release](Pending-Problems#dsc-program-release)
+- [Feature Requests](Pending-Problems#feature-requests)
+- [Sanity Check Reminders](Pending-Problems#sanity-check-reminders)
+- [Examples](Pending-Problems#examples)
 
