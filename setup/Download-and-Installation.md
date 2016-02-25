@@ -6,7 +6,7 @@ TBA
 TBA
 
 ## Interface Preview
-You can test your `dsc2` installation by viewing its interface via `dsc -h`:
+You can test your dsc2 installation by viewing its interface via `dsc -h`:
 
 ```
   usage: dsc [-h] {execute,show} ...
