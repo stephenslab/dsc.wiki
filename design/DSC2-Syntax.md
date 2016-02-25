@@ -1,12 +1,32 @@
-## DSC Specifications
-scenario, method, score, runtime
+## Overview
+DSC2 is configured by a text file in [YAML format](http://yaml.org) (referred to as DSC file hereafter). A DSC file consists of 4 sections: 3 DSC building blocks((Features-of-DSC2#Overview)), plus a **runtime** section which specifies various other parameters in a DSC run (for example required R libraries, path to executable folders, DSC global variables and output database names).
 
-## Keywords
-exe, seed, return, params, __map__, __logic__
+You may take a peep at these DSC files to have an idea of DSC2 syntax. More details can be found in the rest of this document.
 
-## Functions
+*  [Location parameter estimate](https://github.com/stephenslab/dsc2/tree/master/vignettes/one_sample_location/settings.yaml)
+*  [Location parameter copmarison](https://github.com/stephenslab/dsc2/tree/master/vignettes/two_sample_mean/settings.yaml)
+*  [Adaptive Shrinkage](https://github.com/stephenslab/dsc2/tree/master/vignettes/ash/settings.yaml)
+*  [Adaptive Shrinkage on variance](https://github.com/stephenslab/dsc2/tree/master/vignettes/vash/settings.yaml)
+*  [Outlier detection from population data](https://github.com/stephenslab/dsc2/tree/master/vignettes/outlier_r/settings.yaml)
+
+## DSC Parameters
+### Primary parameters
+#### exe
+#### seed
+#### return
+#### params
+### Auxiliary parameters
+#### __map__
+#### __logic__
+## DSC Operators
 ### Executable functions
-R(), Python(), Shell()
-
+#### R(), Python(), Shell()
+#### asis()
 ### Parser functions
-%(), RList(), Product(), Pairwise()
+#### RList()
+#### Product()
+#### Pairwise()
+## DSC Variables
+### Section variables
+#### $scenario, $method
+### Runtime variables
