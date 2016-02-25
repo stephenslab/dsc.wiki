@@ -1,5 +1,7 @@
 ## Overview
-DSC2 is configured by a text file in [YAML format](http://yaml.org) (referred to as *DSC file* hereafter). A DSC file consists of 4 sections: [3 DSC building blocks](Features-of-DSC2#Overview), plus a **runtime** section which specifies various other parameters in a DSC run (for example required R libraries, path to executable folders, DSC global variables and output database names).
+DSC2 is configured by a text file in [YAML format](http://yaml.org) (referred to as *DSC file* hereafter). A DSC file typically consists of 4 sections: [3 DSC building blocks](Features-of-DSC2#Overview), plus a **runtime** section which specifies various other parameters in a DSC run (for example required R libraries, path to executable folders, DSC global variables and output database names).
+
+All except for the **runtime** section share the same structure and syntax.
 
 Lines in a DSC file are *DSC entries*, separated by comma (","), to allow for a range of parameters be assigned to the same computational routine so that DSC can be performed under various scenarios for many methods.
 
@@ -124,7 +126,23 @@ then all `exe` takes a parameter `mu`, except for `exe[2]` which takes parameter
 These operators run codes inside parenthesis using R, Python or Shell and evaluates the output. For example `seed: R(1:5)` results in `seed: 1, 2, 3, 4, 5`.
 
 #### Asis()
-This is useful in setting parameters for R scripts: contents inside `Asis()` operator will be passed to variables in R *as is*, not in string form. For example `g: Asis(normalmix(c(2/3,1/3),c(0,0),c(1,2)))` will result in `g = normalmix(c(2/3,1/3),c(0,0),c(1,2))`, but without `Asis()` it will read `g = *normalmix(c(2/3,1/3),c(0,0),c(1,2))*`
+This is useful in setting parameters for R scripts: contents inside `Asis()` operator will be passed to variables in R *as is*, not in string form. For example
+
+```
+g: Asis(normalmix(c(2/3,1/3),c(0,0),c(1,2)))
+```
+
+will result in
+
+```
+g = normalmix(c(2/3,1/3),c(0,0),c(1,2))
+```
+
+But without `Asis()` it will read
+
+```
+g = "normalmix(c(2/3,1/3),c(0,0),c(1,2))"
+```
 
 ### Auxiliary operators
 #### RList()

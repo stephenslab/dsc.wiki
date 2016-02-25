@@ -1,5 +1,6 @@
 **Features of DSC2**
 - [Overview](Features-of-DSC2#overview)
+
 **DSC2 Syntax**
 - [Overview](DSC2-Syntax#overview)
 - [DSC Parameters](DSC2-Syntax#dsc-parameters)
@@ -24,7 +25,9 @@
     - [Section variables](DSC2-Syntax#section-variables)
         - [$scenario, $method](DSC2-Syntax#scenario-method)
     - [Runtime variables](DSC2-Syntax#runtime-variables)
+
 **Pending Problems**
     - [Feature requests](Pending-Problems#feature-requests)
     - [Sanity check reminders](Pending-Problems#sanity-check-reminders)
     - [Examples](Pending-Problems#examples)
+
