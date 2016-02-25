@@ -146,7 +146,7 @@ g = "normalmix(c(2/3,1/3),c(0,0),c(1,2))"
 
 ### Auxiliary operators
 #### RList()
-This is used in `__alias__` entry to help construct variables for R. For example __alias__: RList(args) will convert variables in corresponding parameter space, say `x,y,z` to `args = list(x = ..., y = ..., z = ...)`
+This is used in `__alias__` entry to help construct variables for R. For example `__alias__: RList(args)` will convert variables in corresponding parameter space, say `x,y,z` to `args = list(x = ..., y = ..., z = ...)`
 
 #### Product()
 Cartesian product of parameters, see examples above.
