@@ -1,1 +1,9 @@
-Welcome to the dsc2 wiki!
+Welcome to DSC2, Successor of the [Dynamic Statistical Comparisons in R](https://github.com/stephens999/dscr)
+
+This wiki is the main source of documentation for both developers and users of the DSC2 project. If you are new to the concept of DSC, it may worth reading this [blog post](http://stephens999.github.io/blog/2014/10/Data-Driven-Discovery.html) to get the motivation behind this project.
+
+## Quick Navigation
+|  Design & Syntax  |  Short Course  |  Command Interface  |  Setup Guide  |
+|:-----------------:|:--------------:|:-------------------:|:-------------:  |
+|  [/images/design.png|]  |  [[/images/course.png]]  |  [[/images/cmd.png]]  |  [[/images/setup.png]]  |
+|  Features((design/)), syntax((design/)), implementation((design/)) and problems((design/))  |  A series of 5 minutes tutorials from basic to advanced usage  |  User interface and command line tools of the DSC2 program  |  A guide to install and run DSC2  |

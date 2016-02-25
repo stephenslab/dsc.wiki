@@ -1,0 +1,12 @@
+## DSC Specifications
+scenario, method, score, runtime
+
+## Keywords
+exe, seed, return, params, __map__, __logic__
+
+## Functions
+### Executable functions
+R(), Python(), Shell()
+
+### Parser functions
+%(), RList(), Product(), Pairwise()
