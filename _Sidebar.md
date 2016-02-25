@@ -1,8 +1,4 @@
 
-**Examples**
-
-* [[Location Parameter Estimate|Location-Parameter-Estimate]]
-
 **Design & Syntax**
 
 * [[Features of DSC2|Features-of-DSC2]]
@@ -13,3 +9,7 @@
 **Setup Guide**
 
 * [[Package Installation|Package-Installation]]
+
+**Examples**
+
+* [[Location Parameter Estimate|Location-Parameter-Estimate]]
