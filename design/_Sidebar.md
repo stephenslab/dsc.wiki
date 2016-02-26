@@ -1,3 +1,5 @@
+**[Wiki Home]**(https://github.com/stephenslab/dsc2/wiki)
+
 **Features of DSC2**
 - [Overview](Features-of-DSC2#overview)
 
