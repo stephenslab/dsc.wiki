@@ -120,6 +120,8 @@ Without the `__logic__` keyword, DSC will run all combinations of 5 values of `n
 
 then all `exe` takes a parameter `mu`, except for `exe[2]` which takes parameter `theta` instead, but `theta` in `exe[2]` is equivalent to `mu` in other `exe`. To reflect the logic, DSC loads values from `mu` and assign them to `theta` when it comes to `exe[2]`.
 
+FIXME: explain the scope of `__alias__`
+
 ## DSC Operators
 ### Primary operators
 #### R(), Python(), Shell()
@@ -143,6 +145,9 @@ But without `Asis()` it will read
 ```
 g = "normalmix(c(2/3,1/3),c(0,0),c(1,2))"
 ```
+
+#### ()
+A bare parenthesis groups parameters as one unit. For example `(1,2,3)` will be translated to vector assignment "c(1, 2, 3)" in R script, or space separated argument sequence `1 2 3` for other command line programs.
 
 ### Auxiliary operators
 #### RList()
