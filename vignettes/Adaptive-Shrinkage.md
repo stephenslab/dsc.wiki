@@ -1,6 +1,6 @@
 DSC file `settings.yaml`:
 
-```
+```yaml
   simulate:
       level: 1
       exe: datamaker.R

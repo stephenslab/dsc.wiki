@@ -16,7 +16,7 @@ This minimal example shows comparison of location parameter estimation methods. 
 
 Contents of R scripts are:
 
-```
+```r
   ==> ../vignettes/one_sample_location/R/methods/mean.R <==
   mean = mean(x)
   
@@ -39,7 +39,7 @@ Contents of R scripts are:
 
 And the dsc configuration file  `settings.yaml`:
 
-```
+```yaml
   simulate:
       level: 1
       exe: rnorm.R, rt.R

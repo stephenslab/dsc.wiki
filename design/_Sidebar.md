@@ -1,7 +1,7 @@
 **[Wiki Home](https://github.com/stephenslab/dsc2/wiki)**
 
-**Features of DSC2**
-- [Overview](Features-of-DSC2#overview)
+**The Design and Features of DSC2**
+- [Overview](The-Design-and-Features-of-DSC2#overview)
 
 **DSC2 Syntax**
 - [Overview](DSC2-Syntax#overview)
@@ -18,6 +18,7 @@
     - [Primary operators](DSC2-Syntax#primary-operators)
         - [R(), Python(), Shell()](DSC2-Syntax#r-python-shell)
         - [Asis()](DSC2-Syntax#asis)
+        - [()](DSC2-Syntax#)
     - [Auxiliary operators](DSC2-Syntax#auxiliary-operators)
         - [RList()](DSC2-Syntax#rlist)
         - [Product()](DSC2-Syntax#product)
@@ -31,7 +32,8 @@
 **Pending Problems**
 - [DSC Interface Design Thoughts](Pending-Problems#dsc-interface-design-thoughts)
     - [Two design problems](Pending-Problems#two-design-problems)
-    - [Other design thoughts](Pending-Problems#other-design-thoughts)
+    - [A more general design theme (solved)](Pending-Problems#a-more-general-design-theme-solved)
+    - [Some implementation thoughts](Pending-Problems#some-implementation-thoughts)
 - [DSC Program Release](Pending-Problems#dsc-program-release)
 - [Feature Requests](Pending-Problems#feature-requests)
 - [Sanity Check Reminders](Pending-Problems#sanity-check-reminders)

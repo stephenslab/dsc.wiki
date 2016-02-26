@@ -1,4 +1,4 @@
-## Overview
+## DSC File Structure
 DSC2 is configured by a text file in [YAML format](http://yaml.org) (referred to as *DSC file* hereafter). A DSC file typically consists of 4 sections: [3 DSC building blocks](Features-of-DSC2#Overview), plus a **runtime** section which specifies various other parameters in a DSC run (for example required R libraries, path to executable folders, DSC global variables and output database names).
 
 All except for the **runtime** section share the same structure and syntax.
@@ -18,7 +18,7 @@ You may glance over these DSC files to have an idea of DSC2 syntax. More details
 #### exe [required]
 `exe` specifies the name of executable computer routines as well as their parameters if applicable, for example a DSC entry reads:
 
-```
+```yaml
   exe: datamaker.R, ms $nsam $nreps -t $theta -seed $seed
 ```
 
@@ -32,7 +32,7 @@ If the random seeds correspond to R scripts in `exe`, the R function `set.seed()
 #### params [optional]
 Typical entries of `params` reads:
 
-```
+```yaml
   params:
     n: 1000
     mean: 0, 1
@@ -42,7 +42,7 @@ which indicates that there are 2 input parameters, namely `n` and `mean`, to all
 
 Often, there are parameters unique to one `exe` but not others. Executable specific parameter syntax is needed in this case:
 
-```
+```yaml
   params:
     n: 1000
     mean: 0, 1
@@ -55,7 +55,7 @@ where `n` and `mean` are shared by all `exe` but parameter `t` is only used by t
 #### return [required]
 `return` parameter are values to be saved at the end of computation for each section. Only `return` values of one section can be referred to by other sections. For example:
 
-```
+```yaml
   scenario:
       exe: ...
       params: ...
@@ -64,7 +64,7 @@ where `n` and `mean` are shared by all `exe` but parameter `t` is only used by t
 
 then `return` values `x`, `y` and `z` can be used in other sections, for example in **method** section,
 
-```
+```yaml
   method:
       params:
         data: $scenario$x, $scenario$y, $scenario$z
@@ -80,7 +80,7 @@ Auxiliary parameters define rules under which parameters are combined or renamed
 
 When `__logic__` occurs under `exe` entry, for example:
 
-```
+```yaml
   method:
       exe: qnorm.R, ttest.R
       __logic__: exe[2], exe[1] + exe[2]
@@ -90,14 +90,14 @@ then the DSC pipeline will run two methods in parallel, one involves only `ttest
 
 Boolean operators are supported, for example:
 
-```
+```yaml
   exe: normal.R, t.R, uniform.R, mean.R, median.R, RMSE.R, MAE.R
   __logic__: (exe[1] | exe[2] | exe[3]) + (exe[4] | exe[5]) + (exe[6] | exe[7])
 ```
 
 When `__logic__` occurs inside `params` entry, it overrides the default logic that all parameters are combined through Cartesian product. For example:
 
-```
+```yaml
   params:
     n: 100, 200, 300, 400, 500
     mu: 0, 1
@@ -111,7 +111,7 @@ Without the `__logic__` keyword, DSC will run all combinations of 5 values of `n
 #### \__alias__
 `__alias__` is an argument name parser. For example:
 
-```
+```yaml
   params:
     mu: 1, 2, 3
     exe[2]:

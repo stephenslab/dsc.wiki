@@ -1,6 +1,6 @@
 DSC file `settings.yaml`:
 
-```
+```yaml
   simulate_1:
       level: 1
       exe: Product(datamaker.R, $(data_functions)[1:2])
@@ -63,7 +63,7 @@ DSC file `settings.yaml`:
           output: {2}
   
   DSC:
-      scenario: simulate_1 & simulation_2
+      scenario: simulate_1, simulation_2
       method: outlier_test
       score: TF_positive
       runtime:

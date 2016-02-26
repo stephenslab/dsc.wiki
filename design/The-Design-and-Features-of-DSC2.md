@@ -1,4 +1,4 @@
-## Overview
+## Design Overview
 A typical DSC consists a sequence of 3 elements: a **scenario**, a **method** and a **score**, where
 
 *  **scenario**: specifies input data source and / or computational routines that generate input data for DSC.

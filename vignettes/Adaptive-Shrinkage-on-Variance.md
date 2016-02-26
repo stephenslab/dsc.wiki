@@ -1,6 +1,6 @@
 DSC file `settings.yaml`:
 
-```
+```yaml
   scenario:
       exe: datamaker.R
       seed: R(1:50), R(1:5)
