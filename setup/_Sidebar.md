@@ -1,4 +1,4 @@
-**[Wiki Home]**(https://github.com/stephenslab/dsc2/wiki)
+**[Wiki Home](https://github.com/stephenslab/dsc2/wiki)**
 
 **Download and Installation**
 - [Package Installation](Download-and-Installation#package-installation)
