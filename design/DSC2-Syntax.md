@@ -13,6 +13,7 @@ You may glance over these DSC files to have an idea of DSC2 syntax. It is also r
 *  [Outlier detection from population data](https://github.com/stephenslab/dsc2/tree/master/vignettes/outlier_r/settings.yaml)
 
 ## DSC Block Parameters
+### Primary parameters
 #### level [required]
 FIXME
 
