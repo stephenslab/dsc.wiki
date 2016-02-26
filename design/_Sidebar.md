@@ -1,12 +1,13 @@
 **[Wiki Home](https://github.com/stephenslab/dsc2/wiki)**
 
-**The Design and Features of DSC2**
-- [Overview](The-Design-and-Features-of-DSC2#overview)
+**Design and Features**
+- [Design Overview](Design-and-Features#design-overview)
+- [A Case Study](Design-and-Features#a-case-study)
 
 **DSC2 Syntax**
-- [Overview](DSC2-Syntax#overview)
-- [DSC Parameters](DSC2-Syntax#dsc-parameters)
-    - [Primary parameters](DSC2-Syntax#primary-parameters)
+- [DSC File Structure](DSC2-Syntax#dsc-file-structure)
+- [DSC Block Parameters](DSC2-Syntax#dsc-block-parameters)
+        - [level [required]](DSC2-Syntax#level-required)
         - [exe [required]](DSC2-Syntax#exe-required)
         - [seed [optional]](DSC2-Syntax#seed-optional)
         - [params [optional]](DSC2-Syntax#params-optional)
@@ -14,7 +15,7 @@
     - [Auxiliary parameters](DSC2-Syntax#auxiliary-parameters)
         - [\__logic__](DSC2-Syntax#__logic__)
         - [\__alias__](DSC2-Syntax#__alias__)
-- [DSC Operators](DSC2-Syntax#dsc-operators)
+- [DSC Block Operators](DSC2-Syntax#dsc-block-operators)
     - [Primary operators](DSC2-Syntax#primary-operators)
         - [R(), Python(), Shell()](DSC2-Syntax#r-python-shell)
         - [Asis()](DSC2-Syntax#asis)
@@ -24,9 +25,7 @@
         - [Product()](DSC2-Syntax#product)
         - [Pairwise()](DSC2-Syntax#pairwise)
         - [Index slicing](DSC2-Syntax#index-slicing)
-- [DSC Variables](DSC2-Syntax#dsc-variables)
-    - [Section variables](DSC2-Syntax#section-variables)
-        - [$scenario, $method](DSC2-Syntax#scenario-method)
+- [DSC Sequences](DSC2-Syntax#dsc-sequences)
     - [Runtime variables](DSC2-Syntax#runtime-variables)
 
 **Pending Problems**

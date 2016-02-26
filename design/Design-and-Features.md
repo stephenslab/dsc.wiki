@@ -1,0 +1,72 @@
+## Design Overview
+DSC is designed to execute sequences of computational steps that generate (or gather) data, perform statistical analyses and evaluate the performance of statistical procedures involved. Each step will take some input and create some output. A DSC user thus has two jobs: define the steps, and define sequences of steps. A typical DSC consists of 3 sequences of steps: **scenario**, **method** and **score**, where
+
+*  **scenario**: provides input data and / or computational routines that generate input data for DSC.
+*  **method**: defines statistical procedures that analyzes data.
+*  **score**: defines methods that evaluates the result of data analysis against the "truth" (model from which the data is generated) and calculates scores as measures of evaluations.
+
+In practice DSC allows for flexible combination of these sequences, as illustrated in the DSC pipeline below,
+
+```
+  | scenario 1               |    | method 1 ->                      |    | score 1 |
+  | scenario 2               | -> | method 2 -> method 1             | -> | score 2 |
+  | scenario 1 -> scenario 3 |    | method 3 -> method 2 -> method 1 |    | ...     |
+  | scenario 4 -> ...        |    | method 4 -> ...                  |    | ...     |
+```
+
+where each **scenario**, **method** and **score** is a computational step which can be different approaches to generate data, perform statistical analysis, or measure performance of methods, or can be the same approaches with different parameter settings.
+
+## A Case Study
+To understand the DSC design we review a simple example with (mostly) self-explanatory syntax. DSC syntax is completely documented [elsewhere](DSC2-Syntax); readers should not worry about syntax at this point.
+
+The example reads:
+
+```yaml
+  simulate:
+      level: 1
+      exe: rt.R, rcauchy.R
+      seed: R(1:5)
+      params:
+          n: 1000
+          loc: 0, 1
+      return: x, loc
+  
+  transform:
+      level: 2
+      exe: qnorm.R
+      params:
+          x: {1}$x
+      return: x
+  
+  estimate:
+      level: 2
+      exe: mean.R median.R
+      params:
+          x: {.}$x
+      return: loc
+  
+  mse:
+      exe: MSE.R
+      params:
+          mean_est: {2}$loc
+          true_mean: {1}$loc
+      return: mse
+  
+  DSC:
+      scenario: simulate
+      method: transform + estimate, estimate
+      score: mse
+      runtime:
+          exe_path: .
+          output: one_sample_location
+```
+
+Each section in the DSC file, except for the last "DSC" section, is called a *DSC block*. Each DSC block defines a family of computational routines (the `exe`), input to these routines (`params`) and output (`return`). The family of routines in the same block share similar (not necessarily the same) input, and strictly the same output; computational steps thus generated are logically concurrent to each other. The "DSC" section defines the 3 sequences **scenario**, **method** and **score** via logical combinations of available DSC blocks.
+
+In this example, the **scenario** sequence in "DSC" section calls the "simulate" block, which has two computational routines `rcauchy.R` and `rt.R`. These routines generate `n` random samples under Cauchy distribution with location parameter `l`, and *t* distribution with non-centrality parameter `l`, respectively. There are 2 choices of computational routines, each routine has one choice of `n` (1000) and two choices of `loc` (0 and 1). 5 replicates are involved as defined by `seed`. As a result, the "simulate" block as 20 parallel computational steps.
+
+The **method** sequence consists of "transform" and "estimate" blocks. "transform" block takes input data and performs quantile normalization. "estimate" step defines two computational routines to estimate location parameter, via sample mean (`mean.R`) and median (`median.R`) respectively. In **method**, there are two types of procedures: the first is `transform + estimate` which runs the "transform" family of steps first, then run the "estimate" family after data has been transformed; the second is `estimate` which directly performs parameter estimation with the original data produced by **scenario**.
+
+The **score** section calls the "mse" block, which has a single computational routine `MSE.R` to calculate the mean square error as a summary of comparison between the *true* (`true_mean`) and *estimated* (`mean_est`) location parameters, taking values from `{1}$loc` and `{2}$loc` respectively which correspond to the `return` values from **scenario** and **method** sequences.
+
+The syntax `{1}`, `{2}`, `{.}` reflects the logic that connects the 3 DSC sequences. Computational steps in **scenario** are **_level 1_** steps, and in **method** are **_level 2_** steps. `{1}` and `{2}` means that input of a computational step depends on the output value from another level 1 and level 2 step, respectively. `{.}` means that the input comes from another step of either level 1 or 2. This design avoids ambiguity of variables and allows flexibility in build DSC sequences, as with the case in "estimate" block whose input can either be from original data or from another **method** step, due to the use of `{.}`.

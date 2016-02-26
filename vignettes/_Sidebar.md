@@ -1,6 +1,6 @@
 **[Wiki Home](https://github.com/stephenslab/dsc2/wiki)**
 
-**Location Parameter Estimate**
-    - [DSC setup](Location-Parameter-Estimate#dsc-setup)
-    - [Run DSC](Location-Parameter-Estimate#run-dsc)
+**Location Estimate I**
+    - [DSC setup](Location-Estimate-I#dsc-setup)
+    - [Run DSC](Location-Estimate-I#run-dsc)
 
