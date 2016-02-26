@@ -7,6 +7,7 @@
 **DSC2 Syntax**
 - [DSC File Structure](DSC2-Syntax#dsc-file-structure)
 - [DSC Block Parameters](DSC2-Syntax#dsc-block-parameters)
+    - [Primary parameters](DSC2-Syntax#primary-parameters)
         - [level [required]](DSC2-Syntax#level-required)
         - [exe [required]](DSC2-Syntax#exe-required)
         - [seed [optional]](DSC2-Syntax#seed-optional)

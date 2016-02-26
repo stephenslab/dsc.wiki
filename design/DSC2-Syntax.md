@@ -7,7 +7,7 @@ Lines in a DSC file are called *DSC entries*, separated by comma (","), to allow
 
 You may glance over these DSC files to have an idea of DSC2 syntax. It is also recommended that you read the [DSC design](Design-and-Features) before diving into the details throughout the rest of the document.
 
-*  Location parameter estimate [I](https://github.com/stephenslab/dsc2/tree/master/vignettes/one_sample_location/settings.yaml) and [II](https://github.com/stephenslab/dsc2/tree/master/vignettes/two_sample_mean/settings.yaml)
+*  [Location parameter estimate I](https://github.com/stephenslab/dsc2/tree/master/vignettes/one_sample_location/settings.yaml) and [II](https://github.com/stephenslab/dsc2/tree/master/vignettes/two_sample_mean/settings.yaml)
 *  [Adaptive Shrinkage](https://github.com/stephenslab/dsc2/tree/master/vignettes/ash/settings.yaml)
 *  [Adaptive Shrinkage on variance](https://github.com/stephenslab/dsc2/tree/master/vignettes/vash/settings.yaml)
 *  [Outlier detection from population data](https://github.com/stephenslab/dsc2/tree/master/vignettes/outlier_r/settings.yaml)
