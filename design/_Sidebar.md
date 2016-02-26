@@ -1,10 +1,12 @@
 **[Wiki Home](https://github.com/stephenslab/dsc2/wiki)**
 
 **Design and Features**
+
 - [Design Overview](Design-and-Features#design-overview)
 - [A Case Study](Design-and-Features#a-case-study)
 
 **DSC2 Syntax**
+
 - [DSC File Structure](DSC2-Syntax#dsc-file-structure)
 - [DSC Block Parameters](DSC2-Syntax#dsc-block-parameters)
         - [level [required]](DSC2-Syntax#level-required)
@@ -29,6 +31,7 @@
     - [Runtime variables](DSC2-Syntax#runtime-variables)
 
 **Pending Problems**
+
 - [DSC Interface Design Thoughts](Pending-Problems#dsc-interface-design-thoughts)
     - [Two design problems](Pending-Problems#two-design-problems)
     - [A more general design theme (solved)](Pending-Problems#a-more-general-design-theme-solved)
