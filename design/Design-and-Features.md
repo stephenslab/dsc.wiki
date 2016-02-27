@@ -37,21 +37,21 @@ The example reads:
       level: 2
       exe: qnorm.R
       params:
-          x: {1}$x
+          x: $1$x
       return: x
   
   estimate:
       level: 2
       exe: mean.R median.R
       params:
-          x: {.}$x
+          x: $*$x
       return: loc
   
   mse:
       exe: MSE.R
       params:
-          mean_est: {2}$loc
-          true_mean: {1}$loc
+          mean_est: $2$loc
+          true_mean: $1$loc
       return: mse
   
   DSC:
@@ -61,6 +61,7 @@ The example reads:
       runtime:
           exe_path: .
           output: one_sample_location
+  
 ```
 
 Each section in the DSC file, except for the last "DSC" section, is called a *DSC block*. Each DSC block defines a family of computational routines (the `exe`), input to these routines (`params`) and output (`return`). The family of routines in the same block share similar (not necessarily the same) input, and strictly the same output; computational steps thus generated are logically concurrent to each other. The "DSC" section defines the 3 sequences, **scenario**, **method** and **score** via logical combinations of available DSC blocks.
@@ -71,4 +72,4 @@ The **method** sequence consists of "transform" and "estimate" blocks. "transfor
 
 The **score** section calls the "mse" block, which has a single computational routine `MSE.R` to calculate the mean square error as a summary of comparison between the *true* (`true_mean`) and *estimated* (`mean_est`) location parameters, taking values from `{1}$loc` and `{2}$loc` respectively which correspond to the `return` values from **scenario** and **method** sequences.
 
-The syntax `{1}`, `{2}`, `{.}` reflects the logic that connects the 3 DSC sequences. Computational steps in **scenario** are **_level 1_** steps, and in **method** **_level 2_** steps. `{1}` and `{2}` means that input of a computational step depends on the output value from another level 1 and level 2 step, respectively. `{.}` means that the input comes from another step of either level 1 or 2. This design avoids ambiguity of variables and allows flexibility in building DSC sequences, as with the case in "estimate" block whose input can either be from original data or from another **method** block "transform", due to the use of `{.}`.
+The syntax `$1`, `$2`, `$*` reflects the logic that connects the 3 DSC sequences. Computational steps are categorized into **_level 1, level 2 ..._**. Here `$1` and `$2` means that input of a computational step depends on the output value from another level 1 and level 2 step, respectively. `$*` means that the input comes from another step whose level ID is smaller than the level of the current block. This design avoids ambiguity of variables and allows flexibility in building DSC sequences, as with the case in "estimate" block whose input can either be from original data or from another **method** block "transform", due to the use of `$*`.

@@ -26,8 +26,9 @@
         - [Product()](DSC2-Syntax#product)
         - [Pairwise()](DSC2-Syntax#pairwise)
         - [Index slicing](DSC2-Syntax#index-slicing)
+- [Block Inheritance](DSC2-Syntax#block-inheritance)
 - [DSC Sequences](DSC2-Syntax#dsc-sequences)
-    - [Runtime variables](DSC2-Syntax#runtime-variables)
+- [Runtime Variables](DSC2-Syntax#runtime-variables)
 
 **Pending Problems**
 - [DSC Interface Design Thoughts](Pending-Problems#dsc-interface-design-thoughts)
