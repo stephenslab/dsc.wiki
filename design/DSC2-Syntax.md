@@ -144,6 +144,9 @@ FIXME
 #### Index slicing
 For example, `n[1,2,4]` extracts the first, second and forth elements of `n`. `n[1:4]` extracts elements 1 though 4, and `n[1:9:2]` extracts elements 1, 3, 5, 7, 9.
 
+## Block Inheritance
+FIXME
+
 ## DSC Sequences
 Blocks are called from the **DSC** section as *sequences*. Their relationship is defined by "+", "," and "()" operators:
 
@@ -181,7 +184,7 @@ Slicing is supported, for example:
 
 FIXME
 
-### Runtime variables
+## Runtime Variables
 *  `exe_path`
 *  `R_libs`
 *  `output`
