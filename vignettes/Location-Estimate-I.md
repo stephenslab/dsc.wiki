@@ -1,4 +1,4 @@
-### DSC setup
+## DSC Setup
 This minimal example shows comparison of location parameter estimation methods. It is a re-implementation of a [DSCR example](https://github.com/stephens999/dscr/blob/master/vignettes/one_sample_location.rmd) in DSC2 framework. Below is a list of contents involved:
 
 ```
@@ -53,14 +53,14 @@ And the dsc configuration file  `settings.yaml`:
       level: 2
       exe: mean.R, median.R
       params:
-          x: {.}$x
+          x: $*$x
       return: mean
   
   mse:
       exe: MSE.R
       params:
-          mean_est: {2}$mean
-          true_mean: {1}$mean
+          mean_est: $2$mean
+          true_mean: $1$mean
       return: mse
   
   DSC:
@@ -75,7 +75,7 @@ And the dsc configuration file  `settings.yaml`:
 
 A basic configuration file should have 4 sections: `scenario`, `method`, `score`, and `runtime`. The first 3 sections **require** two **reserved** parameters: `exe` and `return`. In addition to these keywords one need to specify the parameters involved in running the benchmarking commands. All parameters in the `runtime` section are reserved.
 
-### Run DSC
+## Run DSC
 ```
 dsc execute -c settings.yaml
 ```

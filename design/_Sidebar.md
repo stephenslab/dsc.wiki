@@ -20,11 +20,10 @@
     - [Primary operators](DSC2-Syntax#primary-operators)
         - [R(), Python(), Shell()](DSC2-Syntax#r-python-shell)
         - [Asis()](DSC2-Syntax#asis)
+        - [Product(), Pairwise()](DSC2-Syntax#product-pairwise)
         - [()](DSC2-Syntax#)
     - [Auxiliary operators](DSC2-Syntax#auxiliary-operators)
         - [RList()](DSC2-Syntax#rlist)
-        - [Product()](DSC2-Syntax#product)
-        - [Pairwise()](DSC2-Syntax#pairwise)
         - [Index slicing](DSC2-Syntax#index-slicing)
 - [Block Inheritance](DSC2-Syntax#block-inheritance)
 - [DSC Sequences](DSC2-Syntax#dsc-sequences)
@@ -32,7 +31,7 @@
 
 **Pending Problems**
 - [DSC Interface Design Thoughts](Pending-Problems#dsc-interface-design-thoughts)
-    - [Two design problems](Pending-Problems#two-design-problems)
+    - [Two design problems (solved)](Pending-Problems#two-design-problems-solved)
     - [A more general design theme (solved)](Pending-Problems#a-more-general-design-theme-solved)
     - [Some implementation thoughts](Pending-Problems#some-implementation-thoughts)
 - [DSC Program Release](Pending-Problems#dsc-program-release)

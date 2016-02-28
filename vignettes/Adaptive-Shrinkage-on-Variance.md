@@ -120,13 +120,9 @@ And an alternative equivalent version where methods are kept separate:
   myrna(SVA):
       exe: myrna.R
   
-  voom:
+  voom(SVA):
       level: 3
       exe: voom.R
-      params:
-          data: $1$data
-          __alias__: RList(args)
-      return: data
   
   quasibinom(voom):
       exe: quasibinom.R
@@ -137,13 +133,9 @@ And an alternative equivalent version where methods are kept separate:
   DESeq2glm(SVA):
       exe: DESeq2glm.R
   
-  ash:
+  ash(SVA):
       level: 4
-      exe: ash.R,
-      params:
-          data: $*$data
-          __alias__: RList(args)
-      return: data
+      exe: ash.R
   
   edgeR(ash):
       exe: edgeR.R
