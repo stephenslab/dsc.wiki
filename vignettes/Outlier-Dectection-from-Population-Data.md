@@ -59,8 +59,8 @@ DSC file `settings.yaml`:
       return: res
       params:
           N: 100
-          data: {1}
-          output: {2}
+          data: $1
+          output: $2
   
   DSC:
       run: (simulate_1, simulation_2) *

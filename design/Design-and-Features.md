@@ -72,7 +72,7 @@ The second part of the sequence consists of "transform" and "estimate" blocks. "
 
 The last part of the sequence calls the "mse" block, which has a single computational routine `MSE.R` to calculate the mean square error as a summary of comparison between the *true* (`true_mean`) and *estimated* (`mean_est`) location parameters, taking values from `$1$loc` and `$2$loc` respectively which correspond to the `return` values from previous computational steps.
 
-The syntax `$1`, `$2`, ..., `$*` reflects the logic that connects families of steps in a DSC sequence. DSC blocks are categorized into different levels, and in the DSC sequence, blocks of higher level can only occur at the downstream of blocks of lower levels. The "level" syntax is introduced in order to::
+The syntax `$1`, `$2`, ..., `$*` reflects the logic that connects families of steps in a DSC sequence. DSC blocks are categorized into different levels, and in the DSC sequence, blocks of higher level can only occur at the downstream of blocks of lower levels. The "level" syntax is introduced in order to:
 
 *  Prevent bad logic in DSC sequence, e.g., if the correct order of a sequence is `scenario * method * score` then "level" will help the parser to identify invalid specifications such as `score * scenario * method`, etc.
 *  Distinguish input of variables of same name but should logically come from different other blocks.
