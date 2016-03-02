@@ -16,4 +16,5 @@
 * [[Location Estimate II|Location-Estimate-II]]
 * [[Adaptive Shrinkage|Adaptive-Shrinkage]]
 * [[Adaptive Shrinkage on Variance|Adaptive-Shrinkage-on-Variance]]
-* [[Outlier Dectection from Population Data|Outlier-Dectection-from-Population-Data]]
+* [[Outlier Dectection from Population Data I|Outlier-Dectection-from-Population-Data-I]]
+* [[Outlier Dectection from Population Data II|Outlier-Dectection-from-Population-Data-II]]
