@@ -2,7 +2,6 @@ DSC file `settings.yaml`:
 
 ```yaml
   simulate:
-      level: 1
       exe: datamaker.R
       seed: R(1:50)
       params:
@@ -12,7 +11,8 @@ DSC file `settings.yaml`:
           Ngene: 10000
           voom.normalize: TRUE
           breaksample: FALSE, TRUE
-      return: data
+          __alias__: RList(args), meta = FromRList(data, meta)
+      return: data, meta
   
   simulate_partial_null(simulate):
       seed: R(1:5)
@@ -29,38 +29,35 @@ DSC file `settings.yaml`:
           poisthin: TRUE
   
   correction:
-      level: 2
       exe: SVA.R, RUV.R, myrna.R
       params:
-          data: $1$data
+          data: $data
           __alias__: RList(args)
       return: data
   
   transform:
-      level: 3
       exe: voom.R, quasibinom.R, edgeRglm.R, DESeq2glm.R
       params:
-          data: $*$data
+          data: $data
           __alias__: RList(args)
       return: data
   
   test:
-      level: 4
       exe: edgeR.R, DESeq2.R, ash.R, jointash.R, limma.R
       params:
-          data: $*$data
+          data: $data
           __alias__: RList(args)
           exe[1,2]:
               glm: TRUE, FALSE
           exe[5]:
               robust: TRUE, FALSE
-      return: data
+      return: output
   
   score:
       exe: score.R
       params:
-          data: $1
-          output: $4
+          data: $meta
+          output: $output
       return: result
   
   DSC:
@@ -80,7 +77,6 @@ And an alternative equivalent version where methods are kept separate:
 
 ```yaml
   simulate:
-      level: 1
       exe: datamaker.R
       seed: R(1:50)
       params:
@@ -90,7 +86,8 @@ And an alternative equivalent version where methods are kept separate:
           Ngene: 10000
           voom.normalize: TRUE
           breaksample: FALSE, TRUE
-      return: data
+          __alias__: RList(args), meta = FromRList(data, meta)
+      return: data, meta
   
   simulate_partial_null(simulate):
       seed: R(1:5)
@@ -107,10 +104,9 @@ And an alternative equivalent version where methods are kept separate:
           poisthin: TRUE
   
   SVA:
-      level: 2
       exe: SVA.R
       params:
-          data: $*$data
+          data: $data
           __alias__: RList(args)
       return: data
   
@@ -121,7 +117,6 @@ And an alternative equivalent version where methods are kept separate:
       exe: myrna.R
   
   voom(SVA):
-      level: 3
       exe: voom.R
   
   quasibinom(voom):
@@ -134,8 +129,8 @@ And an alternative equivalent version where methods are kept separate:
       exe: DESeq2glm.R
   
   ash(SVA):
-      level: 4
       exe: ash.R
+      return: output
   
   edgeR(ash):
       exe: edgeR.R
@@ -156,8 +151,8 @@ And an alternative equivalent version where methods are kept separate:
   score:
       exe: score.R
       params:
-          data: $1
-          output: $4
+          data: $meta
+          output: $output
       return: result
   
   DSC:

@@ -4,7 +4,6 @@ DSC file `settings.yaml`:
   sim_star_mvn:
       # dummy simulator, that simulates inds from a multivariate
       # normal that are uncorrelated
-      level: 1
       exe: star_mvn.R $n_inds $n_snps $output
       params:
           n_inds: ?, ?, ?
@@ -15,7 +14,6 @@ DSC file `settings.yaml`:
   sim_star_mvn_pop:
       # dummy simulator that creates population level data from a star
       # population phylogeny
-      level: 1
       exe: star_mvn_pop.r $n_inds_per_pop $n_pop $n_snps $nsim $aux
       params:
           n_inds_per_pop: ?, ?, ?
@@ -27,7 +25,6 @@ DSC file `settings.yaml`:
   
   sim_fixed:
       # dummy outlier simulator. Simulate a set of all fixed SNP.
-      level: 2
       exe: outlier_fixed.R $nsim $n_sel $sim $truth
       params:
           nsim: $nsim
@@ -38,7 +35,6 @@ DSC file `settings.yaml`:
   
   sim_structure:
       # structure model simulator for neutral and selected data
-      level: 2
       exe: NeutralStructureSim.R $nparam $nsim $imixmat,
            SelectedStructureSim.R $nparam $sparam $imixmat $nsim $truth,
            paste $imixmat $truth > $sim
@@ -56,7 +52,6 @@ DSC file `settings.yaml`:
   
   factor_pca:
       # matrix decompose via PCA
-      level: 3
       exe: pca.R $sim_data $n_pc $output
       params:
           sim_data: $sim
@@ -67,7 +62,6 @@ DSC file `settings.yaml`:
   
   factor_treemix:
       # matrix decompose via treemix
-      level: 3
       exe: mat2treemix.py $nsim $aux $treemix_data,
            treemix -i $treemix_data -m $m -o Prefix($treemix_res),
            treemix2factor.py $treemix_res $loadings $factors
@@ -86,7 +80,6 @@ DSC file `settings.yaml`:
       # dummy outlier detector. Takes the sum of
       # the squared loadings for each SNP as measure for
       # being an outlier.
-      level: 4
       exe: max_loading_ssq.R $loadings $factors $score
       params:
           loadings: $loadings
@@ -96,7 +89,6 @@ DSC file `settings.yaml`:
   
   duforet_outliers:
       # reads the methods from the duforet paper and makes outlier detection
-      level: 4
       exe: duforet.R $loadings $factors $score
       params:
           loadings: $loadings
@@ -105,7 +97,6 @@ DSC file `settings.yaml`:
       return: score
   
   wishart_ll:
-      level: 4
       exe: wishart_ll.R $sim $loadings $factors $score
       params:
           sim: $sim
@@ -116,7 +107,6 @@ DSC file `settings.yaml`:
   
   admixture_outliers:
       # Detect ourlier via "admixture"
-      level: 4
       exe: makePED.py $sim_data $ped $map,
            admixture $ped $K > $admix_res[3],
            mv $ped.$K.p $admix_res[1],
@@ -137,7 +127,6 @@ DSC file `settings.yaml`:
   
   score_topn:
       # simple scorer. Find the number of true positives in the best n SNP
-      level: 5
       exe: score_topn.R $score $truth $n $res
       params:
           truth: $truth
@@ -156,4 +145,5 @@ DSC file `settings.yaml`:
           bin: src/simulators, src/sim_outliers, src/factor, src/other, bin, src/detect_outliers,
                src/factor/treemix,
           workdir: dsc
+  
 ```

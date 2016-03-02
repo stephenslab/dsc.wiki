@@ -25,33 +25,30 @@ The example reads:
 
 ```yaml
   simulate:
-      level: 1
       exe: rt.R, rcauchy.R
       seed: R(1:5)
       params:
           n: 1000
-          loc: 0, 1
-      return: x, loc
+          true_loc: 0, 1
+      return: x, true_loc
   
   transform:
-      level: 2
       exe: qnorm.R
       params:
-          x: $1$x
+          x: $x
       return: x
   
   estimate:
-      level: 3
       exe: mean.R median.R
       params:
-          x: $*$x
+          x: $x
       return: loc
   
   mse:
       exe: MSE.R
       params:
-          mean_est: $3$loc
-          true_mean: $1$loc
+          mean_est: $loc
+          true_mean: $true_loc
       return: mse
   
   DSC:
@@ -61,7 +58,6 @@ The example reads:
       runtime:
           exe_path: .
           output: one_sample_location
-  
 ```
 
 Each section in the DSC file, except for the last "DSC" section, is called a *DSC block*. Each DSC block defines a family of computational routines (the `exe`), input to these routines (`params`) and output (`return`). The family of routines in the same block share similar (not necessarily the same) input, and strictly the same output; computational steps thus generated are logically concurrent to each other. The "DSC" section defines the sequence of steps to execute, via logical combinations of available DSC blocks.
