@@ -11,8 +11,8 @@ DSC file `settings.yaml`:
           Ngene: 10000
           voom.normalize: TRUE
           breaksample: FALSE, TRUE
-          __alias__: RList(args), meta = FromRList(data, meta)
-      return: data, meta
+          __alias__: RList(args)
+      return: data, meta = FromRList(data, meta)
   
   simulate_partial_null(simulate):
       seed: R(1:5)
@@ -86,8 +86,8 @@ And an alternative equivalent version where methods are kept separate:
           Ngene: 10000
           voom.normalize: TRUE
           breaksample: FALSE, TRUE
-          __alias__: RList(args), meta = FromRList(data, meta)
-      return: data, meta
+          __alias__: RList(args)
+      return: data, meta = FromRList(data, meta)
   
   simulate_partial_null(simulate):
       seed: R(1:5)

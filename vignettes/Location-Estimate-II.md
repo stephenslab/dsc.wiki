@@ -1,3 +1,5 @@
+FIXME: need to replace with an example where transform makes sense, e.g., perhaps in linear model.
+
 DSC file `settings.yaml`:
 
 ```yaml
@@ -16,7 +18,7 @@ DSC file `settings.yaml`:
       return: x
   
   estimate:
-      exe: mean.R median.R
+      exe: mean.R, median.R
       params:
           x: $x
       return: loc
@@ -35,4 +37,5 @@ DSC file `settings.yaml`:
       runtime:
           exe_path: .
           output: one_sample_location
+  
 ```

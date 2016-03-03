@@ -7,14 +7,14 @@ DSC file `settings.yaml`:
       params:
           n.neutral.snps: 9500
           n.selected.snps: 500
-          __alias__: RList(args), truth = FromRList(data, meta, issel)
+          __alias__: RList(args)
           exe[1]:
               n.samples: 100
               geno: TRUE
           exe[2]:
               n.samples.per.dim: 30
               geno: TRUE, FALSE
-      return: data, truth
+      return: data, truth = FromRList(data, meta, issel)
   
   simulate_2:
       exe: Product(datamaker.R, $(data_functions)[3:4])
@@ -27,7 +27,7 @@ DSC file `settings.yaml`:
           x.scale: 1
           spread: 0.1, 0.2, 1
           geno: TRUE
-          __alias__: RList(args), truth = FromRList(data, meta, issel)
+          __alias__: RList(args)
           exe[1]:
               sel.strength: 0, 1, 5, 10
               sel.angle: R(seq(0,pi/2,length.out=5))
@@ -35,12 +35,12 @@ DSC file `settings.yaml`:
               sel.scale: 0, 1, 5, 10, 20
               sel.pos: 0, 0,25
               sel.var: 0.01
-      return: data, truth
+      return: data, truth = FromRList(data, meta, issel)
   
   outlier_test:
       exe: Product(method.R, $(method_functions))
       params:
-          __alias__: RList(args), score = FromRList(data, score)
+          __alias__: RList(args)
           exe[3]:
               K: 2, 5
           exe[4]:
@@ -49,7 +49,7 @@ DSC file `settings.yaml`:
               K: 2, 3
           exe[6]:
               K: 3
-      return: data, score
+      return: data, score = FromRList(data, score)
   
   TF_positive:
       exe: score.R
