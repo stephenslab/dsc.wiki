@@ -9,10 +9,13 @@ DSC file `settings.yaml`:
           tissue: Adipose-Subcutaneous, (Adipose-Subcutaneous, Lung)
           Nsamp: 2, 10, 50
           Ngene: 10000
-          voom.normalize: TRUE
           breaksample: FALSE, TRUE
-          __alias__: RList(args)
-      return: data, meta = FromRList(data, meta)
+          __alias__: args = RList()
+      return: data, meta = R(data$meta)
+  
+  simulate_normalized(simulate):
+      params:
+          voom.normalize: TRUE
   
   simulate_partial_null(simulate):
       seed: R(1:5)
@@ -32,21 +35,21 @@ DSC file `settings.yaml`:
       exe: SVA.R, RUV.R, myrna.R
       params:
           data: $data
-          __alias__: RList(args)
+          __alias__: args = RList()
       return: data
   
   transform:
       exe: voom.R, quasibinom.R, edgeRglm.R, DESeq2glm.R
       params:
           data: $data
-          __alias__: RList(args)
+          __alias__: args = RList()
       return: data
   
   test:
       exe: edgeR.R, DESeq2.R, ash.R, jointash.R, limma.R
       params:
           data: $data
-          __alias__: RList(args)
+          __alias__: args = RList()
           exe[1,2]:
               glm: TRUE, FALSE
           exe[5]:
@@ -61,7 +64,7 @@ DSC file `settings.yaml`:
       return: result
   
   DSC:
-      run: (simulate, simulate_partial_null, simulate_thinning) *
+      run: (simulate, simulate_normalized, simulate_partial_null, simulate_thinning) *
            (correction * transform * test[3:4], correction * transform[1] * test[5], test[1:2]) *
            score
       runtime:
@@ -84,10 +87,13 @@ And an alternative equivalent version where methods are kept separate:
           tissue: Adipose-Subcutaneous, (Adipose-Subcutaneous, Lung)
           Nsamp: 2, 10, 50
           Ngene: 10000
-          voom.normalize: TRUE
           breaksample: FALSE, TRUE
-          __alias__: RList(args)
-      return: data, meta = FromRList(data, meta)
+          __alias__: args = RList()
+      return: data, meta = R(data$meta)
+  
+  simulate_normalized(simulate):
+      params:
+          voom.normalize: TRUE
   
   simulate_partial_null(simulate):
       seed: R(1:5)
@@ -107,7 +113,7 @@ And an alternative equivalent version where methods are kept separate:
       exe: SVA.R
       params:
           data: $data
-          __alias__: RList(args)
+          __alias__: args = RList()
       return: data
   
   RUV(SVA):
@@ -156,7 +162,7 @@ And an alternative equivalent version where methods are kept separate:
       return: result
   
   DSC:
-      run: (simulate, simulate_partial_null, simulate_thinning) *
+      run: (simulate, simulate_normalized, simulate_partial_null, simulate_thinning) *
            ((SVA, RUV, myrna) * (voom, quasibinom, edgeRglm, DESeq2glm) * (ash,jointash),
             (SVA, RUV, myrna) * voom * limma,
             (edgeR, DESeq2)) *
