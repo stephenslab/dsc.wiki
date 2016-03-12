@@ -47,7 +47,7 @@ DSC file `settings.yaml`:
           sim: File(prefix = sel_structure, suffix = sim)
           truth: File(prefix = sel_structure, suffix = truth)
           __alias__: FromFile(nparam, sparam)
-          __logic__: (nparam + sparam) * (nsim + imixmat) * (sim + truth)
+          __logic__: (nparam + sparam) * nsim * imixmat * sim * truth
       return: sim, truth
   
   factor_pca:
@@ -118,9 +118,9 @@ DSC file `settings.yaml`:
           # to output from sim_structure
           K: ?, ?, ?
           sim_data: File($sim)
-          ped: File(Prefix($sim).ped)
-          map: File(Prefix($sim).map)
-          admix_res: File(prefix = admix_res, suffix = (P, Q, log))
+          ped: TempFile(Prefix($sim).ped)
+          map: TempFile(Prefix($sim).map)
+          admix_res: TempFile(prefix = admix_res, suffix = (P, Q, log))
           score: File(prefix = admix_outlier, suffix = score)
       return: score
   
@@ -144,4 +144,5 @@ DSC file `settings.yaml`:
           bin: src/simulators, src/sim_outliers, src/factor, src/other, bin, src/detect_outliers,
                src/factor/treemix
           workdir: dsc
+  
 ```

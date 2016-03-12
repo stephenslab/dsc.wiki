@@ -40,6 +40,7 @@ If the random seeds correspond to R scripts in `exe`, the R function `set.seed()
 
 which indicates that there are 2 input parameters, namely `n` and `mean`, to all commands in `exe`. Values for each parameter is a vector and will be assigned to all executables through combinations in Cartesian product fashion unless [otherwise specified](DSC2-Syntax#\__logic__). For example, each executable under `exe` will take 4 sets of parameter from the example above: `(n = 1000, mean = 0), (n = 1000, mean = 1), (n = 2000, mean = 0), (n = 2000, mean = 1)`.
 
+#### exe specific parameters
 Often, there are parameters unique to one `exe`. Executable specific parameter assignment is needed in this case:
 
 ```yaml
@@ -51,6 +52,9 @@ Often, there are parameters unique to one `exe`. Executable specific parameter a
 ```
 
 where `n` and `mean` are shared by all `exe` but parameter `t` is only used by the first executable (indexed by `[1]`) in `exe`.
+
+#### Grouped parameters
+FIXME
 
 ### return [required]
 `return` parameter are values to be saved at the end of computation for each block. Only `return` values of one block can be referred to by other blocks (via the [`$` symbol](DSC2-Syntax#and)). For example:
@@ -182,11 +186,11 @@ A bare parenthesis groups parameters as one unit. For example:
 
 With `()`, `(1,2,3)` will be translated to vector assignment "c(1, 2, 3)" in the R script, or space separated argument sequence `program.exe 1 2 3` for the other command line program. Values will be assigned in units of 3 instead of separately.
 
-### Product(), Pairwise()
-Cartesian product and pairwise combination of parameters. This can be considered short-cut for assigning values in DSC entries. For example:
+### Combo(), Pairs()
+Cartesian combinations and paired grouping of parameters. This can be considered short-cut for assigning values in DSC entries. For example:
 
 ```yaml
-  exe: Product(classifier.R (kernal_1, kernal_2, kernal_3))
+  exe: Combo(classifier.R (kernal_1, kernal_2, kernal_3))
 ```
 
 is equivalent to

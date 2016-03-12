@@ -10,6 +10,8 @@
     - [exe [required]](DSC2-Syntax#exe-required)
     - [seed [optional]](DSC2-Syntax#seed-optional)
     - [params [optional]](DSC2-Syntax#params-optional)
+        - [exe specific parameters](DSC2-Syntax#exe-specific-parameters)
+        - [Grouped parameters](DSC2-Syntax#grouped-parameters)
     - [return [required]](DSC2-Syntax#return-required)
     - [\__logic__ [optional]](DSC2-Syntax#__logic__-optional)
         - [For executables](DSC2-Syntax#for-executables)
@@ -24,7 +26,7 @@
     - [$$](DSC2-Syntax#)
         - [$()](DSC2-Syntax#)
     - [(), the group operator](DSC2-Syntax#the-group-operator)
-    - [Product(), Pairwise()](DSC2-Syntax#product-pairwise)
+    - [Combo(), Pairs()](DSC2-Syntax#combo-pairs)
     - [Asis()](DSC2-Syntax#asis)
     - [File(), TempFile()](DSC2-Syntax#file-tempfile)
     - [FromFile()](DSC2-Syntax#fromfile)
@@ -37,14 +39,4 @@
     - [Example 2](DSC2-Syntax#example-2)
     - [Example 3](DSC2-Syntax#example-3)
 - [Runtime Variables](DSC2-Syntax#runtime-variables)
-
-**Pending Problems**
-- [DSC Interface Design Thoughts](Pending-Problems#dsc-interface-design-thoughts)
-    - [Two design problems (solved)](Pending-Problems#two-design-problems-solved)
-    - [A more general design theme (solved)](Pending-Problems#a-more-general-design-theme-solved)
-    - [Some implementation thoughts](Pending-Problems#some-implementation-thoughts)
-- [DSC Program Release](Pending-Problems#dsc-program-release)
-- [Feature Requests](Pending-Problems#feature-requests)
-- [Sanity Check Reminders](Pending-Problems#sanity-check-reminders)
-- [Examples](Pending-Problems#examples)
 

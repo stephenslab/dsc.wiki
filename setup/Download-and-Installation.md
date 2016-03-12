@@ -9,9 +9,7 @@ TBA
 You can test your `dsc2` installation by viewing its interface via `dsc -h`:
 
 ```
-  usage: dsc [-h] {execute,show} ...
-  
-  Implementation of Dynamic Statistical Comparisons
+  usage: dsc [-h] [--version] {execute,show} ...
   
   positional arguments:
     {execute,show}
@@ -20,6 +18,7 @@ You can test your `dsc2` installation by viewing its interface via `dsc -h`:
   
   optional arguments:
     -h, --help      show this help message and exit
+    --version       show program's version number and exit
   
 ```
 
