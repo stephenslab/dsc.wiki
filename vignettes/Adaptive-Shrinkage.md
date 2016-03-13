@@ -2,7 +2,7 @@ DSC file `settings.yaml`:
 
 ```yaml
   simulate:
-      exe: datamaker.R
+      exec: datamaker.R
       seed: R(1:2)
       params:
           g: Asis(normalmix(c(2/3,1/3),c(0,0),c(1,2))),
@@ -11,17 +11,17 @@ DSC file `settings.yaml`:
           max_pi0: 1
           nsamp: 1000
           betahatsd: 1
-          __alias__: args = RList()
+          .alias: args = RList()
       return: data, true_beta = R(data$meta$beta)
   
   shrink:
-      exe: runash.R
+      exec: runash.R
       params:
           args: $data
       return: data, beta_est = R(data$beta_est)
   
   RMSE:
-      exe: score.R
+      exec: score.R
       params:
           beta_true: $true_beta
           beta_est: $beta_est
@@ -31,9 +31,8 @@ DSC file `settings.yaml`:
       run: simulate *
            shrink *
            RMSE
-      runtime:
-          R_libs: github/stephens999/ashr
-          exe_path: bin
-          output: ash
+      R_libs: github/stephens999/ashr
+      exec_path: bin
+      work_dir: ash
   
 ```

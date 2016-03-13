@@ -4,7 +4,7 @@ DSC file `settings.yaml`:
 
 ```yaml
   simulate:
-      exe: rt.R, rcauchy.R
+      exec: rt.R, rcauchy.R
       seed: R(1:5)
       params:
           n: 1000
@@ -12,19 +12,19 @@ DSC file `settings.yaml`:
       return: x, true_loc
   
   transform:
-      exe: qnorm.R
+      exec: qnorm.R
       params:
           x: $x
       return: x
   
   estimate:
-      exe: mean.R, median.R
+      exec: mean.R, median.R
       params:
           x: $x
       return: loc
   
   mse:
-      exe: MSE.R
+      exec: MSE.R
       params:
           mean_est: $loc
           true_mean: $true_loc
@@ -34,8 +34,7 @@ DSC file `settings.yaml`:
       run: simulate *
            (transform * estimate, estimate) *
            mse
-      runtime:
-          exe_path: .
-          output: one_sample_location
+      exec_path: .
+      work_dir: one_sample_location
   
 ```

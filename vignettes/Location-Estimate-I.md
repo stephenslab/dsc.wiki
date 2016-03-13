@@ -41,7 +41,7 @@ And the dsc configuration file  `settings.yaml`:
 
 ```yaml
   simulate:
-      exe: rnorm.R, rt.R
+      exec: rnorm.R, rt.R
       seed: R(1:5)
       params:
           n: 1000
@@ -49,13 +49,13 @@ And the dsc configuration file  `settings.yaml`:
       return: x, true_mean
   
   estimate:
-      exe: mean.R, median.R
+      exec: mean.R, median.R
       params:
           x: $x
       return: mean
   
   mse:
-      exe: MSE.R
+      exec: MSE.R
       params:
           mean_est: $mean
           true_mean: $true_mean
@@ -65,9 +65,8 @@ And the dsc configuration file  `settings.yaml`:
       run: simulate *
            estimate *
            mse
-      runtime:
-          exe_path: R/scenarios, R/methods, R/scores
-          output: one_sample_location
+      exec_path: R/scenarios, R/methods, R/scores
+      work_dir: one_sample_location
   
 ```
 
@@ -89,10 +88,10 @@ We change the `estimate` block to the following:
 
 ```yaml
   estimate:
-      exe: mean.R, median.R, winsor.R
+      exec: mean.R, median.R, winsor.R
       params:
           x: $x
-          exe[3]:
+          exec[3]:
               trim: 0.1, 0.2
       return: mean
   
@@ -105,7 +104,7 @@ We keep the `estimate` block the same but we add a new block `estimate_winsor`, 
 
 ```yaml
   estimate_winsor:
-      exe: winsor.R
+      exec: winsor.R
       params:
           x: $x
   	      trim: 0.1, 0.2

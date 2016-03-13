@@ -2,7 +2,7 @@ DSC file `settings.yaml`:
 
 ```yaml
   simulate:
-      exe: datamaker.R
+      exec: datamaker.R
       seed: R(1:50)
       params:
           path: R(gsub("[[:space:]]", "", readChar($(fileName), file.info($(fileName))$size)))
@@ -10,7 +10,7 @@ DSC file `settings.yaml`:
           Nsamp: 2, 10, 50
           Ngene: 10000
           breaksample: FALSE, TRUE
-          __alias__: args = RList()
+          .alias: args = RList()
       return: data, meta = R(data$meta)
   
   simulate_normalized(simulate):
@@ -32,55 +32,55 @@ DSC file `settings.yaml`:
           poisthin: TRUE
   
   correction:
-      exe: SVA.R, RUV.R, myrna.R
+      exec: SVA.R, RUV.R, myrna.R
       params:
           data: $data
-          __alias__: args = RList()
+          .alias: args = RList()
       return: data
   
   transform:
-      exe: voom.R, quasibinom.R, edgeRglm.R, DESeq2glm.R
+      exec: voom.R, quasibinom.R, edgeRglm.R, DESeq2glm.R
       params:
           data: $data
-          __alias__: args = RList()
+          .alias: args = RList()
       return: data
   
   test:
-      exe: edgeR.R, DESeq2.R, ash.R, jointash.R, limma.R
+      exec: edgeR.R, DESeq2.R, ash.R, jointash.R, limma.R
       params:
           data: $data
-          __alias__: args = RList()
-          exe[1,2]:
+          .alias: args = RList()
+          exec[1,2]:
               glm: TRUE, FALSE
-          exe[5]:
+          exec[5]:
               robust: TRUE, FALSE
       return: output
   
   score:
-      exe: score.R
+      exec: score.R
       params:
           data: $meta
-          output: $output
+          work_dir: $output
       return: result
   
   DSC:
       run: (simulate, simulate_normalized, simulate_partial_null, simulate_thinning) *
            (correction * transform * test[3:4], correction * transform[1] * test[5], test[1:2]) *
            score
-      runtime:
-          R_libs: github/stephens999/ashr, bioc/DESeq2, bioc/qvalue/3.2, mixash, github/mengyin/vash, limma,
-                  edgeR, RUVSeq, sva, data.table, DESeq
-          exe_path: bin
-          output: gtex_total
-          variables:
-              fileName: data_path.txt
+      R_libs: github/stephens999/ashr, bioc/DESeq2, bioc/qvalue/3.2, mixash, github/mengyin/vash, limma,
+              edgeR, RUVSeq, sva, data.table, DESeq
+      exec_path: bin
+      work_dir: gtex_total
+      parameters:
+          fileName: data_path.txt
+  
 ```
 
 And an alternative equivalent version where methods are kept separate:
 
 ```yaml
   simulate:
-      exe: datamaker.R
+      exec: datamaker.R
       seed: R(1:50)
       params:
           path: R(gsub("[[:space:]]", "", readChar($(fileName), file.info($(fileName))$size)))
@@ -88,7 +88,7 @@ And an alternative equivalent version where methods are kept separate:
           Nsamp: 2, 10, 50
           Ngene: 10000
           breaksample: FALSE, TRUE
-          __alias__: args = RList()
+          .alias: args = RList()
       return: data, meta = R(data$meta)
   
   simulate_normalized(simulate):
@@ -110,55 +110,55 @@ And an alternative equivalent version where methods are kept separate:
           poisthin: TRUE
   
   SVA:
-      exe: SVA.R
+      exec: SVA.R
       params:
           data: $data
-          __alias__: args = RList()
+          .alias: args = RList()
       return: data
   
   RUV(SVA):
-      exe: RUV.R
+      exec: RUV.R
   
   myrna(SVA):
-      exe: myrna.R
+      exec: myrna.R
   
   voom(SVA):
-      exe: voom.R
+      exec: voom.R
   
   quasibinom(voom):
-      exe: quasibinom.R
+      exec: quasibinom.R
   
   edgeRglm(SVA):
-      exe: edgeRglm.R
+      exec: edgeRglm.R
   
   DESeq2glm(SVA):
-      exe: DESeq2glm.R
+      exec: DESeq2glm.R
   
   ash(SVA):
-      exe: ash.R
+      exec: ash.R
       return: output
   
   edgeR(ash):
-      exe: edgeR.R
+      exec: edgeR.R
       params:
           glm: TRUE, FALSE
   
   DESeq2(edgeR):
-      exe: DESeq2.R
+      exec: DESeq2.R
   
   jointash(ash):
-      exe: jointash.R
+      exec: jointash.R
   
   limma(ash):
-      exe: limma.R
+      exec: limma.R
       params:
           robust: TRUE, FALSE
   
   score:
-      exe: score.R
+      exec: score.R
       params:
           data: $meta
-          output: $output
+          work_dir: $output
       return: result
   
   DSC:
@@ -167,11 +167,11 @@ And an alternative equivalent version where methods are kept separate:
             (SVA, RUV, myrna) * voom * limma,
             (edgeR, DESeq2)) *
            score
-      runtime:
-          R_libs: github/stephens999/ashr, bioc/DESeq2, bioc/qvalue, mixash, github/mengyin/vash, limma,
-                  bioc/edgeR, RUVSeq, sva, data.table, DESeq
-          exe_path: bin
-          output: gtex_total
-          variables:
-              fileName: data_path.txt
+      R_libs: github/stephens999/ashr, bioc/DESeq2, bioc/qvalue, mixash, github/mengyin/vash, limma,
+              bioc/edgeR, RUVSeq, sva, data.table, DESeq
+      exec_path: bin
+      work_dir: gtex_total
+      parameters:
+          fileName: data_path.txt
+  
 ```
