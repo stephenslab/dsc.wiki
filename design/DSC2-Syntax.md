@@ -156,9 +156,6 @@ Without the `.logic` keyword, DSC will run all combinations of 5 values of `n`, 
 
 then all `exec` takes a parameter `mu`, except for `exec[2]` which requires parameter with name `theta`, but `theta` in `exec[2]` is equivalent to `mu` in other `exec`. To reflect the logic, DSC loads values from `mu` and assign them to `theta` for `exec[2]`.
 
-#### Scope of .alias
-When `.alias` is used under `params` but outside any `exec[i]`, then it will also effect all parameters under `exec[i]` when applicable. However this behavior can be overloaded by `.alias` under `exec[i]`.
-
 ### .options [optional]
 `.options` include parameters that controls behavior of the corresponding `exec` as it executes. Supported options include:
 
@@ -167,6 +164,11 @@ When `.alias` is used under `params` but outside any `exec[i]`, then it will als
 *  `inline`: True or False, of whether or not an R script is executed inline with the next procedure instead of producing return files. This feature is useful when the cost of computation for a procedure is more trivial than the cost of storing its output. For example if a simulation procedure is simply `runif(500000)` it makes more sense to save this line of code and execute it inline with the next step, rather than to save a vector of 500,000 random numbers to disk.
 
 FIXME: example of inline R script
+
+#### Scope of .logic, .alias and .options
+When these keywords appear under `params` but outside any `exec[i]`, then it will also effect all parameters under `exec[i]` when applicable. However this behavior can be overloaded under `exec[i]`.
+
+FIXME: example of scope
 
 ## DSC Block Operators
 ### R(), Python(), Shell()
@@ -259,28 +261,12 @@ Here the input parameter `data` is a file with name `$sim` (which, due to `$` sy
 
 Only files in `return` will be cached and saved. Other files are considered temporary files and will be removed upon completion of a computational step. In the example above, only `score` file will be saved. The `ped` files will be removed.
 
-### FromFile()
-This is used in `.alias` entries as a shortcut to indicate multiple string variables being file names, for example:
-
-```yaml
-    params:
-      data: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt
-      .alias: FromFile(data)
-```
-
-is equivalent to
-
-```yaml
-    params:
-      data: File(1.txt), File(2.txt), File(3.txt), File(4.txt), File(5.txt)
-```
-
 ### Prefix(), Suffix()
 These are used to extract patterns from file names, for example:
 
 ```yaml
       params:
-          data: File($sim)
+          data: $sim
           ped: File(Prefix($sim).ped)
           ...
 ```
