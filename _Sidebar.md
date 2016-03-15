@@ -3,7 +3,6 @@
 
 * [[Design and Features|Design-and-Features]]
 * [[DSC2 Syntax|DSC2-Syntax]]
-* [[Implementation Details|Implementation-Details]]
 
 **Setup Guide**
 
