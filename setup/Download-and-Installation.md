@@ -36,6 +36,6 @@ and `dsc execute -h`:
     -h, --help            show this help message and exit
     -v {0,1,2,3,4}, --verbosity {0,1,2,3,4}
                           Output error (0), warning (1), info (2), debug (3) and
-                          trace (4) information. (default: None)
+                          trace (4) information. (default: 2)
   
 ```
