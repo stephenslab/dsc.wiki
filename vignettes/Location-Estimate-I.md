@@ -66,9 +66,7 @@ And the dsc configuration file  `settings.yaml`:
            estimate *
            mse
       exec_path: R/scenarios, R/methods, R/scores
-      work_dir: one_sample_location
-      output: dsc_test
-  
+      output: one_sample_location
 ```
 
 The **run** sequence in the DSC section reflects a typical DSC setup where `simulate` creates *scenarios* under various settings, `estimate` applies various *methods* to analyze data and `mse` is a *score* that measures the performance of different methods. They are connected by `*` to allow for all possible combinations of computational steps from these 3 blocks.
