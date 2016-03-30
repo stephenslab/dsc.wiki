@@ -1,9 +1,20 @@
 ## Package Installation
-### Binary releases
-TBA
+### Install conda
+```
+wget https://repo.continuum.io/miniconda/Miniconda-latest-Linux-x86_64.sh
+bash Miniconda-latest-Linux-x86_64.sh
+```
+
+### PIP release
+```
+pip install dsc2
+```
 
 ### Source compile
-TBA
+```
+conda install scipy pandas pytables sympy psutil
+pip install rpy2
+```
 
 ## Interface Preview
 You can test your `dsc2` installation by viewing its interface via `dsc -h`:
@@ -27,13 +38,15 @@ You can test your `dsc2` installation by viewing its interface via `dsc -h`:
 and `dsc execute -h`:
 
 ```
-  usage: dsc execute [-h] [-v {0,1,2,3,4}] dsc_file
+  usage: dsc execute [-h] [-j jobs] [-d] [-v {0,1,2,3,4}] dsc_file
   
   positional arguments:
     dsc_file              DSC file
   
   optional arguments:
     -h, --help            show this help message and exit
+    -j jobs               Number of concurrent processes allowed. (default: 1)
+    -d                    "dryrun" mode. (default: False)
     -v {0,1,2,3,4}, --verbosity {0,1,2,3,4}
                           Output error (0), warning (1), info (2), debug (3) and
                           trace (4) information. (default: 2)
