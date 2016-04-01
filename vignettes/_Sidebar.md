@@ -1,9 +1,11 @@
 **[Wiki Home](https://github.com/stephenslab/dsc2/wiki)**
 
 **Quick Start**
-- [DSC Setup](Quick-Start#dsc-setup)
-- [Add New Method](Quick-Start#add-new-method)
-    - [Add to existing block](Quick-Start#add-to-existing-block)
-    - [Add a new block](Quick-Start#add-a-new-block)
+- [DSC Specification](Quick-Start#dsc-specification)
 - [Run DSC](Quick-Start#run-dsc)
+
+**Update Existing DSC**
+- [Add New Method](Update-Existing-DSC#add-new-method)
+    - [Add to existing block](Update-Existing-DSC#add-to-existing-block)
+    - [Add a new block](Update-Existing-DSC#add-a-new-block)
 

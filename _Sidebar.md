@@ -5,9 +5,10 @@
 * [[DSC2 Syntax|DSC2-Syntax]]
 * [[Sample DSC Files|Sample-DSC-Files]]
 
-**Short Course**
+**Mini Course**
 
 * [[Quick Start|Quick-Start]]
+* [[Update Existing DSC|Update-Existing-DSC]]
 
 **Setup Guide**
 

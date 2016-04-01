@@ -1,43 +1,7 @@
-## DSC Setup
-This minimal example shows comparison of location parameter estimation methods. It is a re-implementation of a [DSCR example](https://github.com/stephens999/dscr/blob/master/vignettes/one_sample_location.rmd) in DSC2 framework. Below is a list of contents involved:
+In this tutorial we will use DSC to compare methods implemented in [R](https://cran.r-project.org/) for location parameter estimations. It is a re-implementation of a [DSCR example](https://github.com/stephens999/dscr/blob/master/vignettes/one_sample_location.rmd). Material used in this document can be found in [DSC2 vignettes repo](https://github.com/stephenslab/dsc2/tree/master/vignettes/one_sample_location).
 
-```
-  ├── R
-  │   ├── methods
-  │   │   ├── mean.R
-  │   │   └── median.R
-  │   ├── scenarios
-  │   │   ├── rnorm.R
-  │   │   └── rt.R
-  │   └── scores
-  │       └── MSE.R
-  └── settings.yaml
-```
-
-Contents of R scripts are:
-
-```r
-  ==> ../vignettes/one_sample_location/R/methods/mean.R <==
-  mean = mean(x)
-  
-  
-  ==> ../vignettes/one_sample_location/R/methods/median.R <==
-  mean = median(x)
-  
-  ==> ../vignettes/one_sample_location/R/scores/MSE.R <==
-  mse = (mean_est-true_mean)^2
-  
-  ==> ../vignettes/one_sample_location/R/scenarios/rt.R <==
-  # produces n random numbers from t with df=2 and  with specified mean
-  x=true_mean+rt(n,df=2)
-  
-  ==> ../vignettes/one_sample_location/R/scenarios/rnorm.R <==
-  # produces n random numbers from normal with specified mean
-  x=rnorm(n,mean=true_mean)
-  
-```
-
-And the dsc configuration file  `settings.yaml`:
+## DSC Specification
+The DSC problem is fully specified as:
 
 ```yaml
   simulate:
@@ -69,64 +33,31 @@ And the dsc configuration file  `settings.yaml`:
       output: dsc_result
 ```
 
-The **run** sequence in the DSC section reflects a typical DSC setup where `simulate` creates *scenarios* under various settings, `estimate` applies various *methods* to analyze data and `mse` is a *score* that measures the performance of different methods. They are connected by `*` to allow for all possible combinations of computational steps from these 3 blocks.
-
-## Add New Method
-The example above contains 3 DSC blocks, `simulate`, `estimate` and `mse`. It is straightforward to incorporate new computational routines into existing blocks, or add additional blocks if the new routine does not resemble existing routines in interface (i.e., input parameters and return values).
-
-For example we want to add a new routine for location estimate via the *Winsorized* mean. The routine is implemented as `winsor.R`:
+All computational routines in this DSC are R scripts (each with one line of code!), located in directories as specified in the `DSC::exec_path` entry of the configuration file. Contents of these R scripts are:
 
 ```r
-  mean = winsor.mean(x, trim = trim, na.rm = TRUE)
-```
-
-Note that this routine requires an additional parameter `trim` that does not exist in any old routines. Adding it to current DSC requires minimal changes to the DSC file and we do it in two flavors which will result in the same outcome. In practice a DSC task may often be implemented in multiple flavors; one should always try to adopt a flavor that is most logically clear and succinct.
-
-### Add to existing block
-We change the `estimate` block to the following:
-
-```yaml
-  estimate:
-      exec: mean.R, median.R, winsor.R
-      params:
-          x: $x
-          exec[3]:
-              trim: 0.1, 0.2
-      return: mean
+  ==> ../vignettes/one_sample_location/R/methods/mean.R <==
+  mean = mean(x)
+  
+  
+  ==> ../vignettes/one_sample_location/R/methods/median.R <==
+  mean = median(x)
+  
+  ==> ../vignettes/one_sample_location/R/scores/MSE.R <==
+  mse = (mean_est-true_mean)^2
+  
+  ==> ../vignettes/one_sample_location/R/scenarios/rt.R <==
+  # produces n random numbers from t with df=2 and  with specified mean
+  x=true_mean+rt(n,df=2)
+  
+  ==> ../vignettes/one_sample_location/R/scenarios/rnorm.R <==
+  # produces n random numbers from normal with specified mean
+  x=rnorm(n,mean=true_mean)
   
 ```
 
-Note that we appended the new executable `winsor.R` to the `exe` entry, along with an executable specific parameter specification in the `params` section to assign two possible values to `trim` which essentially provides two versions of Winsorization for comparison.
+It is important to ensure the parameter names and return variable names match between R script and DSC files. For example the `simulate` block involves computational routines `rnorm.R` and `rt.R`, both takes parameters `n` and `true_mean` and generates a new variable `x` as return value (the other return variable `true_mean` already exists as input parameter). The corresponding R scripts `rnorm.R` reads ` x = rnorm(n, mean=true_mean)` which uses the input parameters `n` and `true_mean` on the right hand side to produce `x` on the left hand side which will be returned to DSC. The same holds for `rt.R` which reads `x = true_mean + rt(n, df=2)`.
 
-### Add a new block
-We keep the `estimate` block the same but we add a new block `estimate_winsor`, and modify the **run** sequence in the DSC section to use this new block:
-
-```yaml
-  estimate_winsor:
-      exec: winsor.R
-      params:
-          x: $x
-  	      trim: 0.1, 0.2
-      return: mean
-  
-  DSC:
-      run: simulate *
-           (estimate, estimate_winsor) *
-           mse
-  
-```
-
-In the **run** sequence, the previous `estimate` and the new `estimate_winsor` blocks will be executed in parallel to each other, both taking input from `simulate` block and generating output for `mse` block.
+The `DSC::run` entry reflects a typical DSC setup where `simulate` creates *scenarios* under various settings, `estimate` applies various *methods* to analyze data and `mse` is a *score* that measures the performance of different methods. They are connected by `*` to allow for all possible combinations of computational steps from these 3 blocks.
 
 ## Run DSC
-**(TBA)**
-
-```
-dsc execute -c settings.yaml
-```
-
-```
-  MESSAGE: ...
-```
-
-Contents of DSC output can be examined via `dsc show` or visualized via `dsc viz` ...
