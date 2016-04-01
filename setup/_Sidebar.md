@@ -2,7 +2,8 @@
 
 **Download and Installation**
 - [Package Installation](Download-and-Installation#package-installation)
-    - [Binary releases](Download-and-Installation#binary-releases)
+    - [Install conda](Download-and-Installation#install-conda)
+    - [PIP release](Download-and-Installation#pip-release)
     - [Source compile](Download-and-Installation#source-compile)
 - [Interface Preview](Download-and-Installation#interface-preview)
 

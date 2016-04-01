@@ -17,23 +17,23 @@ This minimal example shows comparison of location parameter estimation methods. 
 Contents of R scripts are:
 
 ```r
-  ==> ../vignettes/one_sample_location/R/methods/mean.R <==
-  mean = mean(x)
-  
-  
-  ==> ../vignettes/one_sample_location/R/methods/median.R <==
-  mean = median(x)
-  
-  ==> ../vignettes/one_sample_location/R/scores/MSE.R <==
-  mse = (mean_est-true_mean)^2
+  ==> ../vignettes/one_sample_location/R/scenarios/rnorm.R <==
+  # produces n random numbers from normal with specified mean
+  x=rnorm(n,mean=true_mean)
   
   ==> ../vignettes/one_sample_location/R/scenarios/rt.R <==
   # produces n random numbers from t with df=2 and  with specified mean
   x=true_mean+rt(n,df=2)
   
-  ==> ../vignettes/one_sample_location/R/scenarios/rnorm.R <==
-  # produces n random numbers from normal with specified mean
-  x=rnorm(n,mean=true_mean)
+  ==> ../vignettes/one_sample_location/R/scores/MSE.R <==
+  mse = (mean_est-true_mean)^2
+  
+  ==> ../vignettes/one_sample_location/R/methods/median.R <==
+  mean = median(x)
+  
+  ==> ../vignettes/one_sample_location/R/methods/mean.R <==
+  mean = mean(x)
+  
   
 ```
 
@@ -42,7 +42,7 @@ And the dsc configuration file  `settings.yaml`:
 ```yaml
   simulate:
       exec: rnorm.R, rt.R
-      seed: R(1:5)
+      seed: R(1:10)
       params:
           n: 1000
           true_mean: 0, 1
@@ -66,7 +66,7 @@ And the dsc configuration file  `settings.yaml`:
            estimate *
            mse
       exec_path: R/scenarios, R/methods, R/scores
-      output: one_sample_location
+      output: dsc_result
 ```
 
 The **run** sequence in the DSC section reflects a typical DSC setup where `simulate` creates *scenarios* under various settings, `estimate` applies various *methods* to analyze data and `mse` is a *score* that measures the performance of different methods. They are connected by `*` to allow for all possible combinations of computational steps from these 3 blocks.
