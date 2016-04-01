@@ -26,16 +26,20 @@ The example reads:
 ```yaml
   simulate:
       exec: rt.R, rcauchy.R
-      seed: R(1:5)
+      seed: R(1:10)
       params:
           n: 1000
           true_loc: 0, 1
       return: x, true_loc
   
   transform:
-      exec: qnorm.R
+      exec: winsor1.R, winsor2.R
       params:
           x: $x
+          exec[1]:
+              fraction: 0.05
+          exec[2]:
+              multiple: 3
       return: x
   
   estimate:
@@ -55,16 +59,15 @@ The example reads:
       run: simulate *
            (transform * estimate, estimate) *
            mse
-      exec_path: .
-      work_dir: one_sample_location
-  
+      exec_path: R
+      output: dsc_result
 ```
 
 Each section in the DSC file, except for the last "DSC" section, is called a *DSC block*. Each DSC block defines a family of computational routines (the `exec`), input to these routines (`params`) and output (`return`). The family of routines in the same block share similar (not necessarily the same) input parameters, and strictly the same return values. In this example, computational steps from the same block are logically concurrent to each other, because routines for all `exec` entries are independent. The "DSC" section defines the sequence of steps to execute, via logical combinations of available DSC blocks.
 
 In this example, the first part of the DSC sequence calls the "simulate" block, which has two computational routines `rcauchy.R` and `rt.R`. These routines generate `n` random samples under Cauchy distribution with location parameter `true_loc`, and *t* distribution with non-centrality parameter `true_loc`, respectively. There are 2 choices of computational routines, each routine has one choice of `n` (1000) and two choices of `true_loc` (0 and 1). 5 replicates are involved as defined by `seed`. As a result, the "simulate" block has 20 parallel computational steps.
 
-The second part of the sequence consists of "transform" and "estimate" blocks. "transform" block takes input data and performs quantile normalization. "estimate" block defines two computational routines to estimate location parameter, via sample mean (`mean.R`) and median (`median.R`) respectively. In this part, there are two types of procedures: the first is `transform + estimate` which runs the "transform" family of steps first, then run the "estimate" family after data has been transformed; the second is `estimate` which directly performs parameter estimation with the original data produced by its upstream computational steps.
+The second part of the sequence consists of "transform" and "estimate" blocks. "transform" block performs two types of winsorization on input data. "estimate" block defines two computational routines to estimate location parameter, via sample mean (`mean.R`) and median (`median.R`) respectively. In this part, there are two types of procedures: the first is `transform + estimate` which runs the "transform" family of steps first, then run the "estimate" family after data has been transformed; the second is `estimate` which directly performs parameter estimation with the original data produced by its upstream computational steps.
 
 The last part of the sequence calls the "mse" block, which has a single computational routine `MSE.R` to calculate the mean square error as a summary of comparison between the *true* (`true_mean`) and *estimated* (`mean_est`) location parameters, taking `$true_loc` and `$loc` respectively which correspond to the `return` values from previous computational steps.
 
