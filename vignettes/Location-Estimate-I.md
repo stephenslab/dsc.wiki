@@ -17,23 +17,23 @@ This minimal example shows comparison of location parameter estimation methods. 
 Contents of R scripts are:
 
 ```r
-  ==> ../vignettes/one_sample_location/R/scenarios/rnorm.R <==
-  # produces n random numbers from normal with specified mean
-  x=rnorm(n,mean=true_mean)
+  ==> ../vignettes/one_sample_location/R/methods/mean.R <==
+  mean = mean(x)
+  
+  
+  ==> ../vignettes/one_sample_location/R/methods/median.R <==
+  mean = median(x)
+  
+  ==> ../vignettes/one_sample_location/R/scores/MSE.R <==
+  mse = (mean_est-true_mean)^2
   
   ==> ../vignettes/one_sample_location/R/scenarios/rt.R <==
   # produces n random numbers from t with df=2 and  with specified mean
   x=true_mean+rt(n,df=2)
   
-  ==> ../vignettes/one_sample_location/R/scores/MSE.R <==
-  mse = (mean_est-true_mean)^2
-  
-  ==> ../vignettes/one_sample_location/R/methods/median.R <==
-  mean = median(x)
-  
-  ==> ../vignettes/one_sample_location/R/methods/mean.R <==
-  mean = mean(x)
-  
+  ==> ../vignettes/one_sample_location/R/scenarios/rnorm.R <==
+  # produces n random numbers from normal with specified mean
+  x=rnorm(n,mean=true_mean)
   
 ```
 

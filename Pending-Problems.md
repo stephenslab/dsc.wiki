@@ -8,6 +8,7 @@ This page documents some pre-mature thoughts that do not make to the github issu
 
 ### TODO
 *  Handle multiple sequences
+*  Auto install R library
 *  Get 3 examples to work: ashr, one sample location I and II
  *  complete their vignettes
 *  Export in dryrun mode
@@ -24,6 +25,9 @@ This page documents some pre-mature thoughts that do not make to the github issu
 *  Real parallel
 *  Cluster
 *  Possibly a web server that will help greatly in boosting its popularity (Nan)?
+
+### Hard TODO
+*  Smarter way to avoid loading large rpy2 objects
 
 ## Resolved
 ### DSC interface design thoughts
