@@ -3,6 +3,12 @@
 **Quick Start**
 - [DSC Specification](Quick-Start#dsc-specification)
 - [Run DSC](Quick-Start#run-dsc)
+- [Re-run DSC](Quick-Start#re-run-dsc)
+
+**Quick Start**
+- [DSC Specification](Quick-Start#dsc-specification)
+- [Run DSC](Quick-Start#run-dsc)
+- [Re-run DSC](Quick-Start#re-run-dsc)
 
 **Update Existing DSC**
 - [Add New Method](Update-Existing-DSC#add-new-method)
