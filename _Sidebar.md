@@ -8,7 +8,6 @@
 **Mini Course**
 
 * [[Quick Start|Quick-Start]]
-* [[Quick Start|Quick-Start]]
 * [[Update Existing DSC|Update-Existing-DSC]]
 
 **Setup Guide**
