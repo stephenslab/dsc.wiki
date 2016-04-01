@@ -1,16 +1,13 @@
 This page documents some pre-mature thoughts that do not make to the github issues, along with temporary reminders during the coding process.
 
 ## Pending
-### Some implementation thoughts
-*  Documentation: a short course on dsc2, based on examples in vignettes
- *  Example vignettes should be well written
- *  Perhaps vash will be the first real field test?
-
 ### TODO
 *  Handle multiple sequences
 *  Auto install R library
 *  Get 3 examples to work: ashr, one sample location I and II
  *  complete their vignettes
+*  Documentation: a short course on dsc2, based on examples in vignettes
+ *  Example vignettes should be well written
 *  Export in dryrun mode
 *  Reset parameters via command options
 *  Release version 0.1.0 via pip
