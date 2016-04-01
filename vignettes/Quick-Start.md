@@ -1,7 +1,7 @@
 In this tutorial we will use DSC to compare methods implemented in [R](https://cran.r-project.org/) for location parameter estimations. It is a re-implementation of a [DSCR example](https://github.com/stephens999/dscr/blob/master/vignettes/one_sample_location.rmd). Material used in this document can be found in [DSC2 vignettes repo](https://github.com/stephenslab/dsc2/tree/master/vignettes/one_sample_location).
 
 ## DSC Specification
-The DSC problem is fully specified as:
+The DSC problem is to assess location parameter estimation methods via simulation studies. We will simulate data under normal distribution and *t* distribution with 2 degrees of freedom; then estimate the location parameter using mean and median, and finally compare the performance of estimators by computing the difference between the estimate and the underlying parameter. The problem is fully specified in DSC2 language below:
 
 ```yaml
   simulate:
