@@ -17,4 +17,9 @@
 **Multiple DSC Sequences**
 - [DSC Specification](Multiple-DSC-Sequences#dsc-specification)
 - [Run DSC](Multiple-DSC-Sequences#run-dsc)
+    - [Performance of `mean` method](Multiple-DSC-Sequences#performance-of-mean-method)
+        - [No Winsorization](Multiple-DSC-Sequences#no-winsorization)
+        - [Winsorization 1: replace with limits](Multiple-DSC-Sequences#winsorization-1-replace-with-limits)
+        - [Winsorization 2: replace with deviations from mean](Multiple-DSC-Sequences#winsorization-2-replace-with-deviations-from-mean)
+    - [Performance of `median` method](Multiple-DSC-Sequences#performance-of-median-method)
 
