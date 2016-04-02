@@ -6,7 +6,7 @@ The [Quick Start](Quick-Start) example contains 3 DSC blocks, `simulate`, `estim
 
 There are two ways to incorporate this new computational routine into DSC: either by adding it to the existing `estimate` block, or by adding a new block. For `winsor.R` there is an additional parameter `trim` which does not exist in `estimate`. We will show here two flavors to update, both involving minimal changes to the DSC file and result in the same outcome. In practice one should always try to adopt a flavor that is most logically clear and succinct.
 
-### Add steps to existing block
+## Add Steps to Existing Block
 We change the `estimate` block to the following:
 
 ```yaml
@@ -80,7 +80,7 @@ true_mean__rt_r	trim__winsor_r	avg(mean__winsor_r)	avg(mse__mse_r)
   1	0.2	1.0038971257264877	0.003171012342958741
 ```
 
-### Add a new block
+## Add a New Block
 Here we show an alternative flavor to update the existing DSC file: we keep the `estimate` block as is but add a new block `estimate_winsor`, and modify the **run** sequence in the DSC section to include this new block:
 
 ```yaml

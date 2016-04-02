@@ -11,6 +11,6 @@
 - [Intermediate Output Files](Exploring-DSC-Output#intermediate-output-files)
 
 **Update Existing DSC**
-    - [Add steps to existing block](Update-Existing-DSC#add-steps-to-existing-block)
-    - [Add a new block](Update-Existing-DSC#add-a-new-block)
+- [Add Steps to Existing Block](Update-Existing-DSC#add-steps-to-existing-block)
+- [Add a New Block](Update-Existing-DSC#add-a-new-block)
 
