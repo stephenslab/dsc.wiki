@@ -15,11 +15,10 @@
 - [Add a New Block](Update-Existing-DSC#add-a-new-block)
 
 **Multiple DSC Sequences**
-- [DSC Specification](Multiple-DSC-Sequences#dsc-specification)
-- [Run DSC](Multiple-DSC-Sequences#run-dsc)
-    - [Performance of `mean` method](Multiple-DSC-Sequences#performance-of-mean-method)
-        - [No Winsorization](Multiple-DSC-Sequences#no-winsorization)
-        - [Winsorization 1: replace with limits](Multiple-DSC-Sequences#winsorization-1-replace-with-limits)
-        - [Winsorization 2: replace with deviations from mean](Multiple-DSC-Sequences#winsorization-2-replace-with-deviations-from-mean)
-    - [Performance of `median` method](Multiple-DSC-Sequences#performance-of-median-method)
+- [DSC Specification and Execution](Multiple-DSC-Sequences#dsc-specification-and-execution)
+- [Performance of `mean` Method](Multiple-DSC-Sequences#performance-of-mean-method)
+    - [No Winsorization](Multiple-DSC-Sequences#no-winsorization)
+    - [Replace with limits](Multiple-DSC-Sequences#replace-with-limits)
+    - [Replace with deviations from mean](Multiple-DSC-Sequences#replace-with-deviations-from-mean)
+- [Performance of `median` Method](Multiple-DSC-Sequences#performance-of-median-method)
 
