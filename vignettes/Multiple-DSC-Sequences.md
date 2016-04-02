@@ -51,6 +51,7 @@ The DSC problem is fully specified as:
 where computational routines in `transformation` block are:
 
 ```r
+  ==> ../vignettes/one_sample_location_winsor/R/winsor1.R <==
   ##  replace the extreme values with limits
   winsor1 <- function (x, fraction=.05)
   {
@@ -64,6 +65,8 @@ where computational routines in `transformation` block are:
      return(x)
   }
   x = winsor1(x, fraction)
+  
+  ==> ../vignettes/one_sample_location_winsor/R/winsor2.R <==
   ## move the datapoints that are x times the absolute deviations from mean
   winsor2 <- function (x, multiple=3)
   {
@@ -78,6 +81,7 @@ where computational routines in `transformation` block are:
      return(y + med)
   }
   x = winsor2(x, multiple)
+  
 ```
 
 ## Run DSC
