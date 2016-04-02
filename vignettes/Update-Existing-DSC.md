@@ -30,6 +30,7 @@ dsc execute settings_add_method_v1.yaml -j8
 
 ```
   INFO: Constructing DSC from settings_add_method_v1.yaml ...
+  INFO: R library psych (1.5.8) is available
   INFO: Running DSC jobs ...
   simulate_1+estimate_1+mse_1: 100% [==========================] 3 46.0/s in 00:00:00
   simulate_1+estimate_2+mse_1: 100% [==========================] 3 47.7/s in 00:00:00
@@ -95,6 +96,7 @@ dsc execute settings_add_method_v2.yaml -j8
 
 ```
   INFO: Constructing DSC from settings_add_method_v2.yaml ...
+  INFO: R library psych (1.5.8) is available
   INFO: Running DSC jobs ...
   simulate_1+estimate_1+mse_1: 100% [==========================] 3 48.3/s in 00:00:00
   simulate_1+estimate_2+mse_1: 100% [==========================] 3 48.8/s in 00:00:00
