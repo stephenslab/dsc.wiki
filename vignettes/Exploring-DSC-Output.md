@@ -1,4 +1,4 @@
-This is a continuation of [previous tutorial](Quick-Start). Here we will focus on the output from DSC.
+This is a continuation of [the Quick Start tutorial](Quick-Start). Here we will focus on analyzing output from DSC.
 
 A DSC file has an entry `DSC::output` where a output name must be specified. In our case it is
 
@@ -80,9 +80,9 @@ dsc query dsc_result.db -i 'avg(mean__median_r)' 'avg(mse__mse_r)' -g true_mean_
   1	0.9925173474594888	0.0021355380239265224
 ```
 
-Here `avg()` is a SQLite [aggregate function](https://www.sqlite.org/lang_aggfunc.html) and `-g` means to group values by specified column before applying any functions. You can use other SQLite aggregate function to data.
+Here `avg()` is a SQLite [aggregate function](https://www.sqlite.org/lang_aggfunc.html) and `-g` means to group values by specified column before applying any functions. You can apply other aggregate functions to data.
 
-You can control the displayed precision of output using `-p` option. For example to display up to 2 decimal points,
+Displayed precision of output can be controlled by `-p` option. For example to display up to 2 decimal points,
 
 ```
 dsc query dsc_result.db -i 'avg(mean__median_r)' 'avg(mse__mse_r)' -g true_mean__rt_r -p 2
