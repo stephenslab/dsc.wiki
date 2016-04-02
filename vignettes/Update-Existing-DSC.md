@@ -10,14 +10,6 @@ There are two ways to incorporate this new computational routine into DSC: eithe
 We change the `estimate` block to the following:
 
 ```yaml
-  simulate:
-      exec: rnorm.R, rt.R
-      seed: R(1:10)
-      params:
-          n: 1000
-          true_mean: 0, 1
-      return: x, true_mean
-  
   estimate:
       exec: mean.R, median.R, winsor.R
       params:
@@ -26,23 +18,11 @@ We change the `estimate` block to the following:
               trim: 0.1, 0.2
       return: mean
   
-  mse:
-      exec: MSE.R
-      params:
-          mean_est: $mean
-          true_mean: $true_mean
-      return: mse
-  
-  DSC:
-      run: simulate *
-           estimate *
-           mse
-      R_libs: psych
-      exec_path: R/scenarios, R/methods, R/scores
-      output: dsc_result
 ```
 
-Note that we appended the new executable `winsor.R` to the `exe` entry, along with an executable specific parameter specification in the `params` section to assign two possible values to `trim` which essentially provides two versions of Winsorization for comparison.
+where we appended the new executable `winsor.R` to the `exec` entry, along with an executable specific parameter specification in the `params` section to assign two possible values to `trim` which essentially provides two versions of Winsorization for comparison.
+
+To run the new DSC,
 
 ```
 dsc execute settings_add_method_v1.yaml -j8
@@ -63,13 +43,12 @@ dsc execute settings_add_method_v1.yaml -j8
   INFO: Elapsed time 13.018 seconds.
 ```
 
-Notice the elapsed time. Compared to 16.612 seconds in [Quick Start](Quick-Start#run-dsc), the updated DSC has more computational steps but the time consumption is less. This is because DSC2 can make use of cache and execute only the newly added steps. Elapsed time is 30.094 seconds if no cache is used (via `-f` option, command not shown here).
+Compared to 16.612 seconds in [Quick Start](Quick-Start#run-dsc), the updated DSC doubled computational steps in `estimate` (thus `mse` as well) but the elapsed time is 13.018 seconds. This is because DSC2 can make use of cache and execute only the newly added steps. Elapsed time is 30.094 seconds if no cache is used (via `-f` option, command not shown here).
 
 To view performance of `winsor.R`
 
 ```
 dsc query dsc_result.db -i 'avg(mean__winsor_r)' 'avg(mse__mse_r)' -g true_mean__rt_r trim__winsor_r
-true_mean__rt_r	trim__winsor_r	avg(mean__winsor_r)	avg(mse__mse_r)
 ```
 
 ```
@@ -84,14 +63,6 @@ true_mean__rt_r	trim__winsor_r	avg(mean__winsor_r)	avg(mse__mse_r)
 Here we show an alternative flavor to update the existing DSC file: we keep the `estimate` block as is but add a new block `estimate_winsor`, and modify the **run** sequence in the DSC section to include this new block:
 
 ```yaml
-  simulate:
-      exec: rnorm.R, rt.R
-      seed: R(1:10)
-      params:
-          n: 1000
-          true_mean: 0, 1
-      return: x, true_mean
-  
   estimate:
       exec: mean.R, median.R
       params:
@@ -105,56 +76,12 @@ Here we show an alternative flavor to update the existing DSC file: we keep the 
           trim: 0.1, 0.2
       return: mean
   
-  mse:
-      exec: MSE.R
-      params:
-          mean_est: $mean
-          true_mean: $true_mean
-      return: mse
-  
-  DSC:
-      run: simulate *
-           (estimate, estimate_winsor) *
-           mse
-      R_libs: psych
-      exec_path: R/scenarios, R/methods, R/scores
-      output: dsc_result
   ...
-  simulate:
-      exec: rnorm.R, rt.R
-      seed: R(1:10)
-      params:
-          n: 1000
-          true_mean: 0, 1
-      return: x, true_mean
-  
-  estimate:
-      exec: mean.R, median.R
-      params:
-          x: $x
-      return: mean
-  
-  estimate_winsor:
-      exec: winsor.R
-      params:
-          x: $x
-          trim: 0.1, 0.2
-      return: mean
-  
-  mse:
-      exec: MSE.R
-      params:
-          mean_est: $mean
-          true_mean: $true_mean
-      return: mse
-  
   DSC:
       run: simulate *
            (estimate, estimate_winsor) *
            mse
-      R_libs: psych
-      exec_path: R/scenarios, R/methods, R/scores
-      output: dsc_result
+  
   ...
 ```
 
