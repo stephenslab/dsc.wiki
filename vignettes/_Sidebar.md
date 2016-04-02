@@ -5,6 +5,11 @@
 - [Run DSC](Quick-Start#run-dsc)
 - [Re-run DSC](Quick-Start#re-run-dsc)
 
+**Exploring DSC Output**
+- [DSC Database](Exploring-DSC-Output#dsc-database)
+- [DSC Database in Text Format](Exploring-DSC-Output#dsc-database-in-text-format)
+- [Intermediate Output Files](Exploring-DSC-Output#intermediate-output-files)
+
 **Update Existing DSC**
 - [Add New Method](Update-Existing-DSC#add-new-method)
     - [Add to existing block](Update-Existing-DSC#add-to-existing-block)

@@ -86,6 +86,7 @@ dsc query dsc_result.db -i true_mean__rnorm_r 'avg(mean__mean_r)' 'avg(mse__mse_
 ```
 
 ```
+  true_mean__rnorm_r	avg(mean__mean_r)	avg(mse__mse_r)
   0	-0.0006508698157896695	0.0008023048368730248
   1	0.9993491301842103	0.0008023048368730251
 ```
