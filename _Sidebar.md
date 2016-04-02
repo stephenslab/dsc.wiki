@@ -10,6 +10,7 @@
 * [[Quick Start|Quick-Start]]
 * [[Exploring DSC Output|Exploring-DSC-Output]]
 * [[Update Existing DSC|Update-Existing-DSC]]
+* [[Multiple DSC Sequences|Multiple-DSC-Sequences]]
 
 **Setup Guide**
 

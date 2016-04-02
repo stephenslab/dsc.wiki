@@ -14,3 +14,7 @@
 - [Add Steps to Existing Block](Update-Existing-DSC#add-steps-to-existing-block)
 - [Add a New Block](Update-Existing-DSC#add-a-new-block)
 
+**Multiple DSC Sequences**
+- [DSC Specification](Multiple-DSC-Sequences#dsc-specification)
+- [Run DSC](Multiple-DSC-Sequences#run-dsc)
+
