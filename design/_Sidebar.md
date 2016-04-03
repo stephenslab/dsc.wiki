@@ -17,6 +17,8 @@
         - [For executables](DSC2-Syntax#for-executables)
         - [For parameters](DSC2-Syntax#for-parameters)
     - [.alias [optional]](DSC2-Syntax#alias-optional)
+        - [For executables](DSC2-Syntax#for-executables)
+        - [For parameters](DSC2-Syntax#for-parameters)
     - [.options [optional]](DSC2-Syntax#options-optional)
         - [Scope of .logic, .alias and .options](DSC2-Syntax#scope-of-logic-alias-and-options)
 - [DSC Block Operators](DSC2-Syntax#dsc-block-operators)
