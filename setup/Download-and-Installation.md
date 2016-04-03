@@ -1,56 +1,24 @@
-## Package Installation
-### Install conda
+## Requirement
+DSC2 requires Python 3. If you do not have Python 3 on your system it is strongly recommended that you install Python 3 from `conda`:
+
 ```
 wget https://repo.continuum.io/miniconda/Miniconda-latest-Linux-x86_64.sh
 bash Miniconda-latest-Linux-x86_64.sh
 ```
 
-### PIP release
-```
-pip install dsc2
-```
+Follow the prompt to install it. Be sure to add the installation path to your shell environment (the installation script will ask if you'd like this be configured automatically: say Yes unless you know what you are doing).
 
-### Source compile
-```
-conda install scipy pandas pytables sympy psutil
-pip install rpy2
-```
-
-## Interface Preview
-You can test your `dsc2` installation by viewing its interface via `dsc -h`:
+## Released Versions
+Versioned release can be found at https://github.com/stephenslab/dsc2/releases. You can download and decompress the package, then run:
 
 ```
-  usage: dsc [-h] [--version] {execute,query} ...
-  
-  Implementation of Dynamic Statistical Comparisons
-  
-  positional arguments:
-    {execute,query}
-      execute        Execute DSC
-      query          Explore DSC benchmark data
-  
-  optional arguments:
-    -h, --help       show this help message and exit
-    --version        show program's version number and exit
-  
+python setup.py install
 ```
 
-and `dsc execute -h`:
+to install it.
 
+## Developing Version
 ```
-  usage: dsc execute [-h] [-j jobs] [-d] [-f] [-v {0,1,2,3,4}] dsc_file
-  
-  positional arguments:
-    dsc_file              DSC file
-  
-  optional arguments:
-    -h, --help            show this help message and exit
-    -j jobs               Number of concurrent processes allowed. (default: 1)
-    -d                    "dryrun" mode. (default: False)
-    -f                    Force executing DSC afresh regardless of already
-                          created results. (default: False)
-    -v {0,1,2,3,4}, --verbosity {0,1,2,3,4}
-                          Output error (0), warning (1), info (2), debug (3) and
-                          trace (4) information. (default: 2)
-  
+git clone https://github.com/stephenslab/dsc2.git
+python setup.py install
 ```
