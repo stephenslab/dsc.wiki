@@ -11,7 +11,7 @@
 * [[Exploring DSC Output|Exploring-DSC-Output]]
 * [[Update Existing DSC|Update-Existing-DSC]]
 * [[Multiple DSC Sequences|Multiple-DSC-Sequences]]
-* [[Advance R: Part I|Advance-R-Part-I]]
+* [[Advanced R: Part I|Advanced-R-Part-I]]
 
 **Setup Guide**
 
