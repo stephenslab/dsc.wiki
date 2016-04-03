@@ -26,5 +26,11 @@
 - [DSC Problem](Advanced-R-Adaptive-Shrinkage#dsc-problem)
 - [DSC Specification](Advanced-R-Adaptive-Shrinkage#dsc-specification)
     - [`simulate` block](Advanced-R-Adaptive-Shrinkage#simulate-block)
+        - [Inline R code as parameters](Advanced-R-Adaptive-Shrinkage#inline-r-code-as-parameters)
+        - [Parameter alias for R list](Advanced-R-Adaptive-Shrinkage#parameter-alias-for-r-list)
+        - [Return alias to extract output](Advanced-R-Adaptive-Shrinkage#return-alias-to-extract-output)
+    - [`shrink` block](Advanced-R-Adaptive-Shrinkage#shrink-block)
+    - [`beta_score` and `pi0_score` block](Advanced-R-Adaptive-Shrinkage#beta_score-and-pi0_score-block)
+    - [`DSC` section](Advanced-R-Adaptive-Shrinkage#dsc-section)
 - [Run DSC](Advanced-R-Adaptive-Shrinkage#run-dsc)
 
