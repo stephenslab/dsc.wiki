@@ -1,86 +1,19 @@
-We demonstrate through this tutorial features of DSC2 including:
+This is a more advanced application of DSC with R codes. We demonstrate in this tutorial features of DSC2 including:
 
-*  Inline code
-*  Alias
- *  Executable alias
- *  Parameter alias and R list alias (a special form of parameter alias)
- *  Return alias
-*  Use of R libraries
+*  Inline code as input parameters
+*  Alias: for executables, parameters and return values
+*  R library installation and version check
 
 ## DSC Problem
-The DSC problem is based on the [ASH example](https://github.com/stephens999/dscr/blob/master/vignettes/dsc_shrink.rmd) of DSCR (description below is copied from the DSCR vignette). Material to run this tutorial can be found in [DSC2 vignettes repo](https://github.com/stephenslab/dsc2/tree/master/vignettes/ash).
+The DSC problem is based on the [ASH example](https://github.com/stephens999/dscr/blob/master/vignettes/dsc_shrink.rmd) of DSCR. Material to run this tutorial can be found in [DSC2 vignettes repo](https://github.com/stephenslab/dsc2/tree/master/vignettes/ash). Description below is copied from the DSCR vignette.
 
-To illustrate we consider the problem of shrinkage, which is tackled by the [ashr package](http://www.github.com/stephens999/ashr). The input to this DSC is a set of estimates `\hat\beta`, with associated standard errors `s`. These values are estimates of actual (true) values for `\beta`, so the meta-data in this case are the true values of beta. Methods must take`\hat\beta` and `s` as input, and provide as output "shrunk" estimates for `\beta` (so output is a list with one element, called beta_est, which is a vector of estimates for beta). The score function then scores methods on their RMSE comparing `beta_est` with `beta`.
+To illustrate we consider the problem of shrinkage, which is tackled by the [ashr package](http://www.github.com/stephens999/ashr). The input to this DSC is a set of estimates `\hat\beta`, with associated standard errors `s`. These values are estimates of actual (true) values for `\beta`, so the meta-data in this case are the true values of beta. Methods must take`\hat\beta` and `s` as input, and provide as output "shrunk" estimates for `\beta` (so output is a list with one element, called `beta_est`, which is a vector of estimates for `\beta`). The score function then scores methods on their RMSE comparing `beta_est` with `\beta`. We will also use the score function to assess the accuracy of estimates of parameter `\pi_0`.
 
-First define a datamaker which simulates true values of `\beta` from a user-specified normal mixture, where one of the components is a point mass at 0 of mass `\pi_0`, which is a user-specified parameter. It then simulates `\hat\beta \sim N(\beta_j,s_j)` (where `s_j` is again user-specified). It returns the true `\beta` values as meta-data, and the estimates `\hat\beta` and `s` as input-data.
+First define a [datamaker](https://github.com/stephenslab/dsc2/blob/master/vignettes/ash/bin/datamaker.R) which simulates true values of `\beta` from a user-specified normal mixture, where one of the components is a point mass at 0 of mass `\pi_0`, which is a user-specified parameter. It then simulates `\hat\beta \sim N(\beta_j,s_j)` (where `s_j` is again user-specified). It returns the true `\beta` values as meta-data, and the estimates `\hat\beta` and `s` as input-data.
 
-```r
-  #' @title datamaker for shrink DSC
-  #'
-  #' @description Simulates data for a DSC for methods to shrink estimates values
-  #' @details None
-  #'
-  #' @param seed The seed for the pseudo-rng set before generating the parameters
-  #' @param args A list of the remaining arguments, which in this case is
-  #' \item{nsamp}{The number of samples to create}
-  #' \item{g}{An object of class normalmix specifying the mixture distribution from which non-null beta values
-  #' are to be simulated}
-  #' \item{min_pi0}{The minimum value of pi0, the proportion of true nulls}
-  #' \item{max_pi0}{The maximum value of pi0, the proportion of true null}
-  #' \item{betahatsd}{The standard deviation of betahat to use}
-  #'
-  #' @return a list with the following elements
-  #' \item{meta}{A list containing the meta data. In this case beta}
-  #' \item{input}{A list containing the input data; in this case the set of betahat values and their standard errors}
-  #'
-  library('ashr')
-  rnormmix_datamaker = function(args){
-  
-    #here is the meat of the function that needs to be defined for each dsc to be done
-    pi0 = runif(1,args$min_pi0,args$max_pi0) #generate the proportion of true nulls randomly
-  
-    k = ncomp(args$g)
-    comp = sample(1:k,args$nsamp,mixprop(args$g),replace=TRUE) #randomly draw a component
-    isnull = (runif(args$nsamp,0,1) < pi0)
-    beta = ifelse(isnull, 0,rnorm(args$nsamp,comp_mean(args$g)[comp],comp_sd(args$g)[comp]))
-    sebetahat = args$betahatsd
-    betahat = beta + rnorm(args$nsamp,0,sebetahat)
-    meta=list(beta=beta,pi0=pi0)
-    input=list(betahat=betahat,sebetahat=sebetahat)
-  
-    #end of meat of function
-  
-    data = list(meta=meta,input=input)
-  
-    return(data)
-  
-  }
-  data = rnormmix_datamaker(args)
-```
+Now define a [method wrapper](https://github.com/stephenslab/dsc2/blob/master/vignettes/ash/bin/runash.R) for the `ash` function from the `ashr` package. Notice that this wrapper does not return output in the required format - it simply returns the entire ash output.
 
-Now define a method wrapper for the `ash` function from the `ashr` package. Notice that this wrapper does not return output in the required format - it simply returns the entire ash output.
-
-```r
-  library(ashr)
-  ash.wrapper=function(input,args=NULL){
-    if(is.null(args)){
-      args=list(mixcompdist="halfuniform",method="fdr")
-    }
-    args$optmethod = "mixEM"
-    res = do.call(ash, args=c(list(betahat=input$betahat,sebetahat=input$sebetahat),args))
-    return(res)
-  }
-  ash_data = ash.wrapper(input$input, args)
-```
-
-Then add a score function
-
-```r
-  score = function(est, truth){
-    return(sqrt(mean((est-truth)^2)))
-  }
-  result = score(est, truth)
-```
+Then add a generic (can be used to deal with both `\pi` and `\beta`) [score function](https://github.com/stephenslab/dsc2/blob/master/vignettes/ash/bin/score.R).
 
 ## DSC Specification
 The problem is fully specified in DSC2 language below:
@@ -135,8 +68,9 @@ The problem is fully specified in DSC2 language below:
       output: dsc_result
 ```
 
-**FIXME: explain the use of various alias ... for now please refer to relevant text in [documentation](DSC2-Syntax)**
+This is a more complicated example. It is suggested that you walk through every DSC block, cross-referencing the corresponding R code for [datamaker](https://github.com/stephenslab/dsc2/blob/master/vignettes/ash/bin/datamaker.R), [method wrapper](https://github.com/stephenslab/dsc2/blob/master/vignettes/ash/bin/runash.R) and [score function](https://github.com/stephenslab/dsc2/blob/master/vignettes/ash/bin/score.R) to figure out how DSC2 communicates with your R program.
 
+### `simulate` block
 ## Run DSC
 ```
 dsc execute settings.yaml -j8

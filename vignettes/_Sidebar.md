@@ -25,5 +25,6 @@
 **Advanced R: Adaptive Shrinkage**
 - [DSC Problem](Advanced-R-Adaptive-Shrinkage#dsc-problem)
 - [DSC Specification](Advanced-R-Adaptive-Shrinkage#dsc-specification)
+    - [`simulate` block](Advanced-R-Adaptive-Shrinkage#simulate-block)
 - [Run DSC](Advanced-R-Adaptive-Shrinkage#run-dsc)
 
