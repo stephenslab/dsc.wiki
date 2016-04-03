@@ -13,7 +13,7 @@ First define a [datamaker](https://github.com/stephenslab/dsc2/blob/master/vigne
 
 Now define a [method wrapper](https://github.com/stephenslab/dsc2/blob/master/vignettes/ash/bin/runash.R) for the `ash` function from the `ashr` package. Notice that this wrapper does not return output in the required format - it simply returns the entire ash output.
 
-Then add a generic (can be used to deal with both `\pi` and `\beta`) [score function](https://github.com/stephenslab/dsc2/blob/master/vignettes/ash/bin/score.R) to evaluate estimates by `ash`.
+Finally add a generic (can be used to deal with both `\pi` and `\beta`) [score function](https://github.com/stephenslab/dsc2/blob/master/vignettes/ash/bin/score.R) to evaluate estimates by `ash`.
 
 ## DSC Specification
 The problem is fully specified in DSC2 language below:
@@ -111,6 +111,8 @@ These two blocks uses the same computational routine `score.R` but on different 
 
 The DSC will work, but the problem is that in the output database, columns will be named after `truth` and `est`, which is less informative than `beta_true` and `beta_est`. For clarity we use informative names as parameter names in DSC, and use alias to convert these names to what is required by the R codes.
 
+Notice too that different from the [ASH example](https://github.com/stephens999/dscr/blob/master/vignettes/dsc_shrink.rmd) the output score is a simple value (a float of RMSE). Therefore the `result` variable returned can be directly imported to DSC output database. If the outcome of the R code is not a simple object, for example it returns a list variable `score_output`, then you may want to use return alias to extract important information to simple values so that they'll be available from output database, e.g., `return: score_output, mse = R(score_output$mse)`.
+
 ### `DSC` section
 The `DSC::run` executes two sequences which we have discussed in previous tutorials. The `R_libs` entry specifies the R package required by the DSC. It is formatted as a github package (`repo/pkg`) and the minimal version requirement is `1.0.0`. DSC will check first if the package is available, and install it if necessary. It will then check its version and quit on error if it does not satisfy the requirement. DSC does not attempt to change a package for version mismatch.
 
@@ -130,7 +132,7 @@ dsc execute settings.yaml -j8
   DSC: 100% [===================================================] 1 0.3/s in 00:00:03
   INFO: Building summary database dsc_result.csv.gz & dsc_result.db ...
   INFO: DSC complete!
-  INFO: Elapsed time 21.314 seconds.
+  INFO: Elapsed time 19.691 seconds.
 ```
 
 To check the result database:
@@ -156,7 +158,7 @@ dsc query dsc_result.db
   [real] result__score_pi0
 ```
 
-We focus on the RMSE for estimate on `\beta`, under scenario `g = normalmix(rep(1/7,7),c(-1.5,-1,-0.5,0,0.5,1,1.5),rep(0.5,7))` and the shrinkage method where `mixcompdist` is "halfuniform". The query command is:
+We focus on the RMSE for estimate on `\beta`, under scenario `g = normalmix(rep(1/7,7), ...,rep(0.5,7))` and the shrinkage method where `mixcompdist` is "halfuniform". The query command is:
 
 ```
 dsc query dsc_result.db -i seed__datamaker_r result__score_beta -f "g__datamaker_r like '%rep%rep%'" "mixcompdist__runash_r = 'halfuniform'"
