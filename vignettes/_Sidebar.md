@@ -22,8 +22,8 @@
     - [Replace with deviations from mean](Multiple-DSC-Sequences#replace-with-deviations-from-mean)
 - [Performance of `median` Method](Multiple-DSC-Sequences#performance-of-median-method)
 
-**Advanced R: Part I**
-- [DSC Problem](Advanced-R-Part-I#dsc-problem)
-- [DSC Specification](Advanced-R-Part-I#dsc-specification)
-- [Run DSC](Advanced-R-Part-I#run-dsc)
+**Advanced R: Adaptive Shrinkage**
+- [DSC Problem](Advanced-R-Adaptive-Shrinkage#dsc-problem)
+- [DSC Specification](Advanced-R-Adaptive-Shrinkage#dsc-specification)
+- [Run DSC](Advanced-R-Adaptive-Shrinkage#run-dsc)
 
