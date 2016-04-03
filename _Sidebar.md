@@ -5,6 +5,10 @@
 * [[DSC2 Syntax|DSC2-Syntax]]
 * [[Sample DSC Files|Sample-DSC-Files]]
 
+**Command Interface**
+
+* [[DSC2 Command Options|DSC2-Command-Options]]
+
 **Mini Course**
 
 * [[Quick Start|Quick-Start]]
