@@ -12,6 +12,7 @@ Follow the prompt to install it. Be sure to add the installation path to your sh
 Versioned release can be found at https://github.com/stephenslab/dsc2/releases. You can download and decompress the package, then run:
 
 ```
+cd src
 python setup.py install
 ```
 
