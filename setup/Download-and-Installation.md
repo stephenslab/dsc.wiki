@@ -19,6 +19,10 @@ python setup.py install
 to install it.
 
 ## Developing Version
+We welcome contributions from you! You can [fork](https://help.github.com/articles/fork-a-repo/) the repo on github, test it out on your computer and make possible improvements, then send us a [pull request](https://help.github.com/articles/fork-a-repo/).
+
+If for the moment you only want to download and install the developing version without contributing, please clone the repo to your desktop and run the setup script:
+
 ```
 git clone https://github.com/stephenslab/dsc2.git
 python setup.py install
