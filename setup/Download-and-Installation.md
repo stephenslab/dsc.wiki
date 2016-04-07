@@ -16,7 +16,7 @@ cd src
 python setup.py install
 ```
 
-to install it.
+to install it. `DCS2` will automatically download and compile its dependent packages, among which `numpy` and `pandas` will take a while to build.
 
 ## Developing Version
 We welcome contributions from you! You can [fork](https://help.github.com/articles/fork-a-repo/) the repo on github, test it out on your computer and make possible improvements, then send us a [pull request](https://help.github.com/articles/fork-a-repo/).
