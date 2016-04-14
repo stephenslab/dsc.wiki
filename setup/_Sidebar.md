@@ -5,5 +5,5 @@
     - [Download for Linux](Download-and-Installation#download-for-linux)
     - [For MacOS](Download-and-Installation#for-macos)
 - [Released Versions](Download-and-Installation#released-versions)
-- [Developing Version](Download-and-Installation#developing-version)
+- [Developmental Version](Download-and-Installation#developmental-version)
 
