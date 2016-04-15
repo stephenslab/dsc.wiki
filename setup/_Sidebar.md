@@ -6,4 +6,5 @@
     - [For MacOS](Download-and-Installation#for-macos)
 - [Released Versions](Download-and-Installation#released-versions)
 - [Developmental Version](Download-and-Installation#developmental-version)
+- [Feedback](Download-and-Installation#feedback)
 
