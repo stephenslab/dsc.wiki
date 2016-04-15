@@ -33,7 +33,7 @@ to install it. `DCS2` will automatically download and compile its dependent pack
 Since some DSC2 features are directly implemented into `pysos` library, the developmental version of DSC2 requires developmental version of `pysos`. Therefore the latest `pysos` library has to be installed before updating DSC2:
 
 ```
-git clone https://github.com/bpeng2000/SOS.git
+git clone https://github.com/BoPeng/SOS.git
 python setup.py install
 ```
 
