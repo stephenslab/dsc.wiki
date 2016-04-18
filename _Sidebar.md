@@ -1,23 +1,23 @@
 
 **Design & Syntax**
 
-* [[Design And Features|Design-and-Features]]
-* [[DSC2 Syntax|DSC2-Syntax]]
-* [[Sample DSC Files|Sample-DSC-Files]]
-* [[Implementation Details|Implementation-Details]]
+* [[Design And Features|01-Design-and-Features]]
+* [[DSC2 Syntax|02-DSC2-Syntax]]
+* [[Sample DSC Files|03-Sample-DSC-Files]]
+* [[Implementation Details|04-Implementation-Details]]
 
 **Command Interface**
 
-* [[DSC2 Command Options|DSC2-Command-Options]]
+* [[DSC2 Command Options|01-DSC2-Command-Options]]
 
 **Mini Course**
 
-* [[Quick Start|Quick-Start]]
-* [[Exploring DSC Output|Exploring-DSC-Output]]
-* [[Update Existing DSC|Update-Existing-DSC]]
-* [[Multiple DSC Sequences|Multiple-DSC-Sequences]]
-* [[Advanced R Adaptive Shrinkage|Advanced-R-Adaptive-Shrinkage]]
+* [[Quick Start|01-Quick-Start]]
+* [[Exploring DSC Output|02-Exploring-DSC-Output]]
+* [[Update Existing DSC|03-Update-Existing-DSC]]
+* [[Multiple DSC Sequences|04-Multiple-DSC-Sequences]]
+* [[Advanced R Adaptive Shrinkage|05-Advanced-R-Adaptive-Shrinkage]]
 
 **Setup Guide**
 
-* [[Download And Installation|Download-and-Installation]]
+* [[Download And Installation|01-Download-and-Installation]]
