@@ -1,7 +1,7 @@
 
 **Design & Syntax**
 
-* [[Design And Features|01-Design-and-Features]]
+* [[Design and Features|01-Design-and-Features]]
 * [[DSC2 Syntax|02-DSC2-Syntax]]
 * [[Sample DSC Files|03-Sample-DSC-Files]]
 * [[Implementation Details|04-Implementation-Details]]
@@ -20,4 +20,4 @@
 
 **Setup Guide**
 
-* [[Download And Installation|01-Download-and-Installation]]
+* [[Download and Installation|01-Download-and-Installation]]

@@ -1,6 +1,6 @@
 **[Wiki Home](https://github.com/stephenslab/dsc2/wiki)**
 
-**Design And Features**
+**Design and Features**
 - [Design Overview](01-Design-and-Features#design-overview)
 - [A Case Study](01-Design-and-Features#a-case-study)
 
