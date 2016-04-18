@@ -9,10 +9,10 @@ This wiki is the main source of documentation for both developers and users of t
 |  Features, syntax, implementation and problems  |  A series of 5 minutes tutorials from basic to advanced usage  |  User interface and command line tools of the DSC2 program  |  A guide to install and run DSC2  |
 
 [1]: https://github.com/stephenslab/dsc2/wiki/01-Design-and-Features
-[2]: https://github.com/stephenslab/dsc2/wiki/images/design.png (hover text)
+[2]: https://github.com/stephenslab/dsc2/wiki/images/design.png (Design & Syntax)
 [3]: https://github.com/stephenslab/dsc2/wiki/01-Quick-Start
-[4]: https://github.com/stephenslab/dsc2/wiki/images/course.png (hover text)
+[4]: https://github.com/stephenslab/dsc2/wiki/images/course.png (Mini Course)
 [5]: https://github.com/stephenslab/dsc2/wiki/01-DSC2-Command-Options
-[6]: https://github.com/stephenslab/dsc2/wiki/images/cmd.png (hover text)
+[6]: https://github.com/stephenslab/dsc2/wiki/images/cmd.png (Command Interface)
 [7]: https://github.com/stephenslab/dsc2/wiki/01-Download-and-Installation
-[8]: https://github.com/stephenslab/dsc2/wiki/images/setup.png (hover text)
+[8]: https://github.com/stephenslab/dsc2/wiki/images/setup.png (Setup Guide)
