@@ -16,7 +16,7 @@ DSC2 implements DSC by executing DSC script via command line program `dsc`. The 
 
 ```
 
-## `dsc Execute`
+## `dsc execute`
 This is the command to execute a DSC script. Available options are:
 
 ```
@@ -42,7 +42,7 @@ This is the command to execute a DSC script. Available options are:
 *  `-f` forces executing DSC without using existing cache and runtime signature. During a DSC execution, cache files of intermediate output and runtime signatures of parameters are saved so that future re-runs of the same computational routine will be skipped. The `-f` option forces DSC to ignore existing cache and run the entire procedure afresh.
 *  `-v` controls verbosity level. Default level is 2. If you encounter error messages you can increase the verbosity level to output more information to diagnose the cause.
 
-## `dsc Query`
+## `dsc query`
 This subcommand provides a simple interface to interact with results from DSC, saved in a SQLite database. Available options are:
 
 ```
