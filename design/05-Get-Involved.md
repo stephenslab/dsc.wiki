@@ -27,10 +27,10 @@ of this wiki:
 * `vignettes`: Mini Course
 * `setup`: Setup Guide
 
-When you add a new page to these directories, please be careful with the choice of name. Page name
-should start with a two digit integer followed by a phrase which will be the wiki page title and link address.
-It must be capitalized words connected by `-`, and a markdown suffix `.md`. For example `05-Get-Involved.md` will
-generate a page https://github.com/stephenslab/dsc2/wiki/05-Get-Involved on the wiki site.
+When you add a new page to these directories, please follow our page naming convention:
+a page name should start with a two digit integer followed by a phrase which will be the wiki page title and link address.
+It must be capitalized words connected by `-`, and has a markdown suffix `.md`. 
+For example `05-Get-Involved.md` will generate a page https://github.com/stephenslab/dsc2/wiki/05-Get-Involved on the wiki site.
 
 To create the page, for example `05-Get-Involved` under "Design & Syntax":
 ```
