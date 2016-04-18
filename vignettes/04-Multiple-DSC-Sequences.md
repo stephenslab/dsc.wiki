@@ -1,4 +1,4 @@
-This is an enhanced version of [the Quick Start tutorial](Quick-Start) to demonstrate the use of multiple sequences in DSC. Material used in this document can be found in [DSC2 vignettes repo](https://github.com/stephenslab/dsc2/tree/master/vignettes/one_sample_location_winsor).
+This is an enhanced version of [the Quick Start tutorial](01-Quick-Start) to demonstrate the use of multiple sequences in DSC. Material used in this document can be found in [DSC2 vignettes repo](https://github.com/stephenslab/dsc2/tree/master/vignettes/one_sample_location_winsor).
 
 ## DSC Specification and Execution
 The DSC problem is similar to what we have previously worked on, i.e. comparison of location parameter estimation methods. This time we simulate data under *t* distribution (df = 2) and Cauchy distribution. Then before estimating location parameter using mean or median method, there is an **optional** `transform` step where we provide two methods for *Winsorization*. This results in two possible DSC sequences:
@@ -16,7 +16,7 @@ The DSC problem is fully specified as:
           n: 1000
           true_loc: 0, 1
       return: x, true_loc
-  
+
   transform:
       exec: winsor1.R, winsor2.R
       params:
@@ -26,20 +26,20 @@ The DSC problem is fully specified as:
           exec[2]:
               multiple: 3
       return: x
-  
+
   estimate:
       exec: mean.R, median.R
       params:
           x: $x
       return: loc
-  
+
   mse:
       exec: MSE.R
       params:
           mean_est: $loc
           true_mean: $true_loc
       return: mse
-  
+
   DSC:
       run: simulate *
            (transform * estimate, estimate) *
@@ -65,7 +65,7 @@ where Winsorization routines in `transform` block are:
      return(x)
   }
   x = winsor1(x, fraction)
-  
+
   ==> ../vignettes/one_sample_location_winsor/R/winsor2.R <==
   ## move the datapoints that are x times the absolute deviations from mean
   winsor2 <- function (x, multiple=3)
@@ -81,7 +81,7 @@ where Winsorization routines in `transform` block are:
      return(y + med)
   }
   x = winsor2(x, multiple)
-  
+
 ```
 
 To execute the DSC on a computer using 8 CPU threads,

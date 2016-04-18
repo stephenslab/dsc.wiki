@@ -1,4 +1,4 @@
-The [Quick Start](Quick-Start) example contains 3 DSC blocks, `simulate`, `estimate` and `mse`. Suppose we now have a new computational routine for location estimate via the *Winsorized* mean. The routine is implemented as `winsor.R`:
+The [Quick Start](01-Quick-Start) example contains 3 DSC blocks, `simulate`, `estimate` and `mse`. Suppose we now have a new computational routine for location estimate via the *Winsorized* mean. The routine is implemented as `winsor.R`:
 
 ```r
   mean = psych::winsor.mean(x, trim = trim, na.rm = TRUE)
@@ -17,7 +17,7 @@ We change the `estimate` block to the following:
           exec[3]:
               trim: 0.1, 0.2
       return: mean
-  
+
 ```
 
 where we appended the new executable `winsor.R` to the `exec` entry, along with an executable specific parameter specification in the `params` section to assign two possible values to `trim` which essentially provides two versions of Winsorization for comparison.
@@ -44,7 +44,7 @@ dsc execute settings_add_method_v1.yaml -j8
   INFO: Elapsed time 13.018 seconds.
 ```
 
-Compared to 16.612 seconds in [Quick Start](Quick-Start#run-dsc), the updated DSC doubled computational steps in `estimate` (thus `mse` as well) but the elapsed time is 13.018 seconds. This is because DSC2 can make use of cache and execute only the newly added steps. Elapsed time is 30.094 seconds if no cache is used (via `-f` option, command not shown here).
+Compared to 16.612 seconds in [Quick Start](01-Quick-Start#run-dsc), the updated DSC doubled computational steps in `estimate` (thus `mse` as well) but the elapsed time is 13.018 seconds. This is because DSC2 can make use of cache and execute only the newly added steps. Elapsed time is 30.094 seconds if no cache is used (via `-f` option, command not shown here).
 
 To view performance of `winsor.R`
 
@@ -69,20 +69,20 @@ Here we show an alternative flavor to update the existing DSC file: we keep the 
       params:
           x: $x
       return: mean
-  
+
   estimate_winsor:
       exec: winsor.R
       params:
           x: $x
           trim: 0.1, 0.2
       return: mean
-  
+
   ...
   DSC:
       run: simulate *
            (estimate, estimate_winsor) *
            mse
-  
+
   ...
 ```
 

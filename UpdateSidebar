@@ -23,13 +23,6 @@ TITLES = OrderedDict([
     ('setup', 'Setup Guide')
     ])
 DOC_DIR = ['design', 'setup', 'interface', 'vignettes']
-def capitalize(s):
-    if not s:
-       return s
-    elif len(s) == 1:
-       return s[0].capitalize()
-    else:
-       return s[0].capitalize() + s[1:]
 res = {}
 for mdfile in sorted(sum([glob.glob('{}/[!_]*.md'.format(l)) for l in DOC_DIR], [])):
     item = os.path.split(mdfile)
@@ -41,7 +34,7 @@ for mdfile in sorted(sum([glob.glob('{}/[!_]*.md'.format(l)) for l in DOC_DIR], 
        res[item[0]] = []
        with open(sidebar, 'w') as f:
             f.write("**[Wiki Home](https://github.com/stephenslab/dsc2/wiki)**\n\n")
-    title = ' '.join([capitalize(x) for x in item[1][3:-3].split('-')]).strip()
+    title = ' '.join(item[1][3:-3].split('-')).strip()
     res[item[0]].append('* [[{}|{}]]'.format(title, item[1][:-3]))
     # Local navigator
     local_res = []
@@ -53,7 +46,7 @@ for mdfile in sorted(sum([glob.glob('{}/[!_]*.md'.format(l)) for l in DOC_DIR], 
         if line == '# Table of Contents':
            # line = '**[{}]({})**'.format(title, item[1][:-3])
            line = '**{}**'.format(title)
-        local_res.append(line.replace('#', item[1][3:-3] + '#'))
+        local_res.append(line.replace('#', item[1][:-3] + '#'))
     if len(local_res) > 1:
        with open(sidebar, 'a') as f:
             for line in local_res:

@@ -19,7 +19,7 @@ DSC allows for flexible combination of computational steps, as illustrated in th
 where each **scenario**, **method** and **score** is a computational step which can be different approaches to generate data, perform statistical analysis, or measure performance of methods, or can be the same approaches with different parameter settings. It is good to have the 3 logical types in mind when developing a DSC, though these are not necessarily keywords in DSC syntax, as will be demonstrated in the case study below.
 
 ## A Case Study
-To understand the DSC design we review a simple example with (mostly) self-explanatory syntax. DSC syntax is completely documented [elsewhere](DSC2-Syntax); readers should not worry about syntax at this point.
+To understand the DSC design we review a simple example with (mostly) self-explanatory syntax. DSC syntax is completely documented [elsewhere](02-DSC2-Syntax); readers should not worry about syntax at this point.
 
 The example reads:
 
@@ -31,7 +31,7 @@ The example reads:
           n: 1000
           true_loc: 0, 1
       return: x, true_loc
-  
+
   transform:
       exec: winsor1.R, winsor2.R
       params:
@@ -41,20 +41,20 @@ The example reads:
           exec[2]:
               multiple: 3
       return: x
-  
+
   estimate:
       exec: mean.R, median.R
       params:
           x: $x
       return: loc
-  
+
   mse:
       exec: MSE.R
       params:
           mean_est: $loc
           true_mean: $true_loc
       return: mse
-  
+
   DSC:
       run: simulate *
            (transform * estimate, estimate) *

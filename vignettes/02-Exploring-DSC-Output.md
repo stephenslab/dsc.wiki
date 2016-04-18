@@ -1,4 +1,4 @@
-This is a continuation of [the Quick Start tutorial](Quick-Start). Here we will focus on analyzing output from DSC.
+This is a continuation of [the Quick Start tutorial](01-Quick-Start). Here we will focus on analyzing output from DSC.
 
 A DSC file has an entry `DSC::output` where a output name must be specified. In our case it is
 

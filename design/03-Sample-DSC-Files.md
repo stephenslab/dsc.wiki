@@ -1,4 +1,4 @@
-Here is a list of sample DSC files. Some of them are used in the [mini course series](Quick-Start).
+Here is a list of sample DSC files. Some of them are used in the [mini course series](01-Quick-Start).
 
 *  [Location parameter estimate I](https://github.com/stephenslab/dsc2/tree/master/vignettes/one_sample_location/settings.yaml) and [II](https://github.com/stephenslab/dsc2/tree/master/vignettes/one_sample_location_winsor/settings.yaml)
 *  [Adaptive Shrinkage](https://github.com/stephenslab/dsc2/tree/master/vignettes/ash/settings.yaml)
