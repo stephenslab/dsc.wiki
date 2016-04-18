@@ -1,6 +1,6 @@
 **[Wiki Home](https://github.com/stephenslab/dsc2/wiki)**
 
-**Dsc2 Syntax**
+**DSC2 Syntax**
 - [DSC Terminology](DSC2-Syntax#dsc-terminology)
 - [DSC Block Parameters](DSC2-Syntax#dsc-block-parameters)
     - [exec [required]](DSC2-Syntax#exec-required)
