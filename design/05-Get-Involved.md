@@ -18,7 +18,8 @@ This will automatically update sidebars to reflect your input.
 ## Create a new page
 Although it is possible to create a new page directly on the wiki site in your browser, 
 **you should not!** Instead you need to clone the repository and create the page under an
-appropriate directory. Currently there are four directories corresponding to the four parts
+appropriate directory, commit it, and on the web browser you locate that page to edit. 
+Currently there are four directories corresponding to the four parts
 of this wiki: 
 
 * `design`: Design & Syntax
