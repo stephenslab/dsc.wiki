@@ -41,3 +41,5 @@ git push
 
 Then open https://github.com/stephenslab/dsc2/wiki/05-Get-Involved on the browser, you should see a blank page
 with the title "05 Get Involved". You can then edit it as previously instructed.
+
+**Note: It is important to number the page properly because it will be used to order the entries in sidebars**.
