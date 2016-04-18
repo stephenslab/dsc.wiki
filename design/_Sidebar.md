@@ -1,10 +1,6 @@
 **[Wiki Home](https://github.com/stephenslab/dsc2/wiki)**
 
-**Design and Features**
-- [Design Overview](Design-and-Features#design-overview)
-- [A Case Study](Design-and-Features#a-case-study)
-
-**DSC2 Syntax**
+**Dsc2 Syntax**
 - [DSC Terminology](DSC2-Syntax#dsc-terminology)
 - [DSC Block Parameters](DSC2-Syntax#dsc-block-parameters)
     - [exec [required]](DSC2-Syntax#exec-required)
@@ -40,4 +36,8 @@
     - [Example 2](DSC2-Syntax#example-2)
     - [Example 3](DSC2-Syntax#example-3)
 - [DSC Section Parameters](DSC2-Syntax#dsc-section-parameters)
+
+**Design And Features**
+- [Design Overview](Design-and-Features#design-overview)
+- [A Case Study](Design-and-Features#a-case-study)
 

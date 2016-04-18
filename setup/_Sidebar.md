@@ -1,6 +1,6 @@
 **[Wiki Home](https://github.com/stephenslab/dsc2/wiki)**
 
-**Download and Installation**
+**Download And Installation**
 - [Requirement](Download-and-Installation#requirement)
     - [Download for Linux](Download-and-Installation#download-for-linux)
     - [For MacOS](Download-and-Installation#for-macos)
