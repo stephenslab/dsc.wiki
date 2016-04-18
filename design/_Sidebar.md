@@ -41,3 +41,9 @@
     - [Example 3](02-DSC2-Syntax#example-3)
 - [DSC Section Parameters](02-DSC2-Syntax#dsc-section-parameters)
 
+**Get Involved**
+- [Contribute to DSC2 wiki](05-Get-Involved#contribute-to-dsc2-wiki)
+    - [Edit existing pages](05-Get-Involved#edit-existing-pages)
+    - [Update sidebar](05-Get-Involved#update-sidebar)
+    - [Create a new page](05-Get-Involved#create-a-new-page)
+

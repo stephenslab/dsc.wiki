@@ -5,6 +5,7 @@
 * [[DSC2 Syntax|02-DSC2-Syntax]]
 * [[Sample DSC Files|03-Sample-DSC-Files]]
 * [[Implementation Details|04-Implementation-Details]]
+* [[Get Involved|05-Get-Involved]]
 
 **Command Interface**
 
