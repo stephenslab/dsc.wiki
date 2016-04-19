@@ -68,7 +68,9 @@ dsc query dsc_result.db -i true_mean__rt_r seed__rt_r mean__median_r mse__mse_r
   1	10	0.9600336208292084	0.0015973114640234847
 ```
 
-There are 10 rows for each `true_mean` 0 or 1, due to the 10 seeds used. An additional column `seed__rt_r` is added to the output to illustrate it. Often we are interested in averaged estimate over replicates. In this case we want to display the averaged location parameter estimate for `true_mean` 0 or 1 as well as averaged error score, for example:
+There are 10 rows for each `true_mean` 0 or 1, due to the 10 seeds used. An additional column `seed__rt_r` is added to the output to illustrate it. You may noticed that the MSE for `true_mean` 0 or 1 are exactly the same when `seed` is the same, which is expected. In fact there is no point to evaluate different `true_mean` given same seeds but it is just a toy example to illustrate the syntax. 
+
+Often we are interested in averaged estimate over replicates. In this case we want to display the averaged location parameter estimate for `true_mean` 0 or 1 as well as averaged error score, for example:
 
 ```
 dsc query dsc_result.db -i 'avg(mean__median_r)' 'avg(mse__mse_r)' -g true_mean__rt_r
