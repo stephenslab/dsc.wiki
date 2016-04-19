@@ -1,15 +1,16 @@
 ## Requirement
 DSC2 requires Python 3. If you do not have Python 3 on your system it is strongly recommended that you install Python 3 from `conda`.
 
-### Download for Linux
+### For Linux
 ```
 wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
 bash Miniconda3-latest-Linux-x86_64.sh
 ```
 
 ### For MacOS
+Download the `conda` package from [here](wget https://repo.continuum.io/miniconda/Miniconda3-latest-MacOSX-x86_64.sh
+), and install it via terminal command:
 ```
-wget https://repo.continuum.io/miniconda/Miniconda3-latest-MacOSX-x86_64.sh
 bash Miniconda3-latest-MacOSX-x86_64.sh
 ```
 
