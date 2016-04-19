@@ -6,7 +6,7 @@ This wiki is the main source of documentation for both developers and users of t
 |  Design & Syntax  |  Mini Course  |  Command Interface  |  Setup Guide  |
 |:----------------------------------------:|:----------------------------:|:-------------------------------------------:|:------------------------------------------:  |
 |  [![][2]][1]  |  [![][4]][3]  |  [![][6]][5]  |  [![][8]][7]  |
-|  Features, syntax, implementation and problems  |  A series of 5 minutes tutorials from basic to advanced usage  |  User interface and command line tools of the DSC2 program  |  A guide to install and run DSC2  |
+|  Features, syntax, implementation and problems  |  A series of 5 minutes tutorials from basic to advanced usage  |  User interface and command line tools of the DSC2 program  |  A guide to download and install DSC2  |
 
 [1]: https://github.com/stephenslab/dsc2/wiki/01-Design-and-Features
 [2]: https://github.com/stephenslab/dsc2/wiki/images/design.png (Design & Syntax)
