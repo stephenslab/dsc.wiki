@@ -6,5 +6,4 @@
     - [For MacOS](01-Download-and-Installation#for-macos)
 - [Released Versions](01-Download-and-Installation#released-versions)
 - [Developmental Version](01-Download-and-Installation#developmental-version)
-- [Feedback](01-Download-and-Installation#feedback)
 

@@ -46,4 +46,5 @@
     - [Edit existing pages](05-Get-Involved#edit-existing-pages)
     - [Update sidebar](05-Get-Involved#update-sidebar)
     - [Create a new page](05-Get-Involved#create-a-new-page)
+- [Feedback](05-Get-Involved#feedback)
 
