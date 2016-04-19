@@ -8,7 +8,7 @@ bash Miniconda3-latest-Linux-x86_64.sh
 ```
 
 ### For MacOS
-Download the `conda` package from [here](wget https://repo.continuum.io/miniconda/Miniconda3-latest-MacOSX-x86_64.sh
+Download the `conda` package from [here](https://repo.continuum.io/miniconda/Miniconda3-latest-MacOSX-x86_64.sh
 ), and install it via terminal command:
 ```
 bash Miniconda3-latest-MacOSX-x86_64.sh
