@@ -110,7 +110,7 @@ File `dsc_result.csv.gz` is a compressed text file containing the same informati
   2               1    0.992517347 0.002135538
 ```
 
-Note that naming convention of columns is slightly different.
+Note that naming convention of columns is slightly different from the `db` file.
 
 ## Intermediate Output Files
 The `dsc_result` folder contains all output from DSC computational steps, specified by `return` in each DSC block. These files are kept for two reasons:
