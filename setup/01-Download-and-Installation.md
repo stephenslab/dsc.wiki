@@ -23,12 +23,11 @@ Versioned release can be found at https://github.com/stephenslab/dsc2/releases. 
 
 ```
 cd src
+conda install numpy pandas
 python setup.py install
 ```
 
-to install it. `DCS2` will automatically download and compile its dependent packages, among which `numpy` and `pandas` will take a while to build.
-
-**Note: if during the installation you get the complaint "numpy" not found, just run this setup command again and it should work.** This is due to a bug for package `numexpr` which does not recognize `numpy` if it is newly installed.
+to install it. `DCS2` will automatically download and compile its dependent packages, among which `numpy` and `pandas` will take a while to install.
 
 ## Developmental Version
 Since some DSC2 features are directly implemented into `pysos` library, the developmental version of DSC2 requires developmental version of `pysos`. Therefore the latest `pysos` library has to be installed before updating DSC2:
