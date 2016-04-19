@@ -2,7 +2,7 @@
 
 **Download and Installation**
 - [Requirement](01-Download-and-Installation#requirement)
-    - [Download for Linux](01-Download-and-Installation#download-for-linux)
+    - [For Linux](01-Download-and-Installation#for-linux)
     - [For MacOS](01-Download-and-Installation#for-macos)
 - [Released Versions](01-Download-and-Installation#released-versions)
 - [Developmental Version](01-Download-and-Installation#developmental-version)

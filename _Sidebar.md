@@ -18,6 +18,7 @@
 * [[Update Existing DSC|03-Update-Existing-DSC]]
 * [[Multiple DSC Sequences|04-Multiple-DSC-Sequences]]
 * [[Advanced R Adaptive Shrinkage|05-Advanced-R-Adaptive-Shrinkage]]
+* [[Work in Python|06-Work-in-Python]]
 
 **Setup Guide**
 
