@@ -32,7 +32,7 @@
     - [Asis()](02-DSC2-Syntax#asis)
     - [File()](02-DSC2-Syntax#file)
     - [Prefix(), Suffix()](02-DSC2-Syntax#prefix-suffix)
-    - [RList()](02-DSC2-Syntax#rlist)
+    - [Pack()](02-DSC2-Syntax#pack)
     - [Index and slicing](02-DSC2-Syntax#index-and-slicing)
 - [Block Inheritance](02-DSC2-Syntax#block-inheritance)
 - [DSC Sequences](02-DSC2-Syntax#dsc-sequences)
