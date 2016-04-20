@@ -1,7 +1,7 @@
 ## Requirement
 DSC2 requires Python 3.4+, because it takes advantage of some new features introduced since Python 3.4. If you do not have Python 3 on your system it is strongly recommended that you install Python 3 from `conda`. If you have an older version of Python 3, please do not worry. You can still follow instructions below to install Python 3. The installer will also guide you to make it your default Python 3 so you do not have to remove your old installation.
 
-We will use `miniconda`, which contains Python 3 plus the `conda` package manager. Perhaps you have heard of `anaconda`, which is essentially `miniconda` plus over a hundred commonly used Python packages. DSC2 only depends on a few of the packages thus `miniconda` will serve the purpose.
+We will use `miniconda`, which contains Python 3 plus `conda`, a package manager for Python like `cran` for R. Perhaps you have heard of `anaconda`, which is essentially `miniconda` plus over a hundred commonly used Python packages. DSC2 only depends on a few of the packages thus `miniconda` will serve the purpose.
 
 ### For Linux
 ```
