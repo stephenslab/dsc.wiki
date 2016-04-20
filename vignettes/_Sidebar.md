@@ -21,6 +21,7 @@
     - [Replace with limits](04-Multiple-DSC-Sequences#replace-with-limits)
     - [Replace with deviations from mean](04-Multiple-DSC-Sequences#replace-with-deviations-from-mean)
 - [Performance of `median` Method](04-Multiple-DSC-Sequences#performance-of-median-method)
+- [Execute Sequences from Command Line](04-Multiple-DSC-Sequences#execute-sequences-from-command-line)
 
 **Advanced R Adaptive Shrinkage**
 - [DSC Problem](05-Advanced-R-Adaptive-Shrinkage#dsc-problem)
