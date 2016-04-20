@@ -30,7 +30,7 @@ The problem is fully specified in DSC2 language below:
           max_pi0: 1
           nsamp: 1000
           betahatsd: 1
-          .alias: args = RList()
+          .alias: args = Pack()
       return: data, true_beta = R(data$meta$beta), true_pi0 = R(data$meta$pi0)
   
   shrink:
@@ -89,7 +89,7 @@ Inline code as parameters can make DSC script more succinct. Otherwise in this e
 ```
 
 #### Parameter alias for R list
-Inside `datamaker.R` the input for the core function is a single parameter of an R [list](http://www.r-tutor.com/r-introduction/list) containing all parameters specified in this block. The `.alias` entry uses a special DSC2 operation `RList()` to consolidate these parameters into an R list `args` which corresponds to the input parameter in `datamaker.R`.
+Inside `datamaker.R` the input for the core function is a single parameter of an R [list](http://www.r-tutor.com/r-introduction/list) containing all parameters specified in this block. The `.alias` entry uses a special DSC2 operation `Pack()` to consolidate these parameters into an R list `args` which corresponds to the input parameter in `datamaker.R`.
 
 #### Return alias to extract output
 The return object is `data` which is consistent with codes in `datamaker.R`. However we want to extract some variables from `data` for use with other steps. This is achieved by return alias which creates variables based on existing values. `R()` operator is used here to extract information from existing objects using R syntax.

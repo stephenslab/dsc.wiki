@@ -311,8 +311,8 @@ These are used to extract patterns from file names, for example:
 
 where `ped` shares the same file prefix as `data` (a file, which, due to `$` symbol, is apparently return value from another block) but differ in extension. Likewise, `Suffix` is used to extract file extensions.
 
-### RList()
-This is used in `.alias` entries to help construct variables for R. For example `.alias: args = RList()` will convert all variables in corresponding parameter space, say `x,y,z` to `args = list(x = ..., y = ..., z = ...)`. `args = RList(x, y)` will only convert selected variables to R list, `args = list(x = x, y = y)`.
+### Pack()
+This is used in `.alias` entries to help construct variables for R. For example `.alias: args = Pack()` will convert all variables in corresponding parameter space, say `x,y,z` to `args = list(x = ..., y = ..., z = ...)`. `args = Pack(x, y)` will only convert selected variables to R list, `args = list(x = x, y = y)`.
 
 ### Index and slicing
 Index can be used in the following context:
@@ -332,7 +332,7 @@ When a new block shares similar specifications with existing blocks, block inher
       exec: SVA.R
       params:
           data: $data
-          .alias: RList(args)
+          .alias: Pack(args)
       return: data
 
   RUV(SVA):
