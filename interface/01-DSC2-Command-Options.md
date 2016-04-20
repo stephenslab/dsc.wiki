@@ -20,21 +20,28 @@ DSC2 implements DSC by executing DSC script via command line program `dsc`. The 
 This is the command to execute a DSC script. Available options are:
 
 ```
-  usage: dsc execute [-h] [-j jobs] [-d] [-f] [-v {0,1,2,3,4}] dsc_file
+usage: dsc execute [-h] [-s str [str ...]] [-j jobs] [-d] [-f]
+                   [-v {0,1,2,3,4}]
+                   dsc_file
 
-  positional arguments:
-    dsc_file              DSC file
+positional arguments:
+  dsc_file              DSC file
 
-  optional arguments:
-    -h, --help            show this help message and exit
-    -j jobs               Number of concurrent processes allowed. (default: 1)
-    -d                    "dryrun" mode. (default: False)
-    -f                    Force executing DSC afresh regardless of already
-                          created results. (default: False)
-    -v {0,1,2,3,4}, --verbosity {0,1,2,3,4}
-                          Output error (0), warning (1), info (2), debug (3) and
-                          trace (4) information. (default: 2)
-
+optional arguments:
+  -h, --help            show this help message and exit
+  -s str [str ...], --sequence str [str ...]
+                        DSC sequence to be executed. It will override the
+                        DSC::run entry when specified. Multiple sequences are
+                        allowed. Each input should be a quoted string defining
+                        a valid DSC sequence. Multiple such strings should be
+                        separated by space. (default: None)
+  -j jobs               Number of concurrent processes allowed. (default: 1)
+  -d                    "dryrun" mode. (default: False)
+  -f                    Force executing DSC afresh regardless of already
+                        created results. (default: False)
+  -v {0,1,2,3,4}, --verbosity {0,1,2,3,4}
+                        Output error (0), warning (1), info (2), debug (3) and
+                        trace (4) information. (default: 2)
 ```
 * `-s` specifies which particular DSC sequence to run. See this [section](https://github.com/stephenslab/dsc2/wiki/04-Multiple-DSC-Sequences#execute-sequences-from-command-line) for an example.
 
