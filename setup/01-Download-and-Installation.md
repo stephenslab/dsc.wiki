@@ -31,7 +31,7 @@ python setup.py install
 
 to install it. `DCS2` will automatically download and compile its dependent packages, among which `numpy` and `pandas` will take a while to install.
 
-**Note: If you have a Mac and use [R](cran.r-project.org) only from RStudio (not from command line), then you might experience an error message in DSC2 installation complaining that R command is not found. This is because the link to your R program from Mac terminal was accidentally wiped, most likely from a major system update. In that case we suggest you download the same version of R from [cran](cran.r-project.org) and re-install it. The command line link will be recovered after install. **
+**Note: If you have a Mac and use [R](cran.r-project.org) only from RStudio (not from command line), then you might experience an error message in DSC2 installation complaining that R command is not found. This is because the link to your R program from Mac terminal was accidentally wiped, most likely from a major system update. In that case we suggest you download the same version of R from [cran](cran.r-project.org) and re-install it. The command line link will be recovered after install.**
 
 ## Developmental Version
 Since some DSC2 features are directly implemented into `pysos` library, the developmental version of DSC2 requires developmental version of `pysos`. Therefore the latest `pysos` library has to be installed before updating DSC2:
