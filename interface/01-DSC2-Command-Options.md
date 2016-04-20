@@ -36,6 +36,7 @@ This is the command to execute a DSC script. Available options are:
                           trace (4) information. (default: 2)
 
 ```
+* `-s` specifies which particular DSC sequence to run. See this [section](https://github.com/stephenslab/dsc2/wiki/04-Multiple-DSC-Sequences#execute-sequences-from-command-line) for an example.
 
 *  `-j` specifies number of CPU threads to use. Parallelization in DSC is powered by [celery](http://www.celeryproject.org/). Due to the overhead of celery, for lightweight tasks with small number of parallelable jobs it is possible that `-j 1` (default, which does not use celery) is faster than `-j N`, N > 1.
 *  `-d` turns on the *dryrun* mode. In this mode DSC does not execute any jobs; rather it checks sanity of input DSC script and requirement of computational environment. It is recommended that any DSC script should *dryrun* first to check for sanity and report potential problems upfront.
