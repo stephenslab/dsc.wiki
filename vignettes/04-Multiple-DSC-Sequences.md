@@ -204,3 +204,18 @@ dsc query dsc_result.db -i true_loc__rcauchy_r seed__rcauchy_r loc__median_r mse
   0	1	0.08146936413332778	0.006637257292288755
   0	1	0.08146936413332778	0.006637257292288755
 ```
+## Execute Sequences from Command Line
+
+In order to enforce reproduciblily, DSC disallows passing any input parameters from command line. However it is possible to specify DSC sequence to be executed via command interface, because this wil not change any parameters or files defined in the DSC script. To override default DSC sequence, for example:
+```
+dsc execute settings.yaml -s 'simulate[1] * estimate[1]'
+INFO: Constructing DSC from settings.yaml ...
+INFO: Load command line DSC sequence: simulate[1] * estimate[1]
+INFO: Running DSC jobs ...
+simulate_1+estimate_1: 100% [============================] 2 0.3/s in 00:00:02
+DSC: 100% [==========================================] 1 0.2/s in 00:00:02
+INFO: Building summary database dsc_result.csv.gz & dsc_result.db ...
+INFO: DSC complete!
+INFO: Elapsed time 2.696 seconds.
+```
+
