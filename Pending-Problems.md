@@ -2,6 +2,8 @@ This page documents some pre-mature thoughts that do not make to the github issu
 
 ## Pending
 ### TODO
+*  Output file naming conventions and query methods
+   * A related issue is names for File(). Very much useful for random output such as figures.
 *  Allow for mixture Python and R in the same section
 *  [Unit tests](https://github.com/stephenslab/dsc2/issues/6)
 *  Get vash work
