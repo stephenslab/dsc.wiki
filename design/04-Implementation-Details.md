@@ -1,7 +1,9 @@
-DSC2 is implemented in Python. It relies on a number of existing packages:
+DSC2 is implemented in Python 3. It relies on a number of libraries:
 
 *  [`pysos`](https://github.com/BoPeng/SOS) library supports the execution of commands involved in DSC, which implements job dependency management (not yet available) and controls parallelization via [celery](http://www.celeryproject.org/). Development of DSC will be contributed directly to `pysos` whenever possible.
 *  [`sympy`](http://www.sympy.org/en/index.html) is used to interpret logic behind DSC sequences and parameter assignment (if `.logic` options are available).
-*  [`ryp2`](http://rpy2.bitbucket.org/) controls a part of interactions with R in DSC2.
-*  [`pandas`](http://pandas.pydata.org/) is used to manipulate output data.
+*  [`ryp2`](http://rpy2.bitbucket.org/) controls interactions between DSC2 plugins written in R or Python.
+*  [`pandas`](http://pandas.pydata.org/) is used to ensure proper conversion between R and Python data frames. It is also used to manipulate output data.
 *  The DSC2 script follows from a customized [YAML](http://www.yaml.org/) format. `pyyaml` is used for initial processing (although we may drop it in the future due to lack of flexibility to load DSC2 script safely).
+
+Data flow between computational routines via [RDS files](http://www.inside-r.org/r-doc/base/saverds), if those routines are implemented as R or Python plugins (as opposed to command line programs). Saving and loading RDS files can be costly in both execution time and disk space; you may notice DSC2 seems to take relatively long time to complete a job which would otherwise take a fraction of time if executed in R directly. On the other hand, archive the outcome of a computational routine in the form of RDS files makes it possible to re-use existing results. This behavior is beneficial in the long run, particularly for projects where computational steps are not trivial and there is a need to actively add new computational routines to existing DSC framework.
