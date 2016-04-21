@@ -100,7 +100,6 @@ DSC:
     run: simulate *
          estimate *
          mse
-    R_libs: psych
     exec_path: PY/scenarios, PY/methods, PY/scores,
                R/scenarios, R/methods
     output: dsc_result
@@ -111,7 +110,6 @@ dsc execute settings_mix.yaml -j8
 ```
 ```
 INFO: Constructing DSC from settings_mix.yaml ...
-INFO: R library psych (1.5.8) is available
 INFO: Running DSC jobs ...
 simulate_1+estimate_1+mse_1: 100% [====================] 3 0.5/s in 00:00:05
 simulate_1+estimate_2+mse_1: 100% [====================] 3 0.6/s in 00:00:04
