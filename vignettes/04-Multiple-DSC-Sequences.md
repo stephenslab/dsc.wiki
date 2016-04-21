@@ -212,10 +212,10 @@ dsc execute settings.yaml -s 'simulate[1] * estimate[1]'
 INFO: Constructing DSC from settings.yaml ...
 INFO: Load command line DSC sequence: simulate[1] * estimate[1]
 INFO: Running DSC jobs ...
-simulate_1+estimate_1: 100% [============================] 2 0.3/s in 00:00:02
-DSC: 100% [==========================================] 1 0.2/s in 00:00:02
+simulate_1+estimate_1: 100% [===============================] 2 50.7/s in 00:00:00
+DSC: 100% [========================================] 1 19.0/s in 00:00:00
 INFO: Building summary database dsc_result.csv.gz & dsc_result.db ...
 INFO: DSC complete!
-INFO: Elapsed time 2.696 seconds.
+INFO: Elapsed time 0.319 seconds.
 ```
 
