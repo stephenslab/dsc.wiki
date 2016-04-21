@@ -2,27 +2,22 @@ This page documents some pre-mature thoughts that do not make to the github issu
 
 ## Pending
 ### TODO
-*  Get 3 examples to work: ashr, one sample location I and II
- *  complete their vignettes
-*  Documentation: a short course on dsc2, based on examples in vignettes
- *  Example vignettes should be well written
-*  Release version 0.1.0 via pip
-*  Unit-tests:
- *  Parameter `seed` name conflict
- *  Parameter cannot start with '_' or '.'
+*  Allow for mixture Python and R in the same section
+*  [Unit tests](https://github.com/stephenslab/dsc2/issues/6)
 *  Get vash work
-*  Reset parameters via command options
 *  Get command based system work
- *  File() operator allow for suffix only. Prefix by MD5 anyways. File(*.xxx, *.yyy)
+   *  File() operator allow for suffix only. Prefix by MD5 anyways. File(*.xxx, *.yyy)
 *  Export in dryrun mode (UPSTREAM)
 *  On the fly mode, via .option (??)
-*  YAML parser look for duplicate entries and keyword conflicts
 *  Real parallel (UPSTREAM)
 *  Cluster (UPSTREAM)
-*  Possibly a web server that will help greatly in boosting its popularity (Nan)?
 
 ### Hard TODO
 *  Smarter way to avoid loading large rpy2 objects
+  * Partially done: at least nested list will not be loaded. But large matrices remains loaded because I cannot properly distinguish between multi-dimentional Array and 1-dimentional vector as RPY objects.
+
+### Not TODO
+*  Possibly a web server that will help greatly in boosting its popularity?
 
 ## Resolved
 ### Done
@@ -34,6 +29,12 @@ This page documents some pre-mature thoughts that do not make to the github issu
 *  Possible to execute only subset DSC sections, from command line [bad design, not done]
 *  Handle multiple sequences
 *  Auto install R library
+*  Get 3 examples to work: ashr, one sample location I and II
+ *  complete their vignettes
+*  Documentation: a short course on dsc2, based on examples in vignettes
+ *  Example vignettes should be well written
+*  Release version 0.1.0 via pip
+*  Reset parameters via command options
 
 ### DSC interface design thoughts
 *  Make fake dsc configs for Matthew (dsc_shrink), Mengyin, Wei and Ben's existing dsc routines
