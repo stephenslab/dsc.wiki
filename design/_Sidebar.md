@@ -41,6 +41,10 @@
     - [Example 3](02-DSC2-Syntax#example-3)
 - [DSC Section Parameters](02-DSC2-Syntax#dsc-section-parameters)
 
+**Sample DSC Files**
+- [Examples](03-Sample-DSC-Files#examples)
+- [DSC2 scripts from Stephens lab](03-Sample-DSC-Files#dsc2-scripts-from-stephens-lab)
+
 **Get Involved**
 - [Contribute to DSC2 wiki](05-Get-Involved#contribute-to-dsc2-wiki)
     - [Edit existing pages](05-Get-Involved#edit-existing-pages)
