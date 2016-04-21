@@ -4,6 +4,8 @@ This page documents some pre-mature thoughts that do not make to the github issu
 ### TODO
 *  Output file naming conventions and query methods
    * A related issue is names for File(). Very much useful for random output such as figures.
+*  Executable signatures
+   * And dependent source code signature! Syntax is hard. Instead I can allow for manually re-enforce it via command line.
 *  Allow for mixture Python and R in the same section
 *  [Unit tests](https://github.com/stephenslab/dsc2/issues/6)
 *  Get a complex example work: one from myself, and/or possibly with Joyce or Mengyin.
