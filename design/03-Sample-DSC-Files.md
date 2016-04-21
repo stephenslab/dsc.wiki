@@ -8,4 +8,4 @@ Here is a list of sample DSC files. Some of them are used in the [mini course se
 *  [Not tested] [Outlier detection from population data I](https://github.com/stephenslab/dsc2/tree/master/vignettes/outlier_r/settings.yaml) and [II](https://github.com/stephenslab/dsc2/tree/master/vignettes/outlier_snakemake/settings.yaml)
 
 ## DSC2 scripts from Stephens lab
-TBA
+A list of links to vignettes, TBA
