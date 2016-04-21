@@ -74,7 +74,7 @@ Notice that time consumed for Python version is much longer than the Quick Start
 
 ## Mixing Python and R codes
 The example below shows mix-match style Python and R routines in the same DSC script:
-```
+```yaml
 simulate:
     exec: rnorm.py, rt.R
     seed: R(1:10)
