@@ -70,7 +70,7 @@ INFO: Building summary database dsc_result.csv.gz & dsc_result.db ...
 INFO: DSC complete!
 INFO: Elapsed time 48.790 seconds.
 ```
-Notice that time consumed for Python version is much longer than the Quick Start example. This is mainly due to a compromise to R users. We adopt RDS file to store output data. In order for Python to communicate with R, we have implemented interface for Python to read and output RDS files. The interface is less efficient than R's native RDS support, thus increasing the execution time.
+Notice that time consumed for Python version is much longer than the Quick Start example. This is mainly due to a compromise to R users. We anticipate the majority of DSC2 users program in R, and as a result we adopt RDS file as the standard format to cache output data. In order for Python to communicate with R, we have implemented interface for Python to read and write RDS files. The interface is less efficient than R's native RDS support, thus increasing the execution time.
 
 ## Mixing Python and R codes
 The example below shows mix-match style Python and R routines in the same DSC script:
