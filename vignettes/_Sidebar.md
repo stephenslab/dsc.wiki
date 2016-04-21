@@ -35,3 +35,7 @@
     - [`DSC` section](05-Advanced-R-Adaptive-Shrinkage#dsc-section)
 - [Run DSC](05-Advanced-R-Adaptive-Shrinkage#run-dsc)
 
+**Work in Python**
+- [DSC implementation in Python](06-Work-in-Python#dsc-implementation-in-python)
+- [Mixing Python and R codes](06-Work-in-Python#mixing-python-and-r-codes)
+
