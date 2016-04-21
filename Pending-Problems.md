@@ -6,7 +6,7 @@ This page documents some pre-mature thoughts that do not make to the github issu
    * A related issue is names for File(). Very much useful for random output such as figures.
 *  Allow for mixture Python and R in the same section
 *  [Unit tests](https://github.com/stephenslab/dsc2/issues/6)
-*  Get vash work
+*  Get a complex example work: one from myself, and/or possibly with Joyce or Mengyin.
 *  Get command based system work
    *  File() operator allow for suffix only. Prefix by MD5 anyways. File(*.xxx, *.yyy)
 *  Export in dryrun mode (UPSTREAM)
