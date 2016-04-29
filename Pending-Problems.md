@@ -13,13 +13,11 @@ This page documents some pre-mature thoughts that do not make to the github issu
 *  On the fly mode, via .option (??)
 *  Real parallel (UPSTREAM)
 *  Cluster (UPSTREAM)
+*  [shinydsc](https://github.com/stephenslab/shinydsc)
 
 ### Hard TODO
 *  Smarter way to avoid loading large rpy2 objects
   * Partially done: at least nested list will not be loaded. But large matrices remains loaded because I cannot properly distinguish between multi-dimentional Array and 1-dimentional vector as RPY objects.
-
-### Not TODO
-*  Possibly a web server that will help greatly in boosting its popularity?
 
 ## Resolved
 ### Done
