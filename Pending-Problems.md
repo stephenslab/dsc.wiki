@@ -6,6 +6,7 @@ This page documents some pre-mature thoughts that do not make to the github issu
    *  File() operator allow for suffix only. Prefix by MD5 anyways. File(*.xxx, *.yyy)
    *  Currently the only major difficulty is that in plugin mode I only allow for one return file per block. I am not sure how to write it for multiple file output and more importantly how to distinguish different groups of files when they are passed to the next step.
 *  Allow for mixture Python and R in **the same** section (i.e. design a compatible output alias syntax)
+*  Documentation catchup
 *  [Unit tests](https://github.com/stephenslab/dsc2/issues/6)
 *  Get a complex example work: one from myself, and/or possibly with Joyce or Mengyin.
 *  Export in dryrun mode (UPSTREAM)
