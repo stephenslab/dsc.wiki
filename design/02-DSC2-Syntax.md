@@ -2,9 +2,10 @@
 *  **DSC script**: A [YAML](http://yaml.org) flavored text file that configures the entire DSC procedure.
  * DSC script is YAML flavored but not standard YAML file.
 *  **DSC block**: Sections in DSC script that defines a family of computational routines.
-*  **Block parameters**: Labels of DSC entries within DSC blocks.
+*  **DSC step**: A computational routine defined in a DSC block.
+*  **Block parameters**: Keywords constituting a DSC block specification.
  *  Available block parameters: `exec`, `params`, `seed`, `return`, `.alias`, `.logic`, `.options`
-*  **DSC entry**: Lines in DSC blocks, labeled by block parameters and separated by comma (","), to allow for a range of parameters be assigned to multiple computational routine so that DSC can be performed under various scenarios for many methods.
+*  **DSC entry**: Lines in DSC blocks, labeled by block parameters and separated by comma (","), to allow for a range of values be assigned to multiple computational routines.
 *  **DSC block operators**: Operators that can be called in DSC entries to generate desired result from its input.
 *  **The DSC Section**: A special section consisting of a [**DSC sequence**](01-Design-and-Features#Design-Overview), plus various other parameters involved in a DSC procedure (including required R libraries, path to executable folders, DSC global variables and work directory).
 *  **DSC sequence** & **DSC sequence operators**: A sequence of logical expression that defines how the DSC blocks should be connected with each other.
