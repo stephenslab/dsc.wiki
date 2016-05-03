@@ -189,7 +189,12 @@ simulate:
 
 then all `exec` takes a parameter `mu`, except for `exec[2]` which requires parameter with name `theta`, but `theta` in `exec[2]` is equivalent to `mu` in other `exec`. Under the hood DSC will load values from `mu` and assign them to `theta` for use with `exec[2]`.
 
+For plugins, `.alias` is often used with [Pack](#pack) operator to consolidate parameters to a single data object (list for R, dictionary for Python).
+
 ### .options [optional]
+
+*FIXME: this feature is not yet implemented as of May 01, 2016.*
+
 `.options` include parameters that controls behavior of the corresponding `exec` as it executes, for example:
 
 ```yaml
@@ -331,7 +336,15 @@ These are used to extract patterns from file names, for example:
 where `ped` shares the same file prefix as `data` (a file, which, due to `$` symbol, is apparently return value from another block) but differ in extension. Likewise, `Suffix` is used to extract file extensions.
 
 ### Pack()
-This is used in `.alias` entries to help construct variables for R. For example `.alias: args = Pack()` will convert all variables in corresponding parameter space, say `x,y,z` to `args = list(x = ..., y = ..., z = ...)`. `args = Pack(x, y)` will only convert selected variables to R list, `args = list(x = x, y = y)`.
+
+*FIXME: partial conversion with Pack() is not yet implemented as of May 01, 2016.*
+
+This is used in `.alias` entries to help construct variables for plugin executables. For example for an R plugin
+
+```yaml
+  .alias: args = Pack()
+```
+ will convert all variables in corresponding parameter space, say `x,y,z` to `args = list(x = ..., y = ..., z = ...)`. Likewise, `Pack()` will convert parameters to `dictionary` in Python. Partial conversion is also supported, for example `args = Pack(x, y)` will only convert selected variables to R list, `args = list(x = x, y = y)`. 
 
 ### Index and slicing
 Index can be used in the following context:
