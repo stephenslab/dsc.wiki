@@ -114,7 +114,7 @@ For plugin executables, return value should correspond to a variable name in the
 `.logic` defines how parameter values are combined. It can be used outside or inside `params`.
 
 #### For executables
-When `.logic` occurs outside `params`, it uses the `+` operator to specify how the computational routines should be combined. These routines are independent from each other by default, but can be connected via `.logic` entry, for example:
+When `.logic` appears outside `params` (typically under `exec` ), it uses the `+` operator to specify how the computational routines should be combined. These routines are independent from each other by default, but can be connected via `.logic` entry, for example:
 
 ```yaml
     method:
@@ -122,9 +122,9 @@ When `.logic` occurs outside `params`, it uses the `+` operator to specify how t
         .logic: exec[2], exec[1] + exec[2]
 ```
 
-then the DSC pipeline will run two new procedures in parallel, one runs only `test2.R`, the other runs `test1.R` followed by `test2.R`.
+then the DSC pipeline will run two procedures: one runs only `test2.R`, the other runs `test1.R` followed by `test2.R`.
 
-A handy user case for `.logic` under `exec` is pre/post processing of data for/from third-party software, for example:
+A handy user case for `.logic` under `exec` is pre/post processing of data from/to third-party software, for example:
 
 ```yaml
   admixture:
@@ -134,10 +134,10 @@ A handy user case for `.logic` under `exec` is pre/post processing of data for/f
       .logic: exec[1] + exec[2], exec[3]
 ```
 
-Here two different admixture analysis methods are compared: the `admixture` program and a new method under development, coded in `new_admixture_method.R`. The `admixture` program requires input data in PED format, and a `make_ped.py` script is used to convert data to PED. `.logic` here indicates that `exec[1]` is a pre-processor for `exec[2]` and they should always be combined as one unit.
+Here two different admixture analysis methods are compared: the `admixture` program and a new method under development, coded in `new_admixture_method.R`. The `admixture` program requires input data in PED format, and a `make_ped.py` script is used to convert data to PED. `.logic` here indicates that `exec[1]` is a pre-processor for `exec[2]` and they should always be combined into one unit.
 
 #### For parameters
-When `.logic` occurs inside `params`, it overrides the default logic (that all parameters are combined the Cartesian product style). [DSC sequence](#dsc-sequences) operators are supported. For example:
+When `.logic` appears inside `params`, it overrides the default logic (that all parameters are combined the Cartesian product style). [DSC sequence](#dsc-sequences) operators are supported. For example:
 
 ```yaml
   params:
@@ -148,7 +148,7 @@ When `.logic` occurs inside `params`, it overrides the default logic (that all p
       .logic: n[1:3] * mu[1] * sigma, n[4,5] * mu[2] * sigma[1]
 ```
 
-Without the `.logic` keyword, DSC will run all combinations of 5 values of `n`, 2 of `mu` and 2 of `sigma`, a total of 20 parallel jobs. The `.logic` here states that instead of 20 jobs, DSC will first run 3 values of `n` with `mu = 0` and 2 values of `sigma`, then run another 2 values of `n` with `mu = 1` and `sigma = 1`, which is a total of 8 jobs. Notice that parameter index slicing makes it possible to run a subset of parameter values.
+Without `.logic`, DSC will run all combinations of 5 values of `n`, 2 of `mu` and 2 of `sigma`, a total of 20 parallel jobs. The `.logic` here states that instead of 20 jobs, DSC will first run 3 values of `n` with `mu = 0` and 2 values of `sigma`, then run another 2 values of `n` with `mu = 1` and `sigma = 1`, which is a total of 8 jobs. Notice that parameter index slicing makes it possible to run a subset of parameter values.
 
 ### .alias [optional]
 #### For executables
