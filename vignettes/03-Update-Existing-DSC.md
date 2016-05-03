@@ -25,7 +25,7 @@ where we appended the new executable `winsor.R` to the `exec` entry, along with 
 To run the new DSC,
 
 ```
-dsc execute settings_add_method_v1.yaml -j8
+dsc exec settings_add_method_v1.dsc -j8 
 ```
 
 ```
