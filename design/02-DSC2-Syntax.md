@@ -95,15 +95,20 @@ then `return` values `x`, `y` and `z` can be used in other blocks, for example,
 
 where input parameters `x` and `y` for "test" consists of values from `return` of "simulate".
 
-It is possible to use `.alias`-like syntax in return, for example to extract a specific attribute from an R list:
+It is possible to apply alias to return. There are two types of alias supported: extract and re-name. For example to extract a specific attribute from an R list:
 
 ```yaml
   return: data, beta = R(data$meta$beta)
 ```
 
-then in addition to returning `data` which is an R list, it also returns value `beta` which is part of the `data` list, i.e., `data$meta$beta`.
+then in addition to returning `data` which is an R list, it also returns value `beta` which is part of the `data` list, i.e., `data$meta$beta`. For another example:
 
-For an R script, return value should correspond to a variable name in the R script and thus may or may not be in `params`. For other executables, return value should be one of the `params` values. If return value is a file name, the corresponding file will be registered to DSC cache.
+```yaml
+  return: x, y = x_new
+```
+where `x` and `x_new` exist in data but `x_new` is returned as another variable named `y`.
+
+For plugin executables, return value should correspond to a variable name in the plugin script and thus may or may not be in `params`. For non-plugin executables, return value should be one of the `params` values. If return value is a file name (via [File()](#file) syntax), the corresponding file will be registered to DSC2 to track its future changes.
 
 ### .logic [optional]
 `.logic` defines how parameter values are combined. It can be used outside or inside `params`.
