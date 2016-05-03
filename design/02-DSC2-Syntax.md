@@ -155,7 +155,7 @@ Without `.logic`, DSC will exhaust all combinations of 5 values of `n`, 2 of `mu
 
 ### .alias [optional]
 #### For executables
-When `.alias` occurs outside `params`, it should has a one-to-one correspondence with `exec` entry. These alias will be used to name the columns of DSC output database. For example:
+When `.alias` appears outside `params`, it should has a one-to-one correspondence with `exec` entry. These alias will be used to name the columns of DSC output database. For example:
 
 ```yaml
   pi0_score:
@@ -166,7 +166,16 @@ When `.alias` occurs outside `params`, it should has a one-to-one correspondence
       return: result
 ```
 
-Without `.alias`, the output column name in DSC database for this DSC block will be `result__score_r`; with the alias the column name will be `result__score_pi0`.
+Without `.alias`, the output step name in DSC database for this DSC block will be `score.r`; with the alias the column name will be `score_pi0`. Here `.alias` is useful when the same `exec` is used in different blocks for different purposes (here it is used to evaluate score for `pi0` but it may also be used in another block evaluating another quantity).
+
+`.alias` can also be used along with `.logic` for `exec` to better name composite steps. For example:
+
+```yaml
+simulate:
+  exec: BM.R, MultiBM.R, PostProcBM.py, PostProcMultiBM.py
+  .logic: exec[1] + exec[3], exec[2] + exec[4]
+  .alias: BM, MultiBM
+```
 
 #### For parameters
 `.alias` is often used to adjust parameter names for input to different executables. For example:
