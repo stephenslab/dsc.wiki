@@ -73,9 +73,7 @@ This is a house-keeping feature that organizes parameters in groups to enhance r
 ```
 
 ### seed [optional]
-`seed` sets random seeds for programs involving random number generators. Setting a range of seeds naturally creates *replicates* of the same scenario or same methods; evaluation over these replicates may have to be averaged after DSC runs and the `seed` parameter makes it possible to distinguish replicates from combinations of other parameters.
-
-If there are R scripts in `exec`, the R function `set.seed()` will be called by DSC to set seed for the R scripts; otherwise the seed values will be be passed to `exec` the same fashion as other parameters in `params`, for example `ms ... -seed $seed` as demonstrated above.
+`seed` sets random seeds for programs that use random number generators. Setting a range of seeds naturally creates *replicates* of the same scenario or same methods. If there are plugins in `exec`, language specific functions (`set.seed()` in R and `[numpy].random.seed()` in Python) will be invoked to set seeds; otherwise the seed values will be be passed to `exec` the same fashion as other parameters in `params`, for example `ms ... -seed $seed` as demonstrated above.
 
 ### return [required]
 `return` parameter are values to be saved to disk at the end of computation for each block. Only `return` values of a block can be referred to by other blocks (via the `$` symbol). For example:
