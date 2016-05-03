@@ -1,6 +1,6 @@
 ## DSC Terminology
 *  **DSC script**: A [YAML](http://yaml.org) flavored text file that configures the entire DSC procedure.
- * DSC script is not in standard YAML format; thus a standard YAML parser will not properly interpret a DSC script
+ * DSC script is YAML flavored but not standard YAML file.
 *  **DSC block**: Sections in DSC script that defines a family of computational routines.
 *  **Block parameters**: Labels of DSC entries within DSC blocks.
  *  Available block parameters: `exec`, `params`, `seed`, `return`, `.alias`, `.logic`, `.options`
