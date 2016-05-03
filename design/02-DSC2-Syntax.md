@@ -52,7 +52,7 @@ Often, there are parameters unique to one `exec`. Executable specific parameter 
 where `n` and `mean` are shared by all `exec` but parameter `t` is only used by the first executable (indexed by `[1]`) in `exec`.
 
 #### Grouped parameters
-This feature organize parameters in groups to enhance readability. However these group names are annotation only and will be ignored by DSC interpreter. For example the following two blocks are equivalent:
+This is a house-keeping feature that organizes parameters in groups to enhance readability. These group names will be ignored by DSC2 interpreter in action. For example the following two blocks are equivalent:
 
 ```yaml
   params:
