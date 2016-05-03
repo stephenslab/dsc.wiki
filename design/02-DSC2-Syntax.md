@@ -1,6 +1,7 @@
 ## DSC Terminology
-*  **DSC file/script**: a text file in [YAML format](http://yaml.org) that configures the entire DSC procedure.
-*  **DSC block**: Sections in DSC file that defines a family of computational routines.
+*  **DSC script**: A [YAML](http://yaml.org) flavored text file that configures the entire DSC procedure.
+ * DSC script is not in standard YAML format; thus a standard YAML parser will not properly interpret a DSC script
+*  **DSC block**: Sections in DSC script that defines a family of computational routines.
 *  **Block parameters**: Labels of DSC entries within DSC blocks.
  *  Available block parameters: `exec`, `params`, `seed`, `return`, `.alias`, `.logic`, `.options`
 *  **DSC entry**: Lines in DSC blocks, labeled by block parameters and separated by comma (","), to allow for a range of parameters be assigned to multiple computational routine so that DSC can be performed under various scenarios for many methods.
