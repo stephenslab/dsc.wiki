@@ -137,6 +137,9 @@ A handy user case for `.logic` under `exec` is pre/post processing of data from/
 Here two different admixture analysis methods are compared: the `admixture` program and a new method under development, coded in `new_admixture_method.R`. The `admixture` program requires input data in PED format, and a `make_ped.py` script is used to convert data to PED. `.logic` here indicates that `exec[1]` is a pre-processor for `exec[2]` and they should always be combined into one unit.
 
 #### For parameters
+
+*FIXME: this feature is not yet implemented as of May 01, 2016.*
+
 When `.logic` appears inside `params`, it overrides the default logic (that all parameters are combined the Cartesian product style). [DSC sequence](#dsc-sequences) operators are supported. For example:
 
 ```yaml
@@ -148,7 +151,7 @@ When `.logic` appears inside `params`, it overrides the default logic (that all 
       .logic: n[1:3] * mu[1] * sigma, n[4,5] * mu[2] * sigma[1]
 ```
 
-Without `.logic`, DSC will run all combinations of 5 values of `n`, 2 of `mu` and 2 of `sigma`, a total of 20 parallel jobs. The `.logic` here states that instead of 20 jobs, DSC will first run 3 values of `n` with `mu = 0` and 2 values of `sigma`, then run another 2 values of `n` with `mu = 1` and `sigma = 1`, which is a total of 8 jobs. Notice that parameter index slicing makes it possible to run a subset of parameter values.
+Without `.logic`, DSC will exhaust all combinations of 5 values of `n`, 2 of `mu` and 2 of `sigma`, a total of 20 parallel jobs. The `.logic` here states that instead of 20 jobs, DSC will first run 3 values of `n` with `mu = 0` and 2 values of `sigma`, then run another 2 values of `n` with `mu = 1` and `sigma = 1`, which is a total of 8 jobs. Notice that parameter index slicing makes it possible to run a subset of parameter values.
 
 ### .alias [optional]
 #### For executables
