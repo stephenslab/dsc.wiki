@@ -5,11 +5,6 @@
 - [Run DSC](01-Quick-Start#run-dsc)
 - [Re-run DSC](01-Quick-Start#re-run-dsc)
 
-**Exploring DSC Output**
-- [DSC Database](02-Exploring-DSC-Output#dsc-database)
-- [DSC Database in Text Format](02-Exploring-DSC-Output#dsc-database-in-text-format)
-- [Intermediate Output Files](02-Exploring-DSC-Output#intermediate-output-files)
-
 **Update Existing DSC**
 - [Add Steps to Existing Block](03-Update-Existing-DSC#add-steps-to-existing-block)
 - [Add a New Block](03-Update-Existing-DSC#add-a-new-block)

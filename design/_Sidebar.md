@@ -3,13 +3,14 @@
 **Design and Features**
 - [Design Overview](01-Design-and-Features#design-overview)
 - [A Case Study](01-Design-and-Features#a-case-study)
+- [Executable modes](01-Design-and-Features#executable-modes)
 
 **DSC2 Syntax**
 - [DSC Terminology](02-DSC2-Syntax#dsc-terminology)
 - [DSC Block Parameters](02-DSC2-Syntax#dsc-block-parameters)
     - [exec [required]](02-DSC2-Syntax#exec-required)
     - [params [optional]](02-DSC2-Syntax#params-optional)
-        - [Exec specific parameters](02-DSC2-Syntax#exec-specific-parameters)
+        - [`exec` specific parameters](02-DSC2-Syntax#exec-specific-parameters)
         - [Grouped parameters](02-DSC2-Syntax#grouped-parameters)
     - [seed [optional]](02-DSC2-Syntax#seed-optional)
     - [return [required]](02-DSC2-Syntax#return-required)
@@ -31,7 +32,6 @@
     - [Combo(), Pairs()](02-DSC2-Syntax#combo-pairs)
     - [Asis()](02-DSC2-Syntax#asis)
     - [File()](02-DSC2-Syntax#file)
-    - [Prefix(), Suffix()](02-DSC2-Syntax#prefix-suffix)
     - [Pack()](02-DSC2-Syntax#pack)
     - [Index and slicing](02-DSC2-Syntax#index-and-slicing)
 - [Block Inheritance](02-DSC2-Syntax#block-inheritance)
