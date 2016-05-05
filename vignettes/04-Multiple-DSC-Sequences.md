@@ -87,57 +87,36 @@ where Winsorization routines in `transform` block are:
 To execute the DSC on a computer using 8 CPU threads,
 
 ```
-dsc execute settings.yaml -j8
+dsc exec settings.dsc -j8
 ```
 
 ```
-  INFO: Constructing DSC from settings.yaml ...
-  INFO: Running DSC jobs ...
-  simulate_1+transform_1+estimate_1+mse_1: 100% [===============] 4 0.7/s in 00:00:05
-  simulate_1+transform_1+estimate_2+mse_1: 100% [===============] 4 1.5/s in 00:00:02
-  simulate_1+transform_2+estimate_1+mse_1: 100% [===============] 4 1.0/s in 00:00:04
-  simulate_1+transform_2+estimate_2+mse_1: 100% [===============] 4 1.4/s in 00:00:02
-  simulate_2+transform_1+estimate_1+mse_1: 100% [===============] 4 0.7/s in 00:00:05
-  simulate_2+transform_1+estimate_2+mse_1: 100% [===============] 4 1.5/s in 00:00:02
-  simulate_2+transform_2+estimate_1+mse_1: 100% [===============] 4 1.0/s in 00:00:04
-  simulate_2+transform_2+estimate_2+mse_1: 100% [===============] 4 1.5/s in 00:00:02
-  DSC: 100% [===================================================] 8 0.3/s in 00:00:29
-  simulate_1+estimate_1+mse_1: 100% [===========================] 3 1.1/s in 00:00:02
-  simulate_1+estimate_2+mse_1: 100% [===========================] 3 1.1/s in 00:00:02
-  simulate_2+estimate_1+mse_1: 100% [===========================] 3 1.1/s in 00:00:02
-  simulate_2+estimate_2+mse_1: 100% [===========================] 3 1.1/s in 00:00:02
-  DSC: 100% [===================================================] 4 0.4/s in 00:00:10
-  INFO: Building summary database dsc_result.csv.gz & dsc_result.db ...
-  INFO: DSC complete!
-  INFO: Elapsed time 43.235 seconds.
+INFO: Constructing DSC from settings.dsc ...
+INFO: Running DSC jobs ...
+simulate_1+transform_1+estimate_1+mse_1: 100% [===============] 4 33.6/s in 00:00:00
+simulate_1+transform_1+estimate_2+mse_1: 100% [===============] 4 34.8/s in 00:00:00
+simulate_1+transform_2+estimate_1+mse_1: 100% [===============] 4 33.7/s in 00:00:00
+simulate_1+transform_2+estimate_2+mse_1: 100% [===============] 4 33.6/s in 00:00:00
+simulate_2+transform_1+estimate_1+mse_1: 100% [===============] 4 33.6/s in 00:00:00
+simulate_2+transform_1+estimate_2+mse_1: 100% [===============] 4 34.3/s in 00:00:00
+simulate_2+transform_2+estimate_1+mse_1: 100% [===============] 4 33.1/s in 00:00:00
+simulate_2+transform_2+estimate_2+mse_1: 100% [===============] 4 32.1/s in 00:00:00
+DSC: 100% [====================================================] 8 7.1/s in 00:00:01
+simulate_1+estimate_1+mse_1: 100% [===========================] 3 34.3/s in 00:00:00
+simulate_1+estimate_2+mse_1: 100% [===========================] 3 32.9/s in 00:00:00
+simulate_2+estimate_1+mse_1: 100% [===========================] 3 33.7/s in 00:00:00
+simulate_2+estimate_2+mse_1: 100% [===========================] 3 33.8/s in 00:00:00
+DSC: 100% [====================================================] 4 9.3/s in 00:00:00
+INFO: Building output database dsc_result.rds ...
+INFO: DSC complete!
+INFO: Elapsed time 37.049 seconds.
 ```
-
 It can be recognized from the output that two DSC sequence are executed, as expected.
 
-To view the results:
-
-```
-dsc query dsc_result.db
-```
-
-```
-  INFO: Columns in DSC:
-  [text] __input__
-  [text] __output__
-  [integer] loc__mean_r
-  [real] loc__median_r
-  [integer] mse__mse_r
-  [integer] n__rcauchy_r
-  [integer] seed__rcauchy_r
-  [integer] true_loc__rcauchy_r
-  [integer] n__rt_r
-  [integer] seed__rt_r
-  [integer] true_loc__rt_r
-  [real] fraction__winsor1_r
-  [integer] multiple__winsor2_r
-```
-
 ## Performance of `mean` Method
+
+*FIXME: obsolete text below because the output format has since changed; need to update the content with the new `shinydsc` output*
+
 For demonstration, we focus on Cauchy data location parameter estimation using mean method where `true_loc = 0` and `seed = 1`
 
 ```
@@ -208,13 +187,16 @@ dsc query dsc_result.db -i true_loc__rcauchy_r seed__rcauchy_r loc__median_r mse
 
 In order to enforce reproduciblily, DSC disallows passing any input parameters from command line. However it is possible to specify DSC sequence to be executed via command interface, because this wil not change any parameters or files defined in the DSC script. To override default DSC sequence, for example:
 ```
-dsc execute settings.yaml -s 'simulate[1] * estimate[1]'
-INFO: Constructing DSC from settings.yaml ...
+dsc exec settings.dsc -s 'simulate[1] * estimate[1]'
+```
+
+```
 INFO: Load command line DSC sequence: simulate[1] * estimate[1]
+INFO: Constructing DSC from settings.dsc ...
 INFO: Running DSC jobs ...
-simulate_1+estimate_1: 100% [===============================] 2 50.7/s in 00:00:00
-DSC: 100% [========================================] 1 19.0/s in 00:00:00
-INFO: Building summary database dsc_result.csv.gz & dsc_result.db ...
+simulate_1+estimate_1: 100% [=================================] 2 45.2/s in 00:00:00
+DSC: 100% [===================================================] 1 17.0/s in 00:00:00
+INFO: Building output database dsc_result.rds ...
 INFO: DSC complete!
 INFO: Elapsed time 0.319 seconds.
 ```
