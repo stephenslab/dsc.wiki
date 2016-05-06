@@ -19,7 +19,7 @@ optional arguments:
 This is the command to execute a DSC script. Available options are:
 
 ```
-usage: dsc exec [-h] [-s str [str ...]] [-j jobs] [-d] [-f] [-v {0,1,2,3,4}]
+usage: dsc exec [-h] [-s str [str ...]] [-o str] [-j N] [-f] [-v {0,1,2,3,4}]
                 dsc_file
 
 positional arguments:
@@ -33,8 +33,10 @@ optional arguments:
                         allowed. Each input should be a quoted string defining
                         a valid DSC sequence. Multiple such strings should be
                         separated by space. (default: None)
-  -j jobs               Number of concurrent processes allowed. (default: 1)
-  -d                    "dryrun" mode. (default: False)
+  -o str                DSC output filename/directory. When used, it will
+                        override the specification in DSC script (default:
+                        None)
+  -j N                  Number of concurrent processes allowed. (default: 1)
   -f                    Force executing DSC afresh regardless of already
                         created results. (default: False)
   -v {0,1,2,3,4}, --verbosity {0,1,2,3,4}
@@ -43,7 +45,7 @@ optional arguments:
 ```
 * `-s` specifies which particular DSC sequence to run. See this [section](https://github.com/stephenslab/dsc2/wiki/04-Multiple-DSC-Sequences#execute-sequences-from-command-line) for an example.
 *  `-j` specifies number of CPU threads to use. Parallelization in DSC is powered by [celery](http://www.celeryproject.org/). Due to the overhead of celery, for lightweight tasks with small number of parallelable jobs it is possible that `-j 1` (default, which does not use celery) is faster than `-j N`, N > 1.
-*  `-d` turns on the *dryrun* mode. In this mode DSC does not execute any jobs; rather it checks sanity of input DSC script and requirement of computational environment. It is recommended that any DSC script should *dryrun* first to check for sanity and report potential problems upfront.
+*  `-o` changes the default output filename / directory specified in the DSC script.
 *  `-f` forces executing DSC without using existing cache and runtime signature. During a DSC execution, cache files of intermediate output and runtime signatures of parameters are saved so that future re-runs of the same computational routine will be skipped. The `-f` option forces DSC to ignore existing cache and run the entire procedure afresh.
 *  `-v` controls verbosity level. Default level is 2. If you encounter error messages you can increase the verbosity level to output more information to diagnose the cause.
 
