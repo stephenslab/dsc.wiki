@@ -66,11 +66,15 @@ optional arguments:
                         defining a valid DSC step, in the format of
                         "block_name[step_index]". Multiple such steps should
                         be separated by space. (default: None)
+  -o str                DSC output filename/directory. There is no need to set
+                        it unless it is different from that specified in the
+                        DSC script (default: None)
   -v {0,1,2,3,4}, --verbosity {0,1,2,3,4}
                         Output error (0), warning (1), info (2), debug (3) and
                         trace (4) information. (default: 2)
 
 ```
 * `-s` specifies which particular DSC step to remove
+* `-o` specifies the filename / directory of the output data to remove from
 
 In order to remove data properly, the dsc result database (defined in `dsc_file`) must be accessible to `dsc rm`.
