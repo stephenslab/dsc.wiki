@@ -118,22 +118,23 @@ The `DSC::run` executes two sequences which we have discussed in previous tutori
 
 ## Run DSC
 ```
-dsc execute settings.yaml -j8
+dsc exec settings.dsc -j8
 ```
 
 ```
-  INFO: Constructing DSC from settings.yaml ...
-  INFO: R library devtools (1.10.0) is available
-  INFO: R library ashr (1.0.13) is available
-  INFO: Running DSC jobs ...
-  simulate_1+shrink_1+beta_score_1: 100% [======================] 3 0.2/s in 00:00:14
-  DSC: 100% [===================================================] 1 0.1/s in 00:00:14
-  simulate_1+shrink_1+pi0_score_1: 100% [=======================] 3 0.8/s in 00:00:03
-  DSC: 100% [===================================================] 1 0.3/s in 00:00:03
-  INFO: Building summary database dsc_result.csv.gz & dsc_result.db ...
-  INFO: DSC complete!
-  INFO: Elapsed time 19.691 seconds.
+INFO: Constructing DSC from settings.dsc ...
+INFO: R library devtools (1.10.0) is available
+INFO: R library ashr (1.1.14) is available
+INFO: Running DSC jobs ...
+simulate_1+shrink_1+beta_score_1: 100% [=======================] 3 0.3/s in 00:00:11
+DSC: 100% [====================================================] 1 0.1/s in 00:00:11
+simulate_1+shrink_1+pi0_score_1: 100% [========================] 3 0.9/s in 00:00:03
+DSC: 100% [====================================================] 1 0.3/s in 00:00:03
+INFO: Building output database dsc_result.rds ...
+INFO: DSC complete!
+INFO: Elapsed time 17.579 seconds.
 ```
+*FIXME: bsolete text below because the output format has since changed; need to update the content with the new `shinydsc` output*
 
 To check the result database:
 
