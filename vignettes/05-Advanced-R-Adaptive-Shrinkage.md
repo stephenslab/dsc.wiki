@@ -134,7 +134,7 @@ INFO: Building output database dsc_result.rds ...
 INFO: DSC complete!
 INFO: Elapsed time 17.579 seconds.
 ```
-*FIXME: bsolete text below because the output format has since changed; need to update the content with the new `shinydsc` output*
+*FIXME: obsolete text below because the output format has since changed; need to update the content with the new `shinydsc` output*
 
 To check the result database:
 
