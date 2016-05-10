@@ -425,10 +425,11 @@ will be expanded to:
 ```
 
 ## DSC Section Parameters
+*  `master`: Block names that will become one of the *master* tables in DSC output. By default the last block of a DSC sequence will be the master table. When a block becomes a master table, DSC will attempt to extract information from the block output and write them explicitly to the DSC output database.
 *  `parameters`: Defines DSC variables which can be used anywhere in the DSC file through `$()` sigil.
-*  `exec_path`: search path for executable files.
-*  `lib_path`: search path for library files, such as R script to be `source`-ed or Python scripts to be `import`-ed.
-*  `R_libs`: required R libraries, from cran, bioconductor or github:
+*  `exec_path`: Search path for executable files.
+*  `lib_path`: Search path for library files, such as R script to be `source`-ed or Python scripts to be `import`-ed.
+*  `R_libs`: Required R libraries, from cran, bioconductor or github:
  *  `package`: DSC will check / install `package` from cran or bioconductor.
  *  `github_repo/package`: DSC will install `package` from `github_repo` on github.
  *  `package (version[s])`: DSC will install `package` and check version as required. A warning message will be generated if version do not match. It is possible to specify several versions such as `edgeR (3.12.0, 3.12.1)` or simply `edgeR (3.12.0+)`.
