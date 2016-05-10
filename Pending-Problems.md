@@ -3,14 +3,12 @@ This page documents some pre-mature thoughts that do not make to the github issu
 ## Pending
 ### TODO
 *  Get command based system work
-   *  File() operator allow for suffix only. Prefix by MD5 anyways. File(*.xxx, *.yyy)
    *  Currently the only major difficulty is that in plugin mode I only allow for one return file per block. I am not sure how to write it for multiple file output and more importantly how to distinguish different groups of files when they are passed to the next step.
 *  Allow for mixture Python and R in **the same** section (i.e. design a compatible output alias syntax)
-*  Documentation catchup: make a gh-pages branch to publish examples (at least from my own)
 *  [Unit tests](https://github.com/stephenslab/dsc2/issues/6)
-*  Get a complex example work: one from myself, and/or possibly with Joyce or Mengyin.
+*  Get a complex example work and post (perhaps my own examples)
+*  On the fly mode, via .option
 *  Export in dryrun mode (UPSTREAM)
-*  On the fly mode, via .option (??)
 *  Real parallel (UPSTREAM)
 *  Cluster (UPSTREAM)
 *  [shinydsc](https://github.com/stephenslab/shinydsc)
@@ -38,6 +36,7 @@ This page documents some pre-mature thoughts that do not make to the github issu
 *  Executable signatures
    * And dependent source code signature! Syntax is hard. Instead I can allow for manually re-enforce it via command line.
 *  Output file naming conventions and query methods
+*  Documentation catch-up: make a gh-pages branch to publish examples (at least from my own)
 
 ### DSC interface design thoughts
 *  Make fake dsc configs for Matthew (dsc_shrink), Mengyin, Wei and Ben's existing dsc routines
