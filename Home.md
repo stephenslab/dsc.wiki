@@ -2,6 +2,7 @@ Welcome to DSC2, successor of the [Dynamic Statistical Comparisons in R](https:/
 
 This wiki is the main source of documentation for both developers and users of the DSC2 project. If you are new to the concept of DSC, it may worth reading this [blog post](http://stephens999.github.io/blog/2014/10/Data-Driven-Discovery.html) to understand the motivation behind this project.
 
+## Navigation
 |  Design & Syntax  |  Mini Course  |  Command Interface  |  Setup Guide  |
 |:----------------------------------------:|:----------------------------:|:-------------------------------------------:|:------------------------------------------:  |
 |  [![][2]][1]  |  [![][4]][3]  |  [![][6]][5]  |  [![][8]][7]  |
