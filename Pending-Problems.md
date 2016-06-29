@@ -7,10 +7,12 @@ This page documents some pre-mature thoughts that do not make to the github issu
 *  Allow for mixture Python and R in **the same** section (i.e. design a compatible output alias syntax)
 *  [Unit tests](https://github.com/stephenslab/dsc2/issues/6)
 *  On the fly mode, via `.option`
-*  [shinydsc](https://github.com/stephenslab/shinydsc)
+*  Better result browsing, e.g., [shinydsc](https://github.com/stephenslab/shinydsc), and fancybox implementation
+*  Improve engineering for file signature and caching
 
 ### TODO (UPSTREAM)
 *  Export in dryrun mode
+*  Project portability
 *  DAG powered parallel 
 *  Cluster support
 
