@@ -17,7 +17,7 @@ This page documents some pre-mature thoughts that do not make to the github issu
 *  Cluster support
 
 ### Hard TODO
-*  Smarter way to avoid loading large rpy2 objects
+*  Smarter way to avoid loading HUGE rpy2 objects when building results database
   * Partially done: at least nested list will not be loaded. But large matrices remains loaded because I cannot properly distinguish between multi-dimentional Array and 1-dimentional vector as RPY objects.
 
 ## Resolved
