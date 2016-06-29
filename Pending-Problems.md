@@ -2,6 +2,7 @@ This page documents some pre-mature thoughts that do not make to the github issu
 
 ## Pending
 ### TODO
+*  Release to anaconda
 *  Allow for mixture Python and R in **the same** section (i.e. design a compatible output alias syntax)
 *  Get command based system work 100%
    *  Currently the only major difficulty is that in plugin mode I only allow for one return file per block. I am not sure how to write it for multiple file output and more importantly how to distinguish different groups of files when they are passed to the next step.
