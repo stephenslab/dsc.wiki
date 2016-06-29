@@ -9,6 +9,7 @@ This page documents some pre-mature thoughts that do not make to the github issu
 *  On the fly mode, via `.option`
 *  Better result browsing, e.g., [shinydsc](https://github.com/stephenslab/shinydsc), and fancybox implementation
 *  Improve engineering for file signature and caching
+*  Clean up the code
 
 ### TODO (UPSTREAM)
 *  Export in dryrun mode
