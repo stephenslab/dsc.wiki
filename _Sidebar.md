@@ -11,6 +11,7 @@
 
 * [[DSC2 Command Options|01-DSC2-Command-Options]]
 * [[Script Browser and shinydsc|02-Script-Browser-and-shinydsc]]
+* [[Debugging|03-Debugging]]
 
 **Mini Course**
 
