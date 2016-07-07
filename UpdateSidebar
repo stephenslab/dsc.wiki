@@ -18,7 +18,7 @@ from collections import OrderedDict
 import os, subprocess, glob
 TITLES = OrderedDict([
     ('design', 'Design & Syntax'),
-    ('interface', 'Command Interface'),
+    ('interface', 'User Interface'),
     ('vignettes', 'Mini Course'),
     ('setup', 'Setup Guide')
     ])
