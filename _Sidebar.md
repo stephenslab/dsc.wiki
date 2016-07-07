@@ -7,7 +7,7 @@
 * [[Implementation Details|04-Implementation-Details]]
 * [[Get Involved|05-Get-Involved]]
 
-**Command Interface**
+**User Interface**
 
 * [[DSC2 Command Options|01-DSC2-Command-Options]]
 
