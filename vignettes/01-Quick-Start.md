@@ -65,9 +65,6 @@ To execute the DSC on a computer using 8 CPU threads,
 ```
 dsc settings.dsc -j8
 ```
-```
-
-```
 
 In this example the results will be stored in `dsc_result.rds`. These files contain the same information only differing in format. We will discuss the output in detail in the [next tutorial](02-Exploring-DSC-Output). 
 
@@ -75,7 +72,7 @@ In this example the results will be stored in `dsc_result.rds`. These files cont
 DSC keeps track of commands that has been executed before so that if you re-run the same DSC command it will skip computational steps if there is no change in DSC configuration file. For example if you rerun this command it will end quickly:
 
 ```
-dsc exec settings.dsc -j8
+dsc settings.dsc -j8
 ```
 ```
 INFO: Constructing DSC from settings.dsc ...
