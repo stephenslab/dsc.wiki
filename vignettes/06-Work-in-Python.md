@@ -66,7 +66,7 @@ simulate_1+estimate_2+mse_1: 100% [====================] 3 0.3/s in 00:00:09
 simulate_2+estimate_1+mse_1: 100% [====================] 3 0.2/s in 00:00:14
 simulate_2+estimate_2+mse_1: 100% [====================] 3 0.3/s in 00:00:09
 DSC: 100% [============================================] 4 0.1/s in 00:00:47
-INFO: Building summary database dsc_result.csv.gz & dsc_result.db ...
+INFO: Building summary database dsc_result.rds ...
 INFO: DSC complete!
 INFO: Elapsed time 48.790 seconds.
 ```
@@ -116,7 +116,7 @@ simulate_1+estimate_2+mse_1: 100% [====================] 3 0.6/s in 00:00:04
 simulate_2+estimate_1+mse_1: 100% [====================] 3 0.5/s in 00:00:06
 simulate_2+estimate_2+mse_1: 100% [====================] 3 0.3/s in 00:00:09
 DSC: 100% [============================================] 4 0.2/s in 00:00:26
-INFO: Building summary database dsc_result.csv.gz & dsc_result.db ...
+INFO: Building summary database dsc_result.rds ...
 INFO: DSC complete!
 INFO: Elapsed time 27.687 seconds.
 ```
