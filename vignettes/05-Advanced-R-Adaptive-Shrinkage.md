@@ -118,7 +118,7 @@ The `DSC::run` executes two sequences which we have discussed in previous tutori
 
 ## Run DSC
 ```
-dsc exec settings.dsc -j8
+dsc settings.dsc -j8
 ```
 
 ```
@@ -139,7 +139,7 @@ INFO: Elapsed time 17.579 seconds.
 To check the result database:
 
 ```
-dsc query dsc_result.db
+dsc-viz dsc_result.rds
 ```
 
 ```
@@ -162,7 +162,7 @@ dsc query dsc_result.db
 We focus on the RMSE for estimate on `\beta`, under scenario `g = normalmix(rep(1/7,7), ...,rep(0.5,7))` and the shrinkage method where `mixcompdist` is "halfuniform". The query command is:
 
 ```
-dsc query dsc_result.db -i seed__datamaker_r result__score_beta -f "g__datamaker_r like '%rep%rep%'" "mixcompdist__runash_r = 'halfuniform'"
+dsc-viz dsc_result.rds -i seed__datamaker_r result__score_beta -f "g__datamaker_r like '%rep%rep%'" "mixcompdist__runash_r = 'halfuniform'"
 ```
 
 ```
@@ -177,7 +177,7 @@ dsc query dsc_result.db -i seed__datamaker_r result__score_beta -f "g__datamaker
 Similarly for `\pi_0`:
 
 ```
-dsc query dsc_result.db -i seed__datamaker_r result__score_pi0 -f "g__datamaker_r like '%rep%rep%'" "mixcompdist__runash_r = 'halfuniform'"
+dsc-viz dsc_result.rds -i seed__datamaker_r result__score_pi0 -f "g__datamaker_r like '%rep%rep%'" "mixcompdist__runash_r = 'halfuniform'"
 ```
 
 ```
