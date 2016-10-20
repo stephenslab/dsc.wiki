@@ -6,7 +6,7 @@
 *  **Block parameters**: Keywords constituting a DSC block specification.
  *  Available block parameters: `exec`, `params`, `seed`, `return`, `.alias`, `.logic`, `.options`
 *  **DSC entry**: Lines in DSC blocks, labeled by block parameters and separated by comma (","), to allow for a range of values be assigned to multiple computational routines.
-*  **Block operators**: Special functions to help DSC specification, including but not limited to:
+*  **Block operators**: Special functions to help DSC specification, including:
  * `$, $(), (), R(), Python(), Shell(), Combo(), Pairs(), Asis(), File(), Pack()`
 *  **The DSC Section**: A special section called `DSC`, consisting of a [**DSC sequence**](01-Design-and-Features#Design-Overview), plus various miscellaneous parameters to configure DSC runs.
   * For example, required R libraries, path to executables / libraries, global variables for the DSC script, output file name and work directory.
