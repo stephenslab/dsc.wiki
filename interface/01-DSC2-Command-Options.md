@@ -1,80 +1,80 @@
-DSC2 implements DSC by executing DSC script via command line program `dsc`. The program currently has two subcommands (use `dsc -h` to view them).
+DSC2 implements DSC by executing DSC script via command line program `dsc`, and browse results via command line program `dsc-viz`.
+
+## `dsc`
+This is the command to execute a DSC script. Available options are (listed via `dsc -h`):
+
 
 ```
-usage: dsc [-h] [--version] {exec,rm} ...
+usage: dsc [-h] [--version] [-v {0,1,2,3,4}] [-s str [str ...]] [-o str] [-f]
+           [--recover] [-j N] [--host str] [-r str [str ...]]
+           DSC file
 
 Implementation of Dynamic Statistical Comparisons
 
 positional arguments:
-  {exec,rm}
-    exec      Execute DSC
-    rm        Remove output of given steps
-
-optional arguments:
-  -h, --help  show this help message and exit
-  --version   show program's version number and exit
-```
-
-## `dsc exec`
-This is the command to execute a DSC script. Available options are:
-
-```
-usage: dsc exec [-h] [-s str [str ...]] [-o str] [-j N] [-f] [-v {0,1,2,3,4}]
-                dsc_file
-
-positional arguments:
-  dsc_file              DSC file
+  DSC file
 
 optional arguments:
   -h, --help            show this help message and exit
+  --version             show program's version number and exit
+  -v {0,1,2,3,4}, --verbosity {0,1,2,3,4}
+                        Output error (0), warning (1), info (2), debug (3) and
+                        trace (4) information.
   -s str [str ...], --sequence str [str ...]
                         DSC sequence to be executed. It will override the
                         DSC::run entry when specified. Multiple sequences are
                         allowed. Each input should be a quoted string defining
                         a valid DSC sequence. Multiple such strings should be
-                        separated by space. (default: None)
+                        separated by space.
   -o str                DSC output filename/directory. When used, it will
-                        override the specification in DSC script (default:
-                        None)
-  -j N                  Number of concurrent processes allowed. (default: 1)
-  -f                    Force executing DSC afresh regardless of already
-                        created results. (default: False)
-  -v {0,1,2,3,4}, --verbosity {0,1,2,3,4}
-                        Output error (0), warning (1), info (2), debug (3) and
-                        trace (4) information. (default: 2)
-```
-* `-s` specifies which particular DSC sequence to run. See this [section](https://github.com/stephenslab/dsc2/wiki/04-Multiple-DSC-Sequences#execute-sequences-from-command-line) for an example.
-*  `-j` specifies number of CPU threads to use. Parallelization in DSC is powered by [celery](http://www.celeryproject.org/). Due to the overhead of celery, for lightweight tasks with small number of parallelable jobs it is possible that `-j 1` (default, which does not use celery) is faster than `-j N`, N > 1.
-*  `-o` changes the default output filename / directory specified in the DSC script.
-*  `-f` forces executing DSC without using existing cache and runtime signature. During a DSC execution, cache files of intermediate output and runtime signatures of parameters are saved so that future re-runs of the same computational routine will be skipped. The `-f` option forces DSC to ignore existing cache and run the entire procedure afresh.
-*  `-v` controls verbosity level. Default level is 2. If you encounter error messages you can increase the verbosity level to output more information to diagnose the cause.
+                        override the specification in DSC script
 
-## `dsc rm`
-This subcommand can search and remove output from some DSC steps:
+Execute DSC:
+  -f                    Force executing DSC ignoring existing results.
+  --recover             Recover DSC based on names (not contents) of existing
+                        files.
+  -j N                  Number of concurrent processes allowed.
+  --host str            URL of Redis server for distributed computation.
 
-```
-usage: dsc rm [-h] [-s str [str ...]] [-v {0,1,2,3,4}] dsc_file
-
-positional arguments:
-  dsc_file              DSC file
-
-optional arguments:
-  -h, --help            show this help message and exit
-  -s str [str ...], --step str [str ...]
+Remove DSC:
+  -r str [str ...], --to_remove str [str ...]
                         DSC steps whose output are to be removed. Multiple
                         steps are allowed. Each step should be a quoted string
                         defining a valid DSC step, in the format of
                         "block_name[step_index]". Multiple such steps should
-                        be separated by space. (default: None)
-  -o str                DSC output filename/directory. There is no need to set
-                        it unless it is different from that specified in the
-                        DSC script (default: None)
-  -v {0,1,2,3,4}, --verbosity {0,1,2,3,4}
-                        Output error (0), warning (1), info (2), debug (3) and
-                        trace (4) information. (default: 2)
+                        be separated by space.
+```
+
+* `-s` specifies which particular DSC sequence to run. See this [section](https://github.com/stephenslab/dsc2/wiki/04-Multiple-DSC-Sequences#execute-sequences-from-command-line) for an example.
+*  `-j` specifies number of CPU threads to use. You may run DSC in parallel on a single desktop, or on distributed computer system that runs `Redis` server / worker (FIXME: link to tutorial), in which case `--host` will have to be specified.
+*  `-o` changes the default output filename / directory specified in the DSC script.
+*  `-f` forces executing DSC without using existing cache and runtime signature. During a DSC execution, cache files of intermediate output and runtime signatures of parameters are saved so that future re-runs of the same computational routine will be skipped. The `-f` option forces DSC to ignore existing cache and run the entire procedure afresh.
+*  `--recover` executes DSC using only existing cache but not runtime signature -- it will skip existing files by file name, without trying to figure out if the file property has been changed. This is useful when files are migrated from one computational system to another: `--recover` prevents DSC from re-running due to change of file properties in this case.
+*  `-v` controls verbosity level. Default level is 2. If you encounter error messages you can increase the verbosity level to output more information to diagnose the cause.
+*  `-r` will remove some DSC steps as specified. In order to remove data properly, the dsc result database (defined in `DSC File`) must be accessible.
+
+
+## `dsc-viz`
+This tool can search and perform queries on DSC results:
 
 ```
-* `-s` specifies which particular DSC step to remove
-* `-o` specifies the filename / directory of the output data to remove from
+usage: dsc-viz [-h] [--version] -t str -q str [str ...] [-o str] [--no-header]
+               DSC output database
 
-In order to remove data properly, the dsc result database (defined in `dsc_file`) must be accessible to `dsc rm`.
+Implementation of Dynamic Statistical Comparisons (the visualization module)
+
+positional arguments:
+  DSC output database
+
+optional arguments:
+  -h, --help           show this help message and exit
+  --version            show program's version number and exit
+
+Output query:
+  -t str               Name of master table to query from.
+  -q str [str ...]     Queries to run. Please see DSC2 documentation for
+                       details.
+  -o str               Patterns of desired output columns. Please see DSC2
+                       documentation for details.
+  --no-header          Do not display header in output
+```
