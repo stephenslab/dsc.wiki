@@ -56,10 +56,10 @@ x=true_mean+numpy.random.standard_t(df=2,size=n)
 ```
 To run the DSC,
 ```bash
-dsc execute settings.yaml -j8
+dsc settings.dsc -j8
 ```
 ```
-INFO: Constructing DSC from settings.yaml ...
+INFO: Constructing DSC from settings.dsc ...
 INFO: Running DSC jobs ...
 simulate_1+estimate_1+mse_1: 100% [====================] 3 0.2/s in 00:00:14
 simulate_1+estimate_2+mse_1: 100% [====================] 3 0.3/s in 00:00:09
@@ -106,10 +106,10 @@ DSC:
 ```
 To execute:
 ```bash
-dsc execute settings_mix.yaml -j8
+dsc settings_mix.dsc -j8
 ```
 ```
-INFO: Constructing DSC from settings_mix.yaml ...
+INFO: Constructing DSC from settings_mix.dsc ...
 INFO: Running DSC jobs ...
 simulate_1+estimate_1+mse_1: 100% [====================] 3 0.5/s in 00:00:05
 simulate_1+estimate_2+mse_1: 100% [====================] 3 0.6/s in 00:00:04
