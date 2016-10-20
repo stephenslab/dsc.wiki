@@ -63,19 +63,10 @@ The `DSC::run` entry reflects a typical DSC setup where `simulate` creates *scen
 To execute the DSC on a computer using 8 CPU threads,
 
 ```
-dsc exec settings.dsc -j8
+dsc settings.dsc -j8
 ```
 ```
-INFO: Constructing DSC from settings.dsc ...
-INFO: Running DSC jobs ...
-simulate_1+estimate_1+mse_1: 100% [========================] 3 0.9/s in 00:00:03
-simulate_1+estimate_2+mse_1: 100% [========================] 3 0.9/s in 00:00:03
-simulate_2+estimate_1+mse_1: 100% [========================] 3 0.9/s in 00:00:03
-simulate_2+estimate_2+mse_1: 100% [========================] 3 1.0/s in 00:00:03
-DSC: 100% [================================================] 4 0.3/s in 00:00:12
-INFO: Building output database dsc_result.rds ...
-INFO: DSC complete!
-INFO: Elapsed time 15.789 seconds.
+
 ```
 
 In this example the results will be stored in `dsc_result.rds`. These files contain the same information only differing in format. We will discuss the output in detail in the [next tutorial](02-Exploring-DSC-Output). 
@@ -96,11 +87,11 @@ simulate_2+estimate_2+mse_1: 100% [=======================] 3 20.4/s in 00:00:00
 DSC: 100% [================================================] 4 6.1/s in 00:00:00
 INFO: Building output database dsc_result.rds ...
 INFO: DSC complete!
-INFO: Elapsed time 3.548 seconds.
+INFO: Elapsed time 1.548 seconds.
 ```
 
-Notice the last line of output records elapsed time of 3.548 seconds, compared to 15.789 seconds in the first run. If you want to ignore existing cache you can use the `-f` switch to force DSC start afresh:
+Notice the last line of output records elapsed time of 1.548 seconds, compared to 15.789 seconds in the first run. If you want to ignore existing cache you can use the `-f` switch to force DSC start afresh:
 
 ```
-dsc exec settings.dcs -j8 -f
+dsc settings.dcs -j8 -f
 ```
