@@ -87,7 +87,7 @@ where Winsorization routines in `transform` block are:
 To execute the DSC on a computer using 8 CPU threads,
 
 ```
-dsc exec settings.dsc -j8
+dsc settings.dsc -j8
 ```
 
 ```
@@ -120,7 +120,7 @@ It can be recognized from the output that two DSC sequence are executed, as expe
 For demonstration, we focus on Cauchy data location parameter estimation using mean method where `true_loc = 0` and `seed = 1`
 
 ```
-dsc query dsc_result.db -i true_loc__rcauchy_r seed__rcauchy_r loc__mean_r mse__mse_r -f "true_loc__rcauchy_r = 0" "seed__rcauchy_r = 1"
+dsc-viz dsc_result.rds -i true_loc__rcauchy_r seed__rcauchy_r loc__mean_r mse__mse_r -f "true_loc__rcauchy_r = 0" "seed__rcauchy_r = 1"
 ```
 
 ```
@@ -136,7 +136,7 @@ There are 3 lines of output: one corresponds to no Winsorization on data, and th
 To view result without Winsorization:
 
 ```
-dsc query dsc_result.db -i true_loc__rcauchy_r seed__rcauchy_r loc__mean_r mse__mse_r -f "true_loc__rcauchy_r = 0" "seed__rcauchy_r = 1" "fraction__winsor1_r is null" "multiple__winsor2_r is null"
+dsc-viz dsc_result.rds -i true_loc__rcauchy_r seed__rcauchy_r loc__mean_r mse__mse_r -f "true_loc__rcauchy_r = 0" "seed__rcauchy_r = 1" "fraction__winsor1_r is null" "multiple__winsor2_r is null"
 ```
 
 ```
@@ -148,7 +148,7 @@ dsc query dsc_result.db -i true_loc__rcauchy_r seed__rcauchy_r loc__mean_r mse__
 This version of Winsorization replaces data points below 5% or beyond 95% percentile with values on these percentiles:
 
 ```
-dsc query dsc_result.db -i true_loc__rcauchy_r seed__rcauchy_r fraction__winsor1_r loc__mean_r mse__mse_r -f "true_loc__rcauchy_r = 0" "seed__rcauchy_r = 1"
+dsc-viz dsc_result.rds -i true_loc__rcauchy_r seed__rcauchy_r fraction__winsor1_r loc__mean_r mse__mse_r -f "true_loc__rcauchy_r = 0" "seed__rcauchy_r = 1"
 ```
 
 ```
@@ -160,7 +160,7 @@ dsc query dsc_result.db -i true_loc__rcauchy_r seed__rcauchy_r fraction__winsor1
 This version of Winsorization replaces data points outside 3 times absolute deviations with mean with `mean * 3sd`:
 
 ```
-dsc query dsc_result.db -i true_loc__rcauchy_r seed__rcauchy_r multiple__winsor2_r loc__mean_r mse__mse_r -f "true_loc__rcauchy_r = 0" "seed__rcauchy_r = 1"
+dsc-viz dsc_result.rds -i true_loc__rcauchy_r seed__rcauchy_r multiple__winsor2_r loc__mean_r mse__mse_r -f "true_loc__rcauchy_r = 0" "seed__rcauchy_r = 1"
 ```
 
 ```
@@ -174,7 +174,7 @@ We see from error scores of the 3 methods that Winsorization 2 performs best.
 Median method is robust to outliers and is in fact a better method than any mean-based methods for this application. Winsorization did not have an impact on the median of data, as shown below, where estimates are identical with / without any Winsorization, and consequently the error score.
 
 ```
-dsc query dsc_result.db -i true_loc__rcauchy_r seed__rcauchy_r loc__median_r mse__mse_r -f "true_loc__rcauchy_r = 0" "seed__rcauchy_r = 1"
+dsc-viz dsc_result.rds -i true_loc__rcauchy_r seed__rcauchy_r loc__median_r mse__mse_r -f "true_loc__rcauchy_r = 0" "seed__rcauchy_r = 1"
 ```
 
 ```
@@ -187,7 +187,7 @@ dsc query dsc_result.db -i true_loc__rcauchy_r seed__rcauchy_r loc__median_r mse
 
 In order to enforce reproduciblily, DSC disallows passing any input parameters from command line. However it is possible to specify DSC sequence to be executed via command interface, because this wil not change any parameters or files defined in the DSC script. To override default DSC sequence, for example:
 ```
-dsc exec settings.dsc -s 'simulate[1] * estimate[1]'
+dsc settings.dsc -s 'simulate[1] * estimate[1]'
 ```
 
 ```
