@@ -25,7 +25,7 @@ where we appended the new executable `winsor.R` to the `exec` entry, along with 
 To run the new DSC,
 
 ```
-dsc exec settings_add_method_v1.dsc -j8 
+dsc settings_add_method_v1.dsc -j8 
 ```
 
 ```
@@ -76,7 +76,7 @@ In the **run** sequence, the previous `estimate` and the new `estimate_winsor` b
 To run this version,
 
 ```
-dsc exec settings_add_method_v2.dsc -j8
+dsc settings_add_method_v2.dsc -j8
 ```
 
 ```
