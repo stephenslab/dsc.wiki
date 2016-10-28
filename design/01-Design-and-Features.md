@@ -16,6 +16,8 @@ DSC allows for flexible combination of computational steps, as illustrated in th
   | scenario 4 -> ...        |    | method 4 -> ...                  |    | ...     |
 ```
 
+> Here is a comment. ---Peter
+
 where each **scenario**, **method** and **score** is a computational step which can be different approaches to generate data, perform statistical analysis, or measure performance of methods, or can be the same approaches with different parameter settings. It is good to have the 3 logical types in mind when developing a DSC, though these are not necessarily keywords in DSC syntax, as will be demonstrated in the case study below. Naturally you do not have to fully developing each of these logical steps particularly in the exploratory phase of research.
 
 ## A Case Study
