@@ -26,6 +26,8 @@ where each **scenario**, **method** and **score** is a computational step which 
 
 > Peter: What do the arrows mean here?
 
+_FIXME: replace this text illustration with a figure generated via inkscape_
+
 ## A Case Study
 
 To understand the DSC design we review a simple example with (mostly) self-explanatory syntax. DSC syntax is completely documented [elsewhere](02-DSC2-Syntax); readers should not worry about learning the syntax at this point.
