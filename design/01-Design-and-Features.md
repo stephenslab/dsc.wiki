@@ -82,6 +82,9 @@ Each section in the DSC file, except for the last "DSC" section, is called a *DS
 
 > I think I mostly understand what the paragraph above is saying. But maybe you can give an example?
 > e.g., in the "transform" block, are the family of routines `winsor1.R` and `winsor2.R`?
+>
+> Are you required to define 'exec', 'params' and 'return' for all blocks? Are there many other 
+> parameters that aren't mentioned here? 
 
 In this example, the first part of the DSC sequence calls the "simulate" block, which has two computational routines `rcauchy.R` and `rt.R`. These routines generate `n` random samples under Cauchy distribution with location parameter `true_loc`, and *t* distribution with non-centrality parameter `true_loc`, respectively. There are 2 choices of computational routines, each routine has one choice of `n` (1000) and two choices of `true_loc` (0 and 1). 5 replicates are evaluated as defined by `seed`. As a result, the "simulate" block has 20 parallel computational steps.
 
