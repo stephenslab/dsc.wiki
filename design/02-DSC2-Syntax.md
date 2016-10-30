@@ -369,6 +369,8 @@ Here, the 3 blocks differ only in the executable name. With block inheritance, w
 ## DSC Sequences
 Blocks are executed from the **DSC** section as *sequences*, defined by the `DSC::run` entry. Ways these blocks are connected can be specified via "*", "," and "()" operators:
 
+_FIXME: give example for_ `+`
+
 *  "*": right hand side (RHS) is executed after the left hand side (LHS).
 *  "+": LHS and RHS are pair-wise combined first. **In DSC, + operator has higher precedence than * operator**.
 *  ",": RHS and LHS are concurrent.
