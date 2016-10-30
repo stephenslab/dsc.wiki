@@ -8,7 +8,10 @@ A typical DSC sequences consists of 3 logical types of steps: **scenario**, **me
 *  **score**: defines methods that evaluates the result of data analyses against the "truth" (model from which the data is generated) and calculates scores as measures of evaluations.
 
 > Peter: I was confused here because this is only an illustration of DSC2; not all use cases of DSC2 need to 
-> follow this approach. I think you need to reframe this an illustrative example.
+> follow this approach. I think you need to reframe this an illustrative example, and emphasize that DSC2
+> is very generic.
+>
+> Also, maybe use the plural for all three (scenarios, methods and scores)?
 
 DSC allows for flexible combination of computational steps, as illustrated in the pipeline below,
 
