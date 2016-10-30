@@ -7,6 +7,9 @@ A typical DSC sequences consists of 3 logical types of steps: **scenario**, **me
 *  **method**: defines statistical procedures that analyzes data.
 *  **score**: defines methods that evaluates the result of data analyses against the "truth" (model from which the data is generated) and calculates scores as measures of evaluations.
 
+> Peter: I was confused here because this is only an illustration of DSC2; not all use cases of DSC2 need to 
+> follow this approach. I think you need to reframe this an illustrative example.
+
 DSC allows for flexible combination of computational steps, as illustrated in the pipeline below,
 
 ```
@@ -16,11 +19,12 @@ DSC allows for flexible combination of computational steps, as illustrated in th
   | scenario 4 -> ...        |    | method 4 -> ...                  |    | ...     |
 ```
 
-> Here is a comment. ---Peter
-
 where each **scenario**, **method** and **score** is a computational step which can be different approaches to generate data, perform statistical analysis, or measure performance of methods, or can be the same approaches with different parameter settings. It is good to have the 3 logical types in mind when developing a DSC, though these are not necessarily keywords in DSC syntax, as will be demonstrated in the case study below. Naturally you do not have to fully developing each of these logical steps particularly in the exploratory phase of research.
 
+> What do the arrows mean here?
+
 ## A Case Study
+
 To understand the DSC design we review a simple example with (mostly) self-explanatory syntax. DSC syntax is completely documented [elsewhere](02-DSC2-Syntax); readers should not worry about learning the syntax at this point.
 
 The example reads:
