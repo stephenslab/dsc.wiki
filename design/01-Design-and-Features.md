@@ -30,6 +30,8 @@ To understand the DSC design we review a simple example with (mostly) self-expla
 > Can you briefly describe (in a few sentences) what is the aim of this example? It looks like 
 > this example is comparing two methods (windsor1 and windsor2) and evaluating these methods
 > by computing the MSE between the estimate and the ground-truth value. Is this correct?
+> I realize that you describe this example in more detail below, but it is useful to have
+> a brief description upfront.
 
 The example reads:
 
