@@ -24,13 +24,13 @@ DSC allows for flexible combination of computational steps, as illustrated in th
 
 where each **scenario**, **method** and **score** is a computational step which can be different approaches to generate data, perform statistical analysis, or measure performance of methods, or can be the same approaches with different parameter settings. It is good to have the 3 logical types in mind when developing a DSC, though these are not necessarily keywords in DSC syntax, as will be demonstrated in the case study below. Naturally you do not have to fully developing each of these logical steps particularly in the exploratory phase of research.
 
-> What do the arrows mean here?
+> Peter: What do the arrows mean here?
 
 ## A Case Study
 
 To understand the DSC design we review a simple example with (mostly) self-explanatory syntax. DSC syntax is completely documented [elsewhere](02-DSC2-Syntax); readers should not worry about learning the syntax at this point.
 
-> Can you briefly describe (in a few sentences) what is the aim of this example? It looks like 
+> Peter: Can you briefly describe (in a few sentences) what is the aim of this example? It looks like 
 > this example is comparing two methods (windsor1 and windsor2) and evaluating these methods
 > by computing the MSE between the estimate and the ground-truth value. Is this correct?
 > I realize that you describe this example in more detail below, but it is useful to have
@@ -80,7 +80,7 @@ The example reads:
 
 Each section in the DSC file, except for the last "DSC" section, is called a *DSC block*. Each DSC block defines **a family of** computational routines (or steps, defined by `exec` entries), input to these routines (`params`) and output (`return`). The family of routines in the same block share similar (not necessarily the same) input parameters, and strictly the same return values. In this example, computational steps from the same block are logically concurrent to each other, because routines for all `exec` entries are independent. The "DSC" section defines the sequence of steps to execute, via logical combinations of available DSC blocks.
 
-> I think I mostly understand what the paragraph above is saying. But maybe you can give an example?
+> Peter: I think I mostly understand what the paragraph above is saying. But maybe you can give an example?
 > e.g., in the "transform" block, are the family of routines `winsor1.R` and `winsor2.R`?
 >
 > Are you required to define 'exec', 'params' and 'return' for all blocks? Are there many other 
@@ -94,11 +94,11 @@ The last part of the sequence calls the "mse" block, which has a single computat
 
 In this case study, the design of blocks logically follows the **scenario**, **method** (pre-processing and analysis), and **score** paradigm; thus there are 3 blocks. It does not have to be this way, though: one can even make separated blocks for each computational routine (in this case for every R script) and combine them in the *run* sequence in *DSC* section. The style adopted in this example appears to be the most reasonable choice because computational routines sharing input and output are consolidated into single blocks, and logic between blocks reflecting the DSC design are clearly presented.
 
-> I'm confused---aren't there 4 blocks in this example? (simulate, transform, estimate, mse)
+> Peter: I'm confused---aren't there 4 blocks in this example? (simulate, transform, estimate, mse)
 
 DSC2 script implements an implicit rule for the scope of variables starting with `$` sigil. Within a DSC block, all parameter variables should be considered *local* to the block, not accessible from outside the block; all returned values should be considered *global* variable accessible from other DSC blocks via `$` sigil. It is legitimate and sometimes necessary that multiple blocks have the same variable name in their return entry, for example here both "simulate" and "transform" blocks return `x`. In such case, which block provides value `$x` depends on the context of the DSC sequence. The implicit rule here is that DSC2 will always search for the nearest upstream block that yields the variable it looks for. For example, the DSC sequence `simulate * (transform * estimate, estimate) * mse` can be expanded to `simulate * transform * estimate * mse` and `simulate * estimate * mse`. In the first sequence, `$x` in "estimate" comes from its direct upstream neighbor "transform", not "simulate", while in the second sequence `$x` comes from "simulate".
 
-> The "transform" block takes x as input and returns x. Could DSC2 run transform multiple times?
+> Peter: The "transform" block takes x as input and returns x. Could DSC2 run transform multiple times?
 
 ## Executable modes
 DSC2 will consider a computational routine a *plugin* when the `exec` is R or Python script, and the return value is not [File()](02-DSC2-Syntax#file). Computational results and communications between blocks will be handled implicitly (via RDS files). In plugin mode, users only have to make sure the variables used in plugin scripts are defined in the DSC script not the plugin scripts, and the return value for the DSC block should be one or multiple variables in the plugin script. All the computational routines in the example above are plugins written in R.
