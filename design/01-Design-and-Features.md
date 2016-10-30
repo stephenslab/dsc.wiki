@@ -13,6 +13,8 @@ A typical DSC sequences consists of 3 logical types of steps: **scenario**, **me
 >
 > Also, maybe use the plural for all three (scenarios, methods and scores)?
 
+_FIXME: At this point I'm not sure if we want to emphasize this typical logic, or emphasize it this heavily. This is essentially DSCR logic. Though DSC2 is more generic I do not want to make people think / use it as a tool to run pipelines. In the domain of methods comparisons any DSC sequence should follow along the line of these 3 broad types of steps_
+
 DSC allows for flexible combination of computational steps, as illustrated in the pipeline below,
 
 ```
