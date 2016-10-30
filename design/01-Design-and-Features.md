@@ -27,6 +27,10 @@ where each **scenario**, **method** and **score** is a computational step which 
 
 To understand the DSC design we review a simple example with (mostly) self-explanatory syntax. DSC syntax is completely documented [elsewhere](02-DSC2-Syntax); readers should not worry about learning the syntax at this point.
 
+> Can you briefly describe (in a few sentences) what is the aim of this example? It looks like 
+> this example is comparing two methods (windsor1 and windsor2) and evaluating these methods
+> by computing the MSE between the estimate and the ground-truth value. Is this correct?
+
 The example reads:
 
 ```yaml
