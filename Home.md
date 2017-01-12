@@ -1,1 +1,1 @@
-DSC2 wiki has been moved to https://gaow.github.io/dsc-wiki
+DSC2 wiki has been moved to https://stephenslab.github.io/dsc-wiki
